@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="executive-editorial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>图表 · 分布</title>
+<link rel="stylesheet" href="../themes.css">
+<link rel="stylesheet" href="../deck.css">
+<link rel="stylesheet" href="charts.css">
+<link rel="stylesheet" href="../motion.css">
+</head>
+<body class="single">
+<main class="slide chart-slide" data-density="L4">
+  <header class="slide-head">
+    <div class="brand">示例科技 / CHART LAB</div>
+    <div class="eyebrow">分布 · Distribution</div>
+  </header>
+
+  <div class="slide-body">
+    <h1 class="title">多数项目落在 8–12 天，长尾来自客户确认等待</h1>
+    <p class="lede">交付周期分布，不是平均值；平均值会掩盖长尾。</p>
+
+    <div class="chart-page">
+      <figure class="chart-main">
+        <div class="chart-frame">
+          <svg viewBox="0 0 760 360" role="img" aria-label="交付周期分布：0 到 4 天 2 个项目，4 到 6 天 5 个，6 到 8 天 9 个，8 到 10 天 14 个，10 到 12 天 11 个，12 到 14 天 7 个，14 到 16 天 3 个，16 到 18 天 1 个">
+            <g class="ibcs-grid">
+              <line x1="70" y1="30" x2="720" y2="30"/>
+              <line x1="70" y1="97.5" x2="720" y2="97.5"/>
+              <line x1="70" y1="165" x2="720" y2="165"/>
+              <line x1="70" y1="232.5" x2="720" y2="232.5"/>
+            </g>
+            <line class="ibcs-axis" x1="70" y1="300" x2="720" y2="300"/>
+
+            <g class="ibcs-label" text-anchor="end">
+              <text x="56" y="35">16</text>
+              <text x="56" y="102">12</text>
+              <text x="56" y="170">8</text>
+              <text x="56" y="237">4</text>
+              <text x="56" y="305">0</text>
+            </g>
+            
+
+            <g>
+              <rect class="ibcs-prior" x="79" y="266.2" width="62" height="33.8"/>
+              <rect class="ibcs-prior" x="160" y="215.6" width="62" height="84.4"/>
+              <rect class="ibcs-prior" x="241" y="148.1" width="62" height="151.9"/>
+              <rect class="ibcs-actual" x="322" y="63.7" width="62" height="236.3"/>
+              <rect class="ibcs-actual" x="403" y="114.4" width="62" height="185.6"/>
+              <rect class="ibcs-actual" x="485" y="181.9" width="62" height="118.1"/>
+              <rect class="ibcs-prior" x="566" y="249.4" width="62" height="50.6"/>
+              <rect class="ibcs-prior" x="647" y="283.1" width="62" height="16.9"/>
+            </g>
+
+            <g class="ibcs-value" text-anchor="middle">
+              <text x="110" y="258">2</text>
+              <text x="191" y="207">5</text>
+              <text x="272" y="140">9</text>
+              <text x="353" y="56">14</text>
+              <text x="434" y="106">11</text>
+              <text x="516" y="174">7</text>
+              <text x="597" y="241">3</text>
+              <text x="678" y="275">1</text>
+            </g>
+
+            <g class="ibcs-label" text-anchor="middle">
+              <text x="110" y="330">0–4</text>
+              <text x="191" y="330">4–6</text>
+              <text x="272" y="330">6–8</text>
+              <text x="353" y="330">8–10</text>
+              <text x="434" y="330">10–12</text>
+              <text x="516" y="330">12–14</text>
+              <text x="597" y="330">14–16</text>
+              <text x="678" y="330">16–18</text>
+              <text x="720" y="330" text-anchor="end">天</text>
+            </g>
+
+            <line class="ibcs-target" x1="272" y1="20" x2="272" y2="304"/>
+            <text class="ibcs-annotation" x="278" y="24">目标 7 天</text>
+          </svg>
+        </div>
+        <figcaption class="chart-caption">
+          <span>示例：项目交付周期分布（天），n=52</span>
+          <span>2026 Q3 · 单一品类</span>
+        </figcaption>
+        <div class="chart-legend">
+          <span><i style="background:var(--actual)"></i>主要区间</span>
+          <span><i style="background:var(--prior);opacity:.5"></i>两端区间</span>
+          <span><i class="dash" style="color:var(--budget)"></i>目标线</span>
+        </div>
+      </figure>
+
+      <aside class="chart-aside">
+        <div class="insight">
+          <h3>峰值在 8–12 天</h3>
+          <p>25 个项目落在这个区间，是当前流程的真实上限。</p>
+        </div>
+        <div class="insight">
+          <h3>长尾不是执行慢</h3>
+          <p>16 天以上的 4 个项目，3 个卡在客户确认。</p>
+        </div>
+        <div class="insight">
+          <h3>低于 7 天的样本只有 7 个</h3>
+          <p>目标以下仍是少数，不能用一个快项目代表整体。</p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="takeaway">
+      <strong>判断</strong>
+      <span>先处理 12 天以上的确认等待，比继续压缩执行更能改善均值。</span>
+    </div>
+  </div>
+
+  <div class="source">
+    <span>来源：示例项目后台 2026Q3；按启动到验收的自然日分箱；n=52；仅用于版式演示</span>
+    <span>示例数据</span>
+  </div>
+  <div class="footer">
+    <span>示例科技 · CHART LAB</span>
+    <span>04 / 06</span>
+  </div>
+</main>
+<script src="../deck.js"></script>
+<script src="../motion.js"></script>
+</body>
+</html>

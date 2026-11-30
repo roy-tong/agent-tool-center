@@ -1,0 +1,306 @@
+/* my-voice deck themes — 6 visual directions, one token contract.
+   Usage: <html data-theme="executive-editorial"> + deck.css
+   Themes change tokens only; layout and components stay in deck.css. */
+
+:root {
+  --slide-w: 1600px;
+  --slide-h: 900px;
+  --pad-x: 88px;
+  --pad-y: 68px;
+  --gutter: 24px;
+
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+  --font-mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  --fs-display: 96px;
+  --fs-h1: 50px;
+  --fs-h2: 34px;
+  --fs-lead: 24px;
+  --fs-body: 19px;
+  --fs-small: 16px;
+  --fs-label: 14px;
+  --fs-source: 14px;
+
+  --title-weight: 700;
+  --tracking-display: -0.02em;
+  --tracking-title: 0;
+  --radius: 2px;
+
+  --bg: #F6F2E9;
+  --surface: #FBF8F1;
+  --surface-2: #EDE6D8;
+  --ink: #17251D;
+  --ink-2: #44544A;
+  --ink-3: #636F65;
+  --line: #D8D0BF;
+  --accent: #1E4A36;
+  --accent-ink: #F6F2E9;
+  --accent-soft: #DCE7DF;
+
+  --data-1: #1E4A36;
+  --data-2: #A67C3D;
+  --data-3: #6E8B7B;
+  --data-4: #B9553F;
+  --data-5: #5A6A7A;
+
+  --cover-bg: #132A20;
+  --cover-ink: #F6F2E9;
+  --cover-ink-2: #C8D2CA;
+  --cover-line: #35503F;
+
+  --font-display: var(--font-sans);
+  --font-body: var(--font-sans);
+}
+
+[data-theme="executive-editorial"] {
+  --fs-display: 88px;
+  --fs-h1: 46px;
+  --fs-h2: 32px;
+  --fs-lead: 23px;
+  --fs-body: 19px;
+  --tracking-display: -0.01em;
+  --title-weight: 700;
+  --radius: 2px;
+
+  --bg: #F6F2E9;
+  --surface: #FBF8F1;
+  --surface-2: #EDE6D8;
+  --ink: #17251D;
+  --ink-2: #44544A;
+  --ink-3: #636F65;
+  --line: #D8D0BF;
+  --accent: #1E4A36;
+  --accent-ink: #F6F2E9;
+  --accent-soft: #DCE7DF;
+  --data-1: #1E4A36;
+  --data-2: #A67C3D;
+  --data-3: #6E8B7B;
+  --data-4: #B9553F;
+  --data-5: #5A6A7A;
+  --cover-bg: #132A20;
+  --cover-ink: #F6F2E9;
+  --cover-ink-2: #C8D2CA;
+  --cover-line: #35503F;
+  --font-display: var(--font-sans);
+}
+
+[data-theme="venture-narrative"] {
+  --fs-display: 104px;
+  --fs-h1: 56px;
+  --fs-h2: 36px;
+  --fs-lead: 25px;
+  --fs-body: 19px;
+  --tracking-display: -0.03em;
+  --title-weight: 700;
+  --radius: 6px;
+
+  --bg: #FBF7F2;
+  --surface: #F4EDE4;
+  --surface-2: #EDE3D6;
+  --ink: #14110F;
+  --ink-2: #4B433D;
+  --ink-3: #776D65;
+  --line: #DED2C4;
+  --accent: #C23A20;
+  --accent-ink: #FFF8F3;
+  --accent-soft: #F6DDD5;
+  --data-1: #1B3A5C;
+  --data-2: #C23A20;
+  --data-3: #B87A1E;
+  --data-4: #2F6F6A;
+  --data-5: #8A7F74;
+  --cover-bg: #14110F;
+  --cover-ink: #FBF7F2;
+  --cover-ink-2: #C9BFB4;
+  --cover-line: #3A332D;
+  --font-display: var(--font-sans);
+}
+
+[data-theme="product-minimalism"] {
+  --fs-display: 92px;
+  --fs-h1: 54px;
+  --fs-h2: 36px;
+  --fs-lead: 24px;
+  --fs-body: 19px;
+  --tracking-display: -0.035em;
+  --title-weight: 650;
+  --radius: 10px;
+
+  --bg: #FFFFFF;
+  --surface: #F5F5F7;
+  --surface-2: #ECECEF;
+  --ink: #0B0B0C;
+  --ink-2: #4A4A4F;
+  --ink-3: #6E6E73;
+  --line: #E1E1E5;
+  --accent: #0A62D0;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #E3EEFC;
+  --data-1: #0A62D0;
+  --data-2: #111114;
+  --data-3: #6F6F75;
+  --data-4: #D9480F;
+  --data-5: #0F766E;
+  --cover-bg: #0B0B0C;
+  --cover-ink: #FFFFFF;
+  --cover-ink-2: #C7C7CC;
+  --cover-line: #2C2C2E;
+  --font-display: var(--font-sans);
+}
+
+[data-theme="technical-precision"] {
+  --fs-display: 84px;
+  --fs-h1: 48px;
+  --fs-h2: 32px;
+  --fs-lead: 22px;
+  --fs-body: 18px;
+  --tracking-display: -0.02em;
+  --title-weight: 650;
+  --radius: 0px;
+
+  --bg: #0C1418;
+  --surface: #111D23;
+  --surface-2: #16262D;
+  --ink: #E8F1F2;
+  --ink-2: #A7BCC1;
+  --ink-3: #8AA0A6;
+  --line: #24373E;
+  --accent: #4FD1C5;
+  --accent-ink: #062024;
+  --accent-soft: #123A3A;
+  --data-1: #4FD1C5;
+  --data-2: #7AA2F7;
+  --data-3: #E0AF68;
+  --data-4: #F7768E;
+  --data-5: #6B7F85;
+  --cover-bg: #081014;
+  --cover-ink: #E8F1F2;
+  --cover-ink-2: #9FB4BA;
+  --cover-line: #1E3037;
+  --font-display: var(--font-sans);
+}
+
+[data-theme="research-intelligence"] {
+  --fs-display: 88px;
+  --fs-h1: 48px;
+  --fs-h2: 32px;
+  --fs-lead: 23px;
+  --fs-body: 18px;
+  --tracking-display: -0.02em;
+  --title-weight: 700;
+  --radius: 4px;
+
+  --bg: #FFFFFF;
+  --surface: #F4F6F8;
+  --surface-2: #E9EEF3;
+  --ink: #12233B;
+  --ink-2: #4B5D73;
+  --ink-3: #63748A;
+  --line: #DCE3EA;
+  --accent: #1E5AA8;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #E4EDF8;
+  --data-1: #1E5AA8;
+  --data-2: #C46A1B;
+  --data-3: #2A7F75;
+  --data-4: #7A5A8E;
+  --data-5: #8A6A4F;
+  --cover-bg: #12233B;
+  --cover-ink: #FFFFFF;
+  --cover-ink-2: #C3CFDB;
+  --cover-line: #2E4058;
+  --font-display: var(--font-sans);
+}
+
+[data-theme="brand-keynote"] {
+  --fs-display: 128px;
+  --fs-h1: 64px;
+  --fs-h2: 40px;
+  --fs-lead: 28px;
+  --fs-body: 20px;
+  --tracking-display: -0.04em;
+  --title-weight: 600;
+  --radius: 0px;
+
+  --bg: #070707;
+  --surface: #111111;
+  --surface-2: #1A1A1A;
+  --ink: #F7F5F0;
+  --ink-2: #BDB8AD;
+  --ink-3: #8A857B;
+  --line: #2A2A2A;
+  --accent: #C9A86A;
+  --accent-ink: #17130C;
+  --accent-soft: #2A2419;
+  --data-1: #C9A86A;
+  --data-2: #F7F5F0;
+  --data-3: #6E7BFF;
+  --data-4: #FF5C35;
+  --data-5: #6E6A63;
+  --cover-bg: #070707;
+  --cover-ink: #F7F5F0;
+  --cover-ink-2: #A9A49A;
+  --cover-line: #2A2A2A;
+  --font-display: var(--font-sans);
+}
+
+/* Cover accents: readable on each dark cover, independent of body accent. */
+[data-theme="executive-editorial"] { --cover-accent: #C9A86A; }
+[data-theme="venture-narrative"] { --cover-accent: #E2542C; }
+[data-theme="product-minimalism"] { --cover-accent: #7FB2F0; }
+[data-theme="technical-precision"] { --cover-accent: #4FD1C5; }
+[data-theme="research-intelligence"] { --cover-accent: #8FB4E8; }
+[data-theme="brand-keynote"] { --cover-accent: #C9A86A; }
+
+/* Semantic + IBCS-style comparison tokens.
+   actual: solid fill; budget: outline; forecast: hatched/dashed; prior: muted.
+   Status colors are for labels and marks, not decorative fills. */
+:root {
+  --actual: var(--data-1);
+  --budget: var(--ink-3);
+  --forecast: var(--data-2);
+  --prior: var(--data-5);
+  --positive: var(--success);
+  --negative: var(--danger);
+  --focus: var(--accent);
+}
+
+[data-theme="executive-editorial"] {
+  --success: #2F6B4A;
+  --warning: #8A5A16;
+  --danger: #A63D2E;
+  --info: #3D6478;
+}
+[data-theme="venture-narrative"] {
+  --success: #2F6F4E;
+  --warning: #9A5A12;
+  --danger: #B0331F;
+  --info: #2B5C7A;
+}
+[data-theme="product-minimalism"] {
+  --success: #0F7B4F;
+  --warning: #9C5A00;
+  --danger: #C4321F;
+  --info: #0A62D0;
+}
+[data-theme="technical-precision"] {
+  --success: #5FD39B;
+  --warning: #E0AF68;
+  --danger: #F7768E;
+  --info: #7AA2F7;
+}
+[data-theme="research-intelligence"] {
+  --success: #2A7F5E;
+  --warning: #B05F16;
+  --danger: #B03A3A;
+  --info: #1E5AA8;
+}
+[data-theme="brand-keynote"] {
+  --success: #8FBF9F;
+  --warning: #C9A86A;
+  --danger: #FF6B5A;
+  --info: #8FA8FF;
+}
+
+

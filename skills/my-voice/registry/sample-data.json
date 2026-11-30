@@ -1,0 +1,378 @@
+{
+  "schema": "my-voice.component-samples/1",
+  "note": "所有公司、数字、客户、日期和结论均为版式示例；交付前必须替换为真实内容与来源。",
+  "samples": {
+    "brand.hero-statement": {
+      "eyebrow": "OVO / PROVE ANYTHING",
+      "statement": "Agent 说完成了，\n只是一项待验证的声明。",
+      "lede": "把执行、证据和验收拆开，才能知道结果是否真的发生。",
+      "proof_points": [
+        {
+          "value": "5",
+          "label": "类记录"
+        },
+        {
+          "value": "P0–P4",
+          "label": "证明分级"
+        },
+        {
+          "value": "3",
+          "label": "产品共用"
+        }
+      ],
+      "brand": "OVO FAMILY",
+      "meta": [
+        "2026-11-30",
+        "管理层讨论稿"
+      ],
+      "source": "示例：OVO 验收契约；仅用于版式演示",
+      "motif": "rings"
+    },
+    "evidence.fact-grid": {
+      "eyebrow": "证据 / EVIDENCE",
+      "title": "四条事实支撑判断，两处缺口仍未覆盖",
+      "lede": "每条事实保留证据编号、来源和时间；缺口不补记忆。",
+      "facts": [
+        {
+          "id": "E01",
+          "claim": "Product X 于 2026 年 11 月发布，定价 99 美元/月。",
+          "source": "官方发布页",
+          "date": "2026-11",
+          "status": "supported"
+        },
+        {
+          "id": "E02",
+          "claim": "发布会现场出现超过 10 秒的响应延迟。",
+          "source": "媒体报道 A",
+          "date": "2026-11-18",
+          "status": "supported"
+        },
+        {
+          "id": "E03",
+          "claim": "公司称延迟来自演示环境网络，正式版本低于 2 秒。",
+          "source": "媒体报道 B",
+          "date": "2026-11-19",
+          "status": "partial"
+        },
+        {
+          "id": "E04",
+          "claim": "竞品 Product Y 定价 59 美元/月，含 5 个并发任务。",
+          "source": "竞品定价页",
+          "date": "2026-11",
+          "status": "supported"
+        }
+      ],
+      "gap": "缺少真实迁移案例；两处延迟数据口径不同，不能直接比较。",
+      "source": "示例证据账本；数字与来源均为虚构",
+      "variant": "lead"
+    },
+    "finance.metric-trend": {
+      "eyebrow": "经营 / METRICS",
+      "title": "净增 43 万 ARR，但流失吃掉了 27 万",
+      "lede": "先把增长和流失拆开，再判断净增长。",
+      "metrics": [
+        {
+          "value": "163",
+          "unit": "万元",
+          "label": "期末 ARR",
+          "note": "同比 +36%",
+          "direction": "up"
+        },
+        {
+          "value": "43",
+          "unit": "万元",
+          "label": "净增 ARR",
+          "note": "同比 +12%",
+          "direction": "up"
+        },
+        {
+          "value": "27",
+          "unit": "万元",
+          "label": "流失与降级",
+          "note": "占期初 22.5%",
+          "direction": "down"
+        }
+      ],
+      "series": {
+        "label": "ARR",
+        "unit": "万元",
+        "labels": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4"
+        ],
+        "values": [
+          120,
+          132,
+          148,
+          163
+        ]
+      },
+      "insight": "净增长率掩盖了两条曲线：新客增长和流失同时变大。",
+      "source": "示例财务系统 2026 财年；ARR 口径为期末经常性收入"
+    },
+    "product.business-bento": {
+      "eyebrow": "产品矩阵 / PORTFOLIO",
+      "title": "四个产品，四种结构性缺口",
+      "lede": "不是四条流水线，而是四个独立可委托的能力。",
+      "items": [
+        {
+          "label": "Askovo",
+          "value": "专业能力缺口",
+          "desc": "研究执行与需求验证，让产品决定回到真实证据上。",
+          "span": "wide",
+          "accent": true
+        },
+        {
+          "label": "Growovo",
+          "value": "市场增长缺口",
+          "desc": "在明确授权内持续完成增长运营。",
+          "span": "normal",
+          "accent": false
+        },
+        {
+          "label": "Verovo",
+          "value": "经济监督缺口",
+          "desc": "把 AI 成本连接到已验收的任务结果。",
+          "span": "normal",
+          "accent": false
+        },
+        {
+          "label": "Folovo",
+          "value": "内容生产缺口",
+          "desc": "从多源信号到简报、初稿和可发布成稿。",
+          "span": "wide",
+          "accent": false
+        }
+      ],
+      "source": "示例：OVO 产品族；仅用于版式演示",
+      "variant": "hero"
+    },
+    "workflow.animated-flow": {
+      "eyebrow": "内容流水线 / WORKFLOW",
+      "title": "从信号到成稿，五步都有回执",
+      "lede": "每一步的产出都可检查；证据不足就停在原地。",
+      "steps": [
+        {
+          "no": "01",
+          "title": "采集",
+          "desc": "按关键词与来源配置做一次任务式检索。",
+          "output": "items.jsonl"
+        },
+        {
+          "no": "02",
+          "title": "研究",
+          "desc": "保留来源、引语与口径，建立证据账本。",
+          "output": "facts.jsonl"
+        },
+        {
+          "no": "03",
+          "title": "选题",
+          "desc": "从证据缺口和冲突里提出可写的角度。",
+          "output": "topics.json"
+        },
+        {
+          "no": "04",
+          "title": "成稿",
+          "desc": "按平台结构逐节写，保留行内引用。",
+          "output": "draft.md"
+        },
+        {
+          "no": "05",
+          "title": "复核",
+          "desc": "检查引用、数字、来源多样性和平台 fit。",
+          "output": "review.json"
+        }
+      ],
+      "active_step": "03",
+      "note_left": "证据门在选题前拦截",
+      "note_right": "人工确认门不可跳过",
+      "source": "示例：Folovo 内容工作流；仅用于版式演示",
+      "output_label": "产出",
+      "variant": "focus"
+    },
+    "product.walkthrough": {
+      "eyebrow": "产品 / WALKTHROUGH",
+      "title": "一张任务卡，先对齐再执行",
+      "lede": "界面只保留三个区域：任务、证据、下一步。",
+      "ui": {
+        "title": "Folovo / 项目工作台",
+        "tabs": [
+          "任务卡",
+          "证据",
+          "下一步"
+        ],
+        "rows": [
+          {
+            "label": "阶段",
+            "value": "研究 · 证据门未过"
+          },
+          {
+            "label": "证据",
+            "value": "7 条 · 4 个独立来源"
+          },
+          {
+            "label": "缺口",
+            "value": "缺少官方定价页"
+          },
+          {
+            "label": "下一步",
+            "value": "接受缺口或补源"
+          }
+        ],
+        "note": "示例界面，非真实截图"
+      },
+      "callouts": [
+        {
+          "no": "01",
+          "title": "任务卡",
+          "desc": "先复述理解，再让用户确认平台、读者和长度。"
+        },
+        {
+          "no": "02",
+          "title": "证据账本",
+          "desc": "每条事实带来源、引语和边界；缺口保持可见。"
+        },
+        {
+          "no": "03",
+          "title": "下一步",
+          "desc": "Agent 查询 next，不硬编码流程，也不自动过门。"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "3",
+          "label": "人工确认门"
+        },
+        {
+          "value": "4",
+          "label": "平台 profile"
+        },
+        {
+          "value": "1",
+          "label": "项目状态"
+        }
+      ],
+      "source": "示例：Folovo 交互稿；界面为示意"
+    },
+    "roadmap.milestone-story": {
+      "eyebrow": "路线图 / ROADMAP",
+      "title": "先证明一条链，再扩平台",
+      "lede": "每个阶段都有退出标准；未过门不进入下一阶段。",
+      "milestones": [
+        {
+          "phase": "2026 Q3",
+          "name": "项目与选题",
+          "desc": "项目工作区、开放输入、证据账本、选题与大纲。",
+          "evidence": "退出标准：从一篇文章完成选题和大纲。",
+          "now": false
+        },
+        {
+          "phase": "2026 Q4",
+          "name": "平台成稿",
+          "desc": "逐节成稿、引用台账、平台变体与质量门。",
+          "evidence": "退出标准：完成 3 个真实选题的端到端成稿。",
+          "now": false
+        },
+        {
+          "phase": "2026 Q4",
+          "name": "Agent 控制面",
+          "desc": "next 控制面、host search、HTML 与交付包。",
+          "evidence": "退出标准：Agent 不硬编码流程完成一条真实任务。",
+          "now": true
+        },
+        {
+          "phase": "2027",
+          "name": "产品化",
+          "desc": "风格配置、跨项目索引、成本回执与外部接口。",
+          "evidence": "退出标准：L2/L3 验收，至少 3 个外部用户完成任务。",
+          "now": false
+        }
+      ],
+      "source": "示例：Folovo 产品路线图；日期与目标仅用于版式演示",
+      "focus": "当前只做一件事：把 Folovo 的 deck 输出接到 My Voice 渲染器，并用一个真实项目验收。"
+    },
+    "strategy.decision-matrix": {
+      "eyebrow": "决策 / DECISION",
+      "title": "先做组件库，不先做动画平台",
+      "lede": "按投入产出比排序，而不是按效果炫目程度。",
+      "options": [
+        "方案 A：业务组件库",
+        "方案 B：动画平台",
+        "方案 C：每次从零生成"
+      ],
+      "criteria": [
+        "交付速度",
+        "跨页一致性",
+        "维护成本",
+        "可验证性"
+      ],
+      "matrix": [
+        {
+          "criterion": "交付速度",
+          "values": [
+            "高",
+            "低",
+            "中"
+          ]
+        },
+        {
+          "criterion": "跨页一致性",
+          "values": [
+            "高",
+            "中",
+            "低"
+          ]
+        },
+        {
+          "criterion": "维护成本",
+          "values": [
+            "低",
+            "高",
+            "中"
+          ]
+        },
+        {
+          "criterion": "可验证性",
+          "values": [
+            "高",
+            "中",
+            "低"
+          ]
+        }
+      ],
+      "recommendation": "先做 A：9 个高频组件覆盖多数商业页；动画平台等真实需求出现后再评估。",
+      "source": "示例：My Voice 组件层评估；评级为判断，不是测量值"
+    },
+    "product.exploded-view": {
+      "eyebrow": "结构 / EXPLODED VIEW",
+      "title": "三个模块决定整机厚度",
+      "lede": "示意图只解释结构关系，不替代工程图。",
+      "parts": [
+        {
+          "no": "01",
+          "name": "计算模块",
+          "desc": "主算力与散热，决定厚度下限。"
+        },
+        {
+          "no": "02",
+          "name": "感知模块",
+          "desc": "摄像头与传感器，决定正面开孔。"
+        },
+        {
+          "no": "03",
+          "name": "电池模块",
+          "desc": "容量与重心，决定佩戴配重。"
+        },
+        {
+          "no": "04",
+          "name": "结构件",
+          "desc": "外壳与铰链，决定维修路径。"
+        }
+      ],
+      "view_label": "概念分解图 · 非实拍 · 非工程图",
+      "source": "示例：AI 硬件概念结构；尺寸、材质与成本未提供"
+    }
+  }
+}

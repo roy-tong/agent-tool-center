@@ -1,2 +1,5 @@
 .DS_Store
 90-历史版本/
+rendered/
+__pycache__/
+*.pyc

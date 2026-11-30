@@ -1,0 +1,64 @@
+# Preference Record — 个人审美偏好记录
+# 用途：成对比较，不靠 Agent 自评分数。字段说明见 references/deck-visual-qa.md。
+
+version: 1
+observer: user
+records:
+  - id: pref-001
+    date: 2026-11-30
+    material: golf-management-review
+    context: management_report
+    dimension: information_density
+    pair:
+      a:
+        id: a-editorial-dense
+        style: editorial_dense
+        density: L4
+        notes: 保留完整经营证据，标题结论化
+      b:
+        id: b-sparse-hero
+        style: sparse_hero
+        density: L2
+        notes: 大字主张，证据进附录
+    choice: a
+    reason: 管理层需要在同一页看到决策依据，不能把证据推到附录
+    status: hypothesis
+    confidence: medium
+
+  - id: pref-002
+    date: 2026-11-30
+    material: ovo-series-b
+    context: investor_bp
+    dimension: visual_intensity
+    pair:
+      a:
+        id: a-venture-warm
+        style: venture_narrative
+        notes: 暖白底、珊瑚强调、强留白
+      b:
+        id: b-technical-dark
+        style: technical_precision
+        notes: 深色底、青绿数据色、工程感
+    choice: a
+    reason: 融资材料需要品牌感，深色技术风会削弱可读性
+    status: hypothesis
+    confidence: low
+
+  - id: pref-003
+    date: 2026-11-30
+    material: agent-product-deck
+    context: product_solution
+    dimension: motion_intensity
+    pair:
+      a:
+        id: a-static
+        style: static
+        notes: 仅图表揭示
+      b:
+        id: b-shared-morph
+        style: shared_morph
+        notes: 架构模块跨页放大
+    choice: null
+    reason: 待真实播放对比；当前不预设
+    status: open
+    confidence: none

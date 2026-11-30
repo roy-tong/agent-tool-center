@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="executive-editorial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>证据页 · Evidence</title>
+<link rel="stylesheet" href="../themes.css">
+<link rel="stylesheet" href="../deck.css">
+<link rel="stylesheet" href="../motion.css">
+</head>
+<body class="single">
+<main class="slide" data-density="L4">
+  <header class="slide-head">
+    <div class="brand">示例科技 / THE PROOF</div>
+    <div class="eyebrow">交付效率</div>
+  </header>
+
+  <div class="slide-body">
+    <h1 class="title">交付周期连续四个季度下降，但还没到目标</h1>
+
+    <div class="evidence">
+      <figure class="chart-block">
+        <figcaption>
+          <div class="chart-title">平均交付周期（天）</div>
+          <div class="chart-unit">从项目启动到客户验收，越低越好；虚线为目标 7 天</div>
+        </figcaption>
+        <div class="chart" data-motion="chart_grow">
+          <svg viewBox="0 0 760 340" role="img" aria-label="平均交付周期从 2025 年第四季度 16.8 天下降到 2026 年第三季度 9.2 天，目标为 7 天">
+            <g>
+              <line class="grid-line" x1="58" y1="24" x2="740" y2="24"/>
+              <line class="grid-line" x1="58" y1="93" x2="740" y2="93"/>
+              <line class="grid-line" x1="58" y1="162" x2="740" y2="162"/>
+              <line class="grid-line" x1="58" y1="231" x2="740" y2="231"/>
+              <line class="axis-line" x1="58" y1="300" x2="740" y2="300"/>
+            </g>
+            <g class="chart-label" text-anchor="end">
+              <text x="44" y="29">20</text>
+              <text x="44" y="98">15</text>
+              <text x="44" y="167">10</text>
+              <text x="44" y="236">5</text>
+              <text x="44" y="305">0</text>
+            </g>
+            <text class="chart-label" x="14" y="16">天</text>
+
+            <g>
+              <rect class="bar-a" x="94" y="68.2" width="92" height="231.8"/>
+              <rect class="bar-a" x="265" y="105.4" width="92" height="194.6"/>
+              <rect class="bar-a" x="436" y="139.9" width="92" height="160.1"/>
+              <rect class="bar-a" x="607" y="173" width="92" height="127"/>
+            </g>
+            <g class="chart-value" text-anchor="middle">
+              <text x="140" y="58">16.8</text>
+              <text x="311" y="95">14.1</text>
+              <text x="482" y="130">11.6</text>
+              <text x="653" y="163">9.2</text>
+            </g>
+            <g class="chart-label" text-anchor="middle">
+              <text x="140" y="324">2025 Q4</text>
+              <text x="311" y="324">2026 Q1</text>
+              <text x="482" y="324">2026 Q2</text>
+              <text x="653" y="324">2026 Q3</text>
+            </g>
+
+            <line class="target-line" x1="58" y1="203.4" x2="740" y2="203.4"/>
+          </svg>
+        </div>
+        <div class="legend">
+          <span class="legend-item"><span class="swatch swatch--a"></span>实际周期</span>
+          <span class="legend-item"><span class="swatch swatch--target"></span>目标线</span>
+        </div>
+      </figure>
+
+      <div class="insights" data-motion="stagger">
+        <div class="insight">
+          <h3>连续四季下降，不是单点波动</h3>
+          <p>累计下降 45%，每一季都比上一季低，方向稳定。</p>
+        </div>
+        <div class="insight">
+          <h3>下降来自合并执行与校验</h3>
+          <p>同一责任人对结果负责，减少了交接和返工。</p>
+        </div>
+        <div class="insight">
+          <h3>仍高于 7 天目标</h3>
+          <p>剩余瓶颈在客户侧确认等待，不在执行环节。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="takeaway">
+      <strong>下一步</strong>
+      <span>先压缩客户确认等待，再谈进一步自动化；继续加执行工具不会解决这段等待。</span>
+    </div>
+  </div>
+
+  <div class="source">
+    <span>来源：示例项目后台 2025Q4–2026Q3，口径为启动到验收，n=48；数据仅用于版式演示</span>
+    <span>示例数据</span>
+  </div>
+  <div class="footer">
+    <span>示例科技 · 管理层讨论稿</span>
+    <span>03 / 10</span>
+  </div>
+</main>
+<script src="../deck.js"></script>
+<script src="../motion.js"></script>
+</body>
+</html>

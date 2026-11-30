@@ -1,0 +1,56 @@
+# Chart Spec — 示例：交付周期趋势
+# 说明见 references/chart-intelligence.md
+
+id: chart.delivery_cycle
+question: 交付周期是否连续下降，离目标还有多远
+relationship: change_over_time
+title: 交付周期连续四个季度下降，但还没到目标
+subtitle: 平均交付周期（天），从启动到客户验收；虚线为目标 7 天
+
+data:
+  source: 示例项目后台 2025Q4–2026Q3
+  file: assets/data/delivery-cycle.csv
+  time_window: 2025Q4–2026Q3
+  grain: quarter
+  denominator: 48 个项目
+  sample_caveat: 仅覆盖单一品类；客户侧等待计入周期
+  actual_or_derived: actual
+
+encoding:
+  x: quarter
+  y: average_cycle_days
+  mark: bar
+  y_unit: 天
+  zero_baseline: true
+  color_role: data-actual
+  target:
+    value: 7
+    style: dashed
+    label: 目标 7 天
+  direct_labels: true
+  legend: false
+
+ibcs:
+  actual_style: solid_fill
+  target_style: dashed_line
+  variance: none
+  note: 借鉴 IBCS 语义，不声称符合认证
+
+annotations:
+  - text: 合并执行与校验后开始下降
+    at: 2026Q1
+  - text: 仍高于目标
+    at: 2026Q3
+
+quality:
+  missing_values: none
+  rounding: 一位小数
+  cross_page_consistency: 与附录表 2026Q3 一致
+  caveats:
+    - 样本量小
+    - 客户侧等待不可控
+
+output:
+  html: assets/charts/trend-line.html
+  pptx: native_chart
+  pdf: final_static

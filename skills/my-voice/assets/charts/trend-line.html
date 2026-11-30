@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="executive-editorial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>图表 · 趋势折线</title>
+<link rel="stylesheet" href="../themes.css">
+<link rel="stylesheet" href="../deck.css">
+<link rel="stylesheet" href="charts.css">
+<link rel="stylesheet" href="../motion.css">
+</head>
+<body class="single">
+<main class="slide chart-slide" data-density="L4">
+  <header class="slide-head">
+    <div class="brand">示例科技 / CHART LAB</div>
+    <div class="eyebrow">时间变化 · Change over time</div>
+  </header>
+
+  <div class="slide-body">
+    <h1 class="title">交付周期连续八个季度下降，预测仍高于目标</h1>
+    <p class="lede">实际值、预测值与 7 天目标分开编码；预测不是承诺。</p>
+
+    <div class="chart-page">
+      <figure class="chart-main">
+        <div class="chart-frame">
+          <svg viewBox="0 0 760 360" role="img" aria-label="平均交付周期从 2024 年第一季度 12.8 天下降到 2025 年第四季度 8.7 天，预测到 2026 年第四季度 7.2 天，目标为 7 天">
+            <rect x="483" y="30" width="237" height="270" fill="var(--surface-2)" opacity="0.45"/>
+            <text class="ibcs-label" x="710" y="48" text-anchor="end">预测</text>
+
+            <g class="ibcs-grid">
+              <line x1="70" y1="30" x2="720" y2="30"/>
+              <line x1="70" y1="107" x2="720" y2="107"/>
+              <line x1="70" y1="184" x2="720" y2="184"/>
+              <line x1="70" y1="261" x2="720" y2="261"/>
+            </g>
+            <line class="ibcs-axis" x1="70" y1="300" x2="720" y2="300"/>
+
+            <g class="ibcs-label" text-anchor="end">
+              <text x="56" y="35">14</text>
+              <text x="56" y="112">10</text>
+              <text x="56" y="189">6</text>
+              <text x="56" y="266">2</text>
+              <text x="56" y="305">0</text>
+            </g>
+            <text class="ibcs-label" x="14" y="22">天</text>
+
+            <polyline points="70,53.1 129,66.6 188,78.2 247,89.8 306,103.3 365,114.9 424,124.5 483,132.2"
+              fill="none" stroke="var(--actual)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="483,132.2 542,139.9 601,147.6 660,153.4 719,161.1"
+              fill="none" stroke="var(--forecast)" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>
+
+            <g fill="var(--actual)">
+              <circle cx="70" cy="53.1" r="4.5"/>
+              <circle cx="129" cy="66.6" r="4.5"/>
+              <circle cx="188" cy="78.2" r="4.5"/>
+              <circle cx="247" cy="89.8" r="4.5"/>
+              <circle cx="306" cy="103.3" r="4.5"/>
+              <circle cx="365" cy="114.9" r="4.5"/>
+              <circle cx="424" cy="124.5" r="4.5"/>
+              <circle cx="483" cy="132.2" r="4.5"/>
+            </g>
+            <g fill="var(--bg)" stroke="var(--forecast)" stroke-width="2.5">
+              <circle cx="542" cy="139.9" r="4.5"/>
+              <circle cx="601" cy="147.6" r="4.5"/>
+              <circle cx="660" cy="153.4" r="4.5"/>
+              <circle cx="719" cy="161.1" r="4.5"/>
+            </g>
+
+            <line class="ibcs-target" x1="70" y1="165" x2="720" y2="165"/>
+            <text class="ibcs-annotation" x="716" y="182" text-anchor="end">目标 7 天</text>
+
+            <g class="ibcs-label" text-anchor="middle">
+              <text x="70" y="330">2024 Q1</text>
+              <text x="188" y="330">2024 Q3</text>
+              <text x="306" y="330">2025 Q1</text>
+              <text x="424" y="330">2025 Q3</text>
+              <text x="542" y="330">2026 Q1</text>
+              <text x="660" y="330">2026 Q3</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption class="chart-caption">
+          <span>示例：平均交付周期（天），从启动到客户验收</span>
+          <span>实际 2024Q1–2025Q4 · 预测 2026Q1–Q4</span>
+        </figcaption>
+        <div class="chart-legend">
+          <span><i class="line" style="color:var(--actual)"></i>实际</span>
+          <span><i class="dash" style="color:var(--forecast)"></i>预测</span>
+          <span><i class="dash" style="color:var(--budget)"></i>目标</span>
+        </div>
+      </figure>
+
+      <aside class="chart-aside">
+        <div class="insight">
+          <h3>实际值连续八个季度下降</h3>
+          <p>从 12.8 天降到 8.7 天，方向稳定，不是单季波动。</p>
+        </div>
+        <div class="insight">
+          <h3>预测仍高于 7 天目标</h3>
+          <p>按当前斜率，2026Q4 为 7.2 天，仍有 0.2 天缺口。</p>
+        </div>
+        <div class="insight">
+          <h3>下一瓶颈在客户确认</h3>
+          <p>执行环节已压缩，剩余等待主要在客户侧确认。</p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="takeaway">
+      <strong>判断</strong>
+      <span>把客户确认等待纳入下一阶段目标；继续压执行不会解决最后一公里。</span>
+    </div>
+  </div>
+
+  <div class="source">
+    <span>来源：示例项目后台 2024Q1–2026Q4；实际与预测分线，预测假设已写入备注；仅用于版式演示</span>
+    <span>示例数据</span>
+  </div>
+  <div class="footer">
+    <span>示例科技 · CHART LAB</span>
+    <span>02 / 06</span>
+  </div>
+</main>
+<script src="../deck.js"></script>
+<script src="../motion.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>my-voice deck layouts</title>
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="deck.css">
+</head>
+<body class="gallery">
+  <header class="preview-head">
+    <div>
+      <h1>my-voice deck layouts</h1>
+      <p>10 个 1600×900 页型 · 示例内容仅用于版式演示，交付前替换。点主题切换全部预览；动效预览加 <code>?motion=1</code>。</p>
+    </div>
+    <div class="toolbar" id="themes">
+      <button class="btn is-active" data-theme="executive-editorial">Executive</button>
+      <button class="btn" data-theme="venture-narrative">Venture</button>
+      <button class="btn" data-theme="product-minimalism">Product</button>
+      <button class="btn" data-theme="technical-precision">Technical</button>
+      <button class="btn" data-theme="research-intelligence">Research</button>
+      <button class="btn" data-theme="brand-keynote">Keynote</button>
+    </div>
+  </header>
+
+  <div class="gallery-grid" id="grid">
+    <figure class="frame">
+      <figcaption class="frame-label"><span>01 · cover / L1</span><span>cover.html</span></figcaption>
+      <div class="frame-view"><iframe src="layouts/cover.html?theme=executive-editorial" title="cover"></iframe></div>
+    </figure>
+    <figure class="frame">
+      <figcaption class="frame-label"><span>02 · section / L1</span><span>section.html</span></figcaption>
+      <div class="frame-view"><iframe src="layouts/section.html?theme=executive-editorial" title="section"></iframe></div>
+    </figure>
+    <figure class="frame">
+      <figcaption class="frame-label"><span>03 · assertion / L2</span><span>assertion.html</span></figcaption>
+      <div class="frame-view"><iframe src="layouts/assertion.html?theme=executive-editorial" title="assertion"></iframe></div>
+    </figure>
+    <figure class="frame">
+      <figcaption class="frame-label"><span>04 · evidence / L4</span><span>evidence.html</span></figcaption>
+      <div class="frame-view"><iframe src="layouts/evidence.html?theme=executive-editorial" title="evidence"></iframe></div>
+    </figure>
+    <figure class="frame">
+      <figcaption class="frame-label"><span>05 · comparison / L4</span><span>comparison.html</span></figcaption>
+      <div class="frame-view"><iframe src="layouts/comparison.html?theme=executive-editorial" title="comparison"></iframe></div>
+    </figure>
+    <figure class="frame">
+      <figcaption class="frame-label"><span>06 · flow / L3</span><span>flow.html</span></figcaption>
+      <div class="frame-view"><iframe src="layouts/flow.html?theme=executive-editorial" title="flow"></iframe></div>
+    </figure>
+    <figure class="frame">
+      <figcaption class="frame-label"><span>07 · architecture / L3</span><span>architecture.html</span></figcaption>
+      <div class="frame-view"><iframe src="layouts/architecture.html?theme=executive-editorial" title="architecture"></iframe></div>
+    </figure>
+    <figure class="frame">
+      <figcaption class="frame-label"><span>08 · product / L3</span><span>product.html</span></figcaption>
+      <div class="frame-view"><iframe src="layouts/product.html?theme=executive-editorial" title="product"></iframe></div>
+    </figure>
+    <figure class="frame">
+      <figcaption class="frame-label"><span>09 · table / L5</span><span>table.html</span></figcaption>
+      <div class="frame-view"><iframe src="layouts/table.html?theme=executive-editorial" title="table"></iframe></div>
+    </figure>
+    <figure class="frame">
+      <figcaption class="frame-label"><span>10 · timeline / L3</span><span>timeline.html</span></figcaption>
+      <div class="frame-view"><iframe src="layouts/timeline.html?theme=executive-editorial" title="timeline"></iframe></div>
+    </figure>
+  </div>
+
+<script>
+  const buttons = document.querySelectorAll('#themes .btn');
+  const frames = document.querySelectorAll('.frame-view iframe');
+  const views = document.querySelectorAll('.frame-view');
+
+  const fit = () => {
+    views.forEach((view) => {
+      view.style.setProperty('--frame-scale', String(view.clientWidth / 1600));
+    });
+  };
+  window.addEventListener('resize', fit);
+  fit();
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      buttons.forEach((b) => b.classList.toggle('is-active', b === button));
+      const theme = button.dataset.theme;
+      frames.forEach((frame) => {
+        const base = frame.getAttribute('src').split('?')[0];
+        frame.setAttribute('src', `${base}?theme=${theme}`);
+      });
+    });
+  });
+</script>
+</body>
+</html>

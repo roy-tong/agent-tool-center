@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>my-voice presentation components</title>
+<link rel="stylesheet" href="../assets/themes.css">
+<link rel="stylesheet" href="../assets/deck.css">
+</head>
+<body class="gallery">
+<header class="preview-head">
+  <div>
+    <h1>my-voice presentation components</h1>
+    <p>9 个业务语义组件 · 1600×900 · 样例内容仅用于版式演示，交付前替换。点主题切换全部预览；动效预览加 <code>?motion=1</code>。</p>
+  </div>
+  <div class="toolbar" id="themes"><button class="btn is-active" data-theme="executive-editorial">Executive</button><button class="btn" data-theme="venture-narrative">Venture</button><button class="btn" data-theme="product-minimalism">Product</button><button class="btn" data-theme="technical-precision">Technical</button><button class="btn" data-theme="research-intelligence">Research</button><button class="btn" data-theme="brand-keynote">Keynote</button></div>
+</header>
+<div class="gallery-grid" id="grid">
+<figure class="frame"><figcaption class="frame-label"><span>01 · brand / Hero Statement</span><span>brand.hero-statement</span></figcaption><div class="frame-view"><iframe src="components/brand-hero-statement.html?theme=executive-editorial" title="brand.hero-statement"></iframe></div></figure><figure class="frame"><figcaption class="frame-label"><span>02 · evidence / Fact Grid</span><span>evidence.fact-grid</span></figcaption><div class="frame-view"><iframe src="components/evidence-fact-grid.html?theme=executive-editorial" title="evidence.fact-grid"></iframe></div></figure><figure class="frame"><figcaption class="frame-label"><span>03 · finance / Metric & Trend</span><span>finance.metric-trend</span></figcaption><div class="frame-view"><iframe src="components/finance-metric-trend.html?theme=executive-editorial" title="finance.metric-trend"></iframe></div></figure><figure class="frame"><figcaption class="frame-label"><span>04 · product / Business Bento</span><span>product.business-bento</span></figcaption><div class="frame-view"><iframe src="components/product-business-bento.html?theme=executive-editorial" title="product.business-bento"></iframe></div></figure><figure class="frame"><figcaption class="frame-label"><span>05 · workflow / Animated Workflow</span><span>workflow.animated-flow</span></figcaption><div class="frame-view"><iframe src="components/workflow-animated-flow.html?theme=executive-editorial" title="workflow.animated-flow"></iframe></div></figure><figure class="frame"><figcaption class="frame-label"><span>06 · product / Product Walkthrough</span><span>product.walkthrough</span></figcaption><div class="frame-view"><iframe src="components/product-walkthrough.html?theme=executive-editorial" title="product.walkthrough"></iframe></div></figure><figure class="frame"><figcaption class="frame-label"><span>07 · roadmap / Milestone Story</span><span>roadmap.milestone-story</span></figcaption><div class="frame-view"><iframe src="components/roadmap-milestone-story.html?theme=executive-editorial" title="roadmap.milestone-story"></iframe></div></figure><figure class="frame"><figcaption class="frame-label"><span>08 · strategy / Decision Matrix</span><span>strategy.decision-matrix</span></figcaption><div class="frame-view"><iframe src="components/strategy-decision-matrix.html?theme=executive-editorial" title="strategy.decision-matrix"></iframe></div></figure><figure class="frame"><figcaption class="frame-label"><span>09 · product / Exploded View</span><span>product.exploded-view</span></figcaption><div class="frame-view"><iframe src="components/product-exploded-view.html?theme=executive-editorial" title="product.exploded-view"></iframe></div></figure>
+</div>
+<script>
+  const buttons = document.querySelectorAll('#themes .btn');
+  const views = document.querySelectorAll('.frame-view');
+  const fit = () => views.forEach((view) => view.style.setProperty('--frame-scale', String(view.clientWidth / 1600)));
+  buttons.forEach((button) => button.addEventListener('click', () => {
+    buttons.forEach((item) => item.classList.toggle('is-active', item === button));
+    const theme = button.dataset.theme;
+    document.querySelectorAll('.frame-view iframe').forEach((frame) => {
+      const url = new URL(frame.src, window.location.href);
+      url.searchParams.set('theme', theme);
+      frame.src = url.toString();
+    });
+  }));
+  window.addEventListener('resize', fit);
+  fit();
+</script>
+</body>
+</html>
