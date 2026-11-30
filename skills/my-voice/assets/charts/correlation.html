@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="executive-editorial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>图表 · 关联</title>
+<link rel="stylesheet" href="../themes.css">
+<link rel="stylesheet" href="../deck.css">
+<link rel="stylesheet" href="charts.css">
+<link rel="stylesheet" href="../motion.css">
+</head>
+<body class="single">
+<main class="slide chart-slide" data-density="L4">
+  <header class="slide-head">
+    <div class="brand">示例科技 / CHART LAB</div>
+    <div class="eyebrow">关联 · Correlation</div>
+  </header>
+
+  <div class="slide-body">
+    <h1 class="title">使用深度与续费同向，但不能直接当成因果</h1>
+    <p class="lede">16 个账户的月度使用深度与续费概率；两个反例值得看。</p>
+
+    <div class="chart-page">
+      <figure class="chart-main">
+        <div class="chart-frame">
+          <svg viewBox="0 0 760 360" role="img" aria-label="16 个账户的月度使用深度与续费概率散点图，整体同向，但存在高使用低续费和低使用高续费的反例">
+            <g class="ibcs-grid">
+              <line x1="70" y1="30" x2="720" y2="30"/>
+              <line x1="70" y1="97.5" x2="720" y2="97.5"/>
+              <line x1="70" y1="165" x2="720" y2="165"/>
+              <line x1="70" y1="232.5" x2="720" y2="232.5"/>
+              <line x1="232.5" y1="30" x2="232.5" y2="300"/>
+              <line x1="395" y1="30" x2="395" y2="300"/>
+              <line x1="557.5" y1="30" x2="557.5" y2="300"/>
+            </g>
+            <line class="ibcs-axis" x1="70" y1="300" x2="720" y2="300"/>
+            <line class="ibcs-axis" x1="70" y1="30" x2="70" y2="300"/>
+
+            <line x1="148" y1="197.4" x2="674.5" y2="54.3" stroke="var(--budget)" stroke-width="2" stroke-dasharray="7 6"/>
+
+            <g class="ibcs-actual" fill-opacity="0.85">
+              <circle cx="148" cy="197.4" r="6"/>
+              <circle cx="187" cy="178.5" r="6"/>
+              <circle cx="226" cy="189.3" r="6"/>
+              <circle cx="271.5" cy="159.6" r="6"/>
+              <circle cx="304" cy="143.4" r="6"/>
+              <circle cx="343" cy="151.5" r="6"/>
+              <circle cx="382" cy="129.9" r="6"/>
+              <circle cx="414.5" cy="135.3" r="6"/>
+              <circle cx="447" cy="111" r="6"/>
+              <circle cx="479.5" cy="116.4" r="6"/>
+              <circle cx="512" cy="94.8" r="6"/>
+              <circle cx="538" cy="102.9" r="6"/>
+              <circle cx="570.5" cy="78.6" r="6"/>
+              <circle cx="603" cy="86.7" r="6"/>
+              <circle cx="642" cy="62.4" r="6"/>
+              <circle cx="674.5" cy="54.3" r="6"/>
+            </g>
+
+            <circle class="ibcs-highlight" cx="479.5" cy="116.4" r="9" fill-opacity="0.95"/>
+            <circle class="ibcs-highlight" cx="271.5" cy="159.6" r="9" fill-opacity="0.95"/>
+
+            <g class="ibcs-label" text-anchor="end">
+              <text x="56" y="35">100%</text>
+              <text x="56" y="102">75%</text>
+              <text x="56" y="170">50%</text>
+              <text x="56" y="237">25%</text>
+              <text x="56" y="305">0%</text>
+            </g>
+            <g class="ibcs-label" text-anchor="middle">
+              <text x="70" y="330">0</text>
+              <text x="232.5" y="330">25</text>
+              <text x="395" y="330">50</text>
+              <text x="557.5" y="330">75</text>
+              <text x="720" y="330">100</text>
+            </g>
+            <text class="ibcs-label" x="370" y="352" text-anchor="middle">月度使用深度（功能覆盖 %）</text>
+            
+
+
+
+          </svg>
+        </div>
+        <figcaption class="chart-caption">
+          <span>示例：账户级使用深度与续费率（%）</span>
+          <span>n=16 · 观察期 90 天</span>
+        </figcaption>
+        <div class="chart-legend">
+          <span><i style="background:var(--actual)"></i>账户</span>
+          <span><i style="background:var(--data-2)"></i>反例</span>
+          <span><i class="dash" style="color:var(--budget)"></i>趋势线（示意）</span>
+        </div>
+      </figure>
+
+      <aside class="chart-aside">
+        <div class="insight">
+          <h3>整体同向，但不是因果</h3>
+          <p>使用深的账户续费更高；也可能是续费意愿高的账户更愿意用。</p>
+        </div>
+        <div class="insight">
+          <h3>两个反例说明不能只看使用率</h3>
+          <p>一个高使用账户因预算冻结流失；一个低使用账户因强集成续费。</p>
+        </div>
+        <div class="insight">
+          <h3>样本只有 16 个账户</h3>
+          <p>不能外推到全部客户；需要扩大样本并控制行业与规模。</p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="takeaway">
+      <strong>判断</strong>
+      <span>把使用深度当续费预警信号，不当续费保证；反例进入客户访谈。</span>
+    </div>
+  </div>
+
+  <div class="source">
+    <span>来源：示例产品后台 2026Q2–Q3；n=16 个付费账户；相关不代表因果；仅用于版式演示</span>
+    <span>示例数据</span>
+  </div>
+  <div class="footer">
+    <span>示例科技 · CHART LAB</span>
+    <span>05 / 06</span>
+  </div>
+</main>
+<script src="../deck.js"></script>
+<script src="../motion.js"></script>
+</body>
+</html>

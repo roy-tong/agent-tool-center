@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="executive-editorial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>图表 · 比较条形</title>
+<link rel="stylesheet" href="../themes.css">
+<link rel="stylesheet" href="../deck.css">
+<link rel="stylesheet" href="charts.css">
+<link rel="stylesheet" href="../motion.css">
+</head>
+<body class="single">
+<main class="slide chart-slide" data-density="L4">
+  <header class="slide-head">
+    <div class="brand">示例科技 / CHART LAB</div>
+    <div class="eyebrow">比较 · Comparison</div>
+  </header>
+
+  <div class="slide-body">
+    <h1 class="title">渠道成本差异主要来自线索质量，不是投放量</h1>
+    <p class="lede">同一时间窗、同一获客口径下的五个渠道；越低越好。</p>
+
+    <div class="chart-page">
+      <figure class="chart-main">
+        <div class="chart-frame">
+          <svg viewBox="0 0 760 360" role="img" aria-label="五个渠道的单客获取成本，渠道 E 最低 390 元，渠道 A 最高 620 元，目标为不高于 420 元">
+            <g class="ibcs-grid">
+              <line x1="150" y1="20" x2="150" y2="300"/>
+              <line x1="313" y1="20" x2="313" y2="300"/>
+              <line x1="476" y1="20" x2="476" y2="300"/>
+              <line x1="639" y1="20" x2="639" y2="300"/>
+            </g>
+            <line class="ibcs-axis" x1="150" y1="300" x2="720" y2="300"/>
+
+            <g class="ibcs-label">
+              <text x="10" y="52">渠道 A</text>
+              <text x="10" y="112">渠道 B</text>
+              <text x="10" y="172">渠道 C</text>
+              <text x="10" y="232">渠道 D</text>
+              <text x="10" y="292">渠道 E</text>
+            </g>
+
+            <g>
+              <rect class="ibcs-prior" x="150" y="35" width="505" height="26"/>
+              <rect class="ibcs-prior" x="150" y="95" width="440" height="26"/>
+              <rect class="ibcs-prior" x="150" y="155" width="391" height="26"/>
+              <rect class="ibcs-prior" x="150" y="215" width="350" height="26"/>
+              <rect class="ibcs-actual" x="150" y="275" width="317" height="26"/>
+            </g>
+
+            <g class="ibcs-value">
+              <text x="663" y="52">620</text>
+              <text x="598" y="112">540</text>
+              <text x="549" y="172">480</text>
+              <text x="508" y="232">430</text>
+              <text x="475" y="292">390</text>
+            </g>
+
+            <g class="ibcs-label">
+              <text x="150" y="330" text-anchor="middle">0</text>
+              <text x="313" y="330" text-anchor="middle">200</text>
+              <text x="476" y="330" text-anchor="middle">400</text>
+              <text x="639" y="330" text-anchor="middle">600</text>
+              <text x="720" y="330" text-anchor="end">元</text>
+            </g>
+
+            <line class="ibcs-target" x1="492" y1="14" x2="492" y2="304"/>
+            <text class="ibcs-annotation" x="498" y="22">目标 ≤420</text>
+          </svg>
+        </div>
+        <figcaption class="chart-caption">
+          <span>示例：单客获取成本（元），越低越好</span>
+          <span>2026 Q3 · n=1,240</span>
+        </figcaption>
+        <div class="chart-legend">
+          <span><i style="background:var(--actual)"></i>最低成本渠道</span>
+          <span><i style="background:var(--prior);opacity:.5"></i>其他渠道</span>
+          <span><i class="dash" style="color:var(--budget)"></i>目标线</span>
+        </div>
+      </figure>
+
+      <aside class="chart-aside">
+        <div class="insight">
+          <h3>最低成本渠道转化并不最高</h3>
+          <p>渠道 E 成本最低，但成交率 11%，低于渠道 C 的 16%。</p>
+        </div>
+        <div class="insight">
+          <h3>高价渠道仍有保留价值</h3>
+          <p>渠道 A 成本最高，但带来 38% 的高客单客户。</p>
+        </div>
+        <div class="insight">
+          <h3>先迁移可标准化的线索</h3>
+          <p>把渠道 A 中低客单线索转到 B/C，再评估净成本。</p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="takeaway">
+      <strong>判断</strong>
+      <span>按渠道和客单分层配置预算，不做一刀切降本。</span>
+    </div>
+  </div>
+
+  <div class="source">
+    <span>来源：示例投放后台 2026Q3；口径为单客获取成本，n=1,240；仅用于版式演示</span>
+    <span>示例数据</span>
+  </div>
+  <div class="footer">
+    <span>示例科技 · CHART LAB</span>
+    <span>01 / 06</span>
+  </div>
+</main>
+<script src="../deck.js"></script>
+<script src="../motion.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+# Scene Plan — 示例：产品机制场景
+# 字段说明见 references/deck-storyboard.md
+
+deck_id: ovo-series-b
+audience: 系列 B 投资人
+thesis: 专业 Agent 能端到端交付业务结果
+theme: venture-narrative
+motif: motif.workflow
+
+scenes:
+  - id: product_mechanism
+    purpose: 让投资人理解产品如何从目标走到可验收结果
+    entry_question: 产品到底替客户完成了哪一段？
+    landing: 三段能力合起来才构成端到端交付
+    density_mix: { L1: 0, L2: 1, L3: 3, L4: 0, L5: 0 }
+    slides:
+      - id: workflow_overview
+        assertion: 产品覆盖从需求到结果交付的完整链路
+        density: L3
+        primary_visual: five_step_workflow
+        shared_elements:
+          - workflow.research
+          - workflow.execution
+          - workflow.assurance
+        relation: continue
+        transition_in:
+          type: crossfade
+          duration_ms: 400
+          trigger: presenter
+
+      - id: research_detail
+        assertion: 研究能力把业务需求转成可决策的依据
+        density: L3
+        primary_visual: research_module_expanded
+        shared_elements: [workflow.research]
+        relation: zoom_in
+        transition_in:
+          type: shared_morph
+          duration_ms: 500
+          trigger: presenter
+        static_fallback: 左上保留全链路缩略图，高亮研究节点
+
+      - id: execution_detail
+        assertion: 执行能力完成业务操作并留下可验收记录
+        density: L3
+        primary_visual: execution_module_expanded
+        shared_elements: [workflow.execution]
+        relation: switch
+        transition_in:
+          type: shared_morph
+          duration_ms: 500
+          trigger: presenter
+        static_fallback: 左上保留全链路缩略图，高亮执行节点
+
+      - id: workflow_return
+        assertion: 三段能力合起来，才把结果交到用户手上
+        density: L2
+        primary_visual: workflow_with_outcome_metric
+        shared_elements:
+          - workflow.research
+          - workflow.execution
+          - workflow.assurance
+        relation: return
+        transition_in:
+          type: crossfade
+          duration_ms: 400
+          trigger: presenter
+
+exports:
+  html: dynamic
+  pptx: editable_preferred
+  pdf: final_static_state

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="executive-editorial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>架构页 · Architecture</title>
+<link rel="stylesheet" href="../themes.css">
+<link rel="stylesheet" href="../deck.css">
+<link rel="stylesheet" href="../motion.css">
+</head>
+<body class="single">
+<main class="slide" data-density="L3">
+  <header class="slide-head">
+    <div class="brand">示例科技 / THE MECHANISM</div>
+    <div class="eyebrow">能力架构</div>
+  </header>
+
+  <div class="slide-body">
+    <h1 class="title">能力层决定交付上限，模型数量不是</h1>
+    <p class="lede">同一套能力可以换模型、换渠道，但不能跳过研究与校验。</p>
+
+    <div class="arch mt-24">
+      <div class="layers" data-motion="stagger">
+        <div class="layer">
+          <div class="layer-label">交互层</div>
+          <div class="modules">
+            <span class="module">目标输入</span>
+            <span class="module">结果验收</span>
+            <span class="module">异常升级</span>
+          </div>
+        </div>
+        <div class="layer is-accent">
+          <div class="layer-label">能力层</div>
+          <div class="modules">
+            <span class="module is-accent">研究</span>
+            <span class="module is-accent">执行</span>
+            <span class="module is-accent">校验</span>
+            <span class="module">规则库</span>
+          </div>
+        </div>
+        <div class="layer">
+          <div class="layer-label">交付层</div>
+          <div class="modules">
+            <span class="module">结果报告</span>
+            <span class="module">操作记录</span>
+            <span class="module">审计轨迹</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="arch-side">
+        <div class="arch-callout">
+          <h3>每一层可单独替换</h3>
+          <p>模型、渠道和工具变化，不改变对交付结果的责任。</p>
+        </div>
+        <div class="arch-callout">
+          <h3>共享一套验收规则</h3>
+          <p>研究、执行、校验引用同一份标准，避免各环节各自解释。</p>
+        </div>
+        <div class="arch-callout">
+          <h3>失败必须可见</h3>
+          <p>异常回到对应层处理，不掩盖在最终结果里。</p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="trace">
+      <div>
+        <span class="eyebrow">一次任务</span>
+        <h3>如何穿过三层</h3>
+      </div>
+      <div>
+        <div class="trace-flow">
+          <span class="trace-node">目标</span>
+          <span class="trace-arrow">→</span>
+          <span class="trace-node">研究</span>
+          <span class="trace-arrow">→</span>
+          <span class="trace-node is-accent">执行</span>
+          <span class="trace-arrow">→</span>
+          <span class="trace-node">校验</span>
+          <span class="trace-arrow">→</span>
+          <span class="trace-node">交付</span>
+        </div>
+        <p class="trace-note">模型和渠道可以换；规则与验收标准不能换，否则跨页和跨项目都无法复核。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="source">
+    <span>来源：示例能力架构；仅用于版式演示，不代表真实系统实现</span>
+    <span>示例架构</span>
+  </div>
+  <div class="footer">
+    <span>示例科技 · 管理层讨论稿</span>
+    <span>06 / 10</span>
+  </div>
+</main>
+<script src="../deck.js"></script>
+<script src="../motion.js"></script>
+</body>
+</html>

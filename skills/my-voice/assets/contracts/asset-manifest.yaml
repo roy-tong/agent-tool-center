@@ -1,0 +1,67 @@
+# Asset Manifest — 示例：同一产品的跨页资产
+# truth: real | render | screenshot | concept | generated
+# real/render/screenshot 可按真实素材使用；concept/generated 必须标注概念图。
+
+deck_id: ovo-series-b
+motif: motif.workflow
+
+assets:
+  - id: product.hero.global
+    type: render
+    source: 内部 3D 渲染 v3
+    version: v3
+    file: assets/product-hero-v3.png
+    truth: render
+    shared_element: product.hero
+    used_on: [cover, product_overview]
+    constraints: 同一产品、同一光源、45° 视角、深色背景；不换材质和比例
+
+  - id: product.hero.detail
+    type: render
+    source: 内部 3D 渲染 v3（同一场景）
+    version: v3
+    file: assets/product-detail-v3.png
+    truth: render
+    shared_element: product.hero
+    used_on: [product_detail, structure]
+    constraints: 与 product.hero.global 同光源、同材质；只改变焦距和裁切
+
+  - id: ui.workspace.overview
+    type: screenshot
+    source: 测试环境 build 2026.11.28
+    version: build-20261128
+    file: assets/ui-workspace-overview.png
+    truth: screenshot
+    shared_element: ui.workspace
+    used_on: [product_overview, workflow_overview]
+    constraints: 真实 UI、真实空状态；隐去客户数据；版本号写入来源
+
+  - id: diagram.workflow.v2
+    type: diagram
+    source: 产品机制说明 v2
+    version: v2
+    file: assets/workflow-v2.svg
+    truth: concept
+    shared_element: workflow.execution
+    used_on: [workflow_overview, research_detail, execution_detail, workflow_return]
+    constraints: 节点名称、顺序、箭头语义全篇一致；不新增未实现环节
+
+  - id: chart.delivery_cycle
+    type: chart
+    source: 项目后台 2025Q4–2026Q3
+    version: 2026-11-28
+    file: assets/delivery-cycle.csv
+    truth: real
+    shared_element: metric.delivery_cycle
+    used_on: [proof, appendix]
+    constraints: 启动到验收；n=48；实际/目标分线；不重算未四舍五入的人数
+
+  - id: video.product.demo
+    type: video
+    source: 真实操作录屏
+    version: 2026-11-20
+    file: assets/product-demo-20261120.mp4
+    truth: real
+    shared_element: ui.workspace
+    used_on: [product_detail]
+    constraints: 不超过 20 秒；有静态首帧替代；不加速掩盖等待

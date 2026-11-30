@@ -1,0 +1,120 @@
+/* Motion recipes for static HTML decks.
+   Production decks should use Slidev/Presenton equivalents; this file is the
+   reference implementation for the recipes in references/deck-motion.md. */
+
+/* Only hide content after JS confirms motion is supported, so a failed script
+   or a no-JS reader still gets the final state. */
+.motion-ready [data-motion="reveal"],
+.motion-ready [data-motion="stagger"] > *,
+.motion-ready [data-motion="flow_reveal"] .flow-step,
+.motion-ready [data-motion="chart_grow"] .bar-a,
+.motion-ready [data-motion="chart_grow"] .bar-b,
+.motion-ready [data-motion="focus"] .focus-dim {
+  opacity: 0;
+}
+
+.motion-ready [data-motion="reveal"] {
+  transform: translateY(14px);
+}
+
+.motion-ready [data-motion="stagger"] > * {
+  transform: translateY(10px);
+}
+
+.motion-ready [data-motion="chart_grow"] .bar-a,
+.motion-ready [data-motion="chart_grow"] .bar-b {
+  transform: scaleY(0);
+  transform-origin: center bottom;
+  transform-box: fill-box;
+}
+
+[data-motion="reveal"],
+[data-motion="stagger"] > *,
+[data-motion="flow_reveal"] .flow-step,
+[data-motion="chart_grow"] .bar-a,
+[data-motion="chart_grow"] .bar-b,
+[data-motion="focus"] .focus-dim {
+  transition:
+    opacity 280ms cubic-bezier(.2, .7, .2, 1),
+    transform 320ms cubic-bezier(.2, .7, .2, 1);
+}
+
+[data-motion="reveal"].is-in,
+[data-motion="stagger"].is-in > *,
+[data-motion="flow_reveal"].is-in .flow-step,
+[data-motion="chart_grow"].is-in .bar-a,
+[data-motion="chart_grow"].is-in .bar-b {
+  opacity: 1;
+  transform: none;
+}
+
+/* Stagger delays are assigned by JS as --i, capped at 5 items. */
+[data-motion="stagger"].is-in > * {
+  transition-delay: calc(var(--i, 0) * 55ms);
+}
+
+[data-motion="flow_reveal"].is-in .flow-step {
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+
+[data-motion="chart_grow"].is-in .bar-a,
+[data-motion="chart_grow"].is-in .bar-b {
+  transition-duration: 560ms;
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+
+/* Focus: dim siblings, keep the target at full strength. */
+[data-motion="focus"] .focus-dim { opacity: 1; }
+[data-motion="focus"].is-in .focus-dim { opacity: 0.35; }
+[data-motion="focus"].is-in .focus-target { opacity: 1; }
+
+/* Crossfade / state change for lab and static decks. */
+.motion-ready [data-motion="crossfade"] {
+  animation: deck-fade-in 360ms cubic-bezier(.2, .7, .2, 1) both;
+}
+
+.motion-ready [data-motion="state_change"] .state-b { opacity: 0; }
+.motion-ready [data-motion="state_change"].is-in .state-b { opacity: 1; }
+[data-motion="state_change"] .state-a,
+[data-motion="state_change"] .state-b {
+  transition: opacity 300ms cubic-bezier(.2, .7, .2, 1);
+}
+
+@keyframes deck-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Shared element hook for View Transitions API. Two states in two documents
+   or two DOM states can share this name; unsupported browsers get a hard cut. */
+.view-morph { view-transition-name: var(--morph-name, deck-morph); }
+
+/* Reduced motion: no movement, no hidden content. */
+@media (prefers-reduced-motion: reduce) {
+  .motion-ready [data-motion="reveal"],
+  .motion-ready [data-motion="stagger"] > *,
+  .motion-ready [data-motion="flow_reveal"] .flow-step,
+  .motion-ready [data-motion="chart_grow"] .bar-a,
+  .motion-ready [data-motion="chart_grow"] .bar-b,
+  .motion-ready [data-motion="focus"] .focus-dim {
+    opacity: 1;
+    transform: none;
+  }
+  [data-motion],
+  [data-motion] * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Print always shows the final state. */
+@media print {
+  .motion-ready [data-motion="reveal"],
+  .motion-ready [data-motion="stagger"] > *,
+  .motion-ready [data-motion="flow_reveal"] .flow-step,
+  .motion-ready [data-motion="chart_grow"] .bar-a,
+  .motion-ready [data-motion="chart_grow"] .bar-b {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

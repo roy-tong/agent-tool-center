@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="executive-editorial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>图表 · 瀑布</title>
+<link rel="stylesheet" href="../themes.css">
+<link rel="stylesheet" href="../deck.css">
+<link rel="stylesheet" href="charts.css">
+<link rel="stylesheet" href="../motion.css">
+</head>
+<body class="single">
+<main class="slide chart-slide" data-density="L4">
+  <header class="slide-head">
+    <div class="brand">示例科技 / CHART LAB</div>
+    <div class="eyebrow">构成与流动 · Waterfall</div>
+  </header>
+
+  <div class="slide-body">
+    <h1 class="title">净增 43 万 ARR，但流失与降级吃掉了 27 万</h1>
+    <p class="lede">从期初到期末的 ARR 桥；增长和流失分开看，不用一个净增长率概括。</p>
+
+    <div class="chart-page">
+      <figure class="chart-main">
+        <div class="chart-frame">
+          <svg viewBox="0 0 760 360" role="img" aria-label="ARR 从期初 120 万，新增 48 万，扩张 22 万，流失 18 万，降级 9 万，到期末 163 万">
+            <g class="ibcs-grid">
+              <line x1="60" y1="30" x2="740" y2="30"/>
+              <line x1="60" y1="97.5" x2="740" y2="97.5"/>
+              <line x1="60" y1="165" x2="740" y2="165"/>
+              <line x1="60" y1="232.5" x2="740" y2="232.5"/>
+            </g>
+            <line class="ibcs-axis" x1="60" y1="300" x2="740" y2="300"/>
+
+            <g class="ibcs-label" text-anchor="end">
+              <text x="46" y="35">200</text>
+              <text x="46" y="102">150</text>
+              <text x="46" y="170">100</text>
+              <text x="46" y="237">50</text>
+              <text x="46" y="305">0</text>
+            </g>
+            
+
+            <g>
+              <rect class="ibcs-actual" x="80" y="138" width="70" height="162"/>
+              <rect class="ibcs-positive" x="200" y="73.2" width="70" height="64.8"/>
+              <rect class="ibcs-positive" x="320" y="43.5" width="70" height="29.7"/>
+              <rect class="ibcs-negative" x="440" y="43.5" width="70" height="24.3"/>
+              <rect class="ibcs-negative" x="560" y="67.8" width="70" height="12.2"/>
+              <rect class="ibcs-actual" x="680" y="79.95" width="70" height="220.05"/>
+            </g>
+
+            <g stroke="var(--budget)" stroke-width="1.5" stroke-dasharray="4 5">
+              <line x1="150" y1="138" x2="200" y2="138"/>
+              <line x1="270" y1="73.2" x2="320" y2="73.2"/>
+              <line x1="390" y1="43.5" x2="440" y2="43.5"/>
+              <line x1="510" y1="67.8" x2="560" y2="67.8"/>
+              <line x1="630" y1="79.95" x2="680" y2="79.95"/>
+            </g>
+
+            <g class="ibcs-value" text-anchor="middle">
+              <text x="115" y="130">120</text>
+              <text x="235" y="65">+48</text>
+              <text x="355" y="35">+22</text>
+              <text x="475" y="35">−18</text>
+              <text x="595" y="59">−9</text>
+              <text x="715" y="72">163</text>
+            </g>
+
+            <g class="ibcs-label" text-anchor="middle">
+              <text x="115" y="330">期初</text>
+              <text x="235" y="330">新客</text>
+              <text x="355" y="330">扩张</text>
+              <text x="475" y="330">流失</text>
+              <text x="595" y="330">降级</text>
+              <text x="715" y="330">期末</text>
+            </g>
+            <text class="ibcs-label" x="60" y="352">ARR 桥（万元）</text>
+          </svg>
+        </div>
+        <figcaption class="chart-caption">
+          <span>示例：ARR 从期初到期末的构成变化（万元）</span>
+          <span>2026 财年 · 同口径</span>
+        </figcaption>
+        <div class="chart-legend">
+          <span><i style="background:var(--actual)"></i>期初 / 期末</span>
+          <span><i style="background:var(--positive)"></i>增长</span>
+          <span><i style="background:var(--negative)"></i>流失 / 降级</span>
+        </div>
+      </figure>
+
+      <aside class="chart-aside">
+        <div class="insight">
+          <h3>净增 43 万，增长贡献 70 万</h3>
+          <p>新客与扩张合计 70 万，被流失与降级抵消 27 万。</p>
+        </div>
+        <div class="insight">
+          <h3>流失比降级更值得先修</h3>
+          <p>流失 18 万，是降级的 2 倍；先看流失账户的共同特征。</p>
+        </div>
+        <div class="insight">
+          <h3>净增长率掩盖了两条曲线</h3>
+          <p>增长和流失同时变大时，净增长率会看起来稳定。</p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="takeaway">
+      <strong>判断</strong>
+      <span>先把流失率压下来，再追新客；净增对流失更敏感。</span>
+    </div>
+  </div>
+
+  <div class="source">
+    <span>来源：示例财务系统 2026 财年；ARR 口径为期末经常性收入；仅用于版式演示</span>
+    <span>示例数据</span>
+  </div>
+  <div class="footer">
+    <span>示例科技 · CHART LAB</span>
+    <span>06 / 06</span>
+  </div>
+</main>
+<script src="../deck.js"></script>
+<script src="../motion.js"></script>
+</body>
+</html>

@@ -1,0 +1,446 @@
+{
+  "schema": "my-voice.presentation-registry/1",
+  "version": "1.0.0",
+  "updated": "2026-11-30",
+  "canvas": {
+    "width": 1600,
+    "height": 900
+  },
+  "themes": [
+    "executive-editorial",
+    "venture-narrative",
+    "product-minimalism",
+    "technical-precision",
+    "research-intelligence",
+    "brand-keynote"
+  ],
+  "components": [
+    {
+      "id": "brand.hero-statement",
+      "category": "brand",
+      "title": "Hero Statement",
+      "purpose": "用一句核心命题建立整份演示的立场，并用三个证据点说明这不是口号。",
+      "suitable_for": [
+        "brand_keynote",
+        "vision",
+        "cover",
+        "closing"
+      ],
+      "inputs": {
+        "required": [
+          "eyebrow",
+          "statement"
+        ],
+        "optional": [
+          "lede",
+          "proof_points",
+          "brand",
+          "meta",
+          "source",
+          "motif"
+        ]
+      },
+      "implementation": {
+        "engine": "html-css-svg",
+        "file": "components/brand-hero-statement.html",
+        "dependencies": []
+      },
+      "motion": {
+        "preset": "reveal",
+        "trigger": "presenter",
+        "duration_ms": 480,
+        "static_fallback": "final_state"
+      },
+      "export": {
+        "html": "interactive",
+        "pdf": "final_static_state",
+        "pptx": "text_and_shape_rebuild_or_image"
+      },
+      "constraints": [
+        "statement 必须是一个可被证据支持的判断，不写无主语的品牌形容词",
+        "proof_points 最多 3 个，每个必须有数值或可核验事实",
+        "没有来源时 source 留空，不补造出处"
+      ],
+      "sample": "sample-data.json#brand.hero-statement"
+    },
+    {
+      "id": "evidence.fact-grid",
+      "category": "evidence",
+      "title": "Fact Grid",
+      "purpose": "把支撑同一判断的事实并排展示，保留证据编号、来源、时间与状态。",
+      "suitable_for": [
+        "research",
+        "business_review",
+        "content_deck",
+        "due_diligence"
+      ],
+      "inputs": {
+        "required": [
+          "eyebrow",
+          "title",
+          "facts"
+        ],
+        "optional": [
+          "lede",
+          "gap",
+          "variant",
+          "source",
+          "source_note"
+        ]
+      },
+      "implementation": {
+        "engine": "html-css",
+        "file": "components/evidence-fact-grid.html",
+        "dependencies": []
+      },
+      "motion": {
+        "preset": "stagger",
+        "trigger": "presenter",
+        "duration_ms": 420,
+        "static_fallback": "final_state"
+      },
+      "export": {
+        "html": "interactive",
+        "pdf": "final_static_state",
+        "pptx": "text_and_shape_rebuild"
+      },
+      "constraints": [
+        "每条事实必须有 evidence_id 或 source，不得只写结论",
+        "status 只能是 supported / partial / unverified",
+        "缺口必须可见，不得用更多卡片填满"
+      ],
+      "sample": "sample-data.json#evidence.fact-grid"
+    },
+    {
+      "id": "finance.metric-trend",
+      "category": "finance",
+      "title": "Metric & Trend",
+      "purpose": "先给关键指标，再用同一口径的趋势说明变化来自哪里。",
+      "suitable_for": [
+        "management_report",
+        "investment_pitch",
+        "business_review"
+      ],
+      "inputs": {
+        "required": [
+          "eyebrow",
+          "title",
+          "metrics",
+          "series"
+        ],
+        "optional": [
+          "lede",
+          "insight",
+          "source"
+        ]
+      },
+      "implementation": {
+        "engine": "html-css-svg",
+        "file": "components/finance-metric-trend.html",
+        "dependencies": []
+      },
+      "motion": {
+        "preset": "chart_grow",
+        "trigger": "presenter",
+        "duration_ms": 520,
+        "static_fallback": "final_state"
+      },
+      "export": {
+        "html": "interactive",
+        "pdf": "final_static_state",
+        "pptx": "native_chart_or_image"
+      },
+      "constraints": [
+        "所有指标必须带单位、期间和口径",
+        "series 与 metrics 必须同口径；不同口径不得画进同一条线",
+        "缺少基准时不得展示增长率",
+        "禁止循环播放数字动画"
+      ],
+      "sample": "sample-data.json#finance.metric-trend"
+    },
+    {
+      "id": "product.business-bento",
+      "category": "product",
+      "title": "Business Bento",
+      "purpose": "用非对称网格展示多产品、多能力或多业务线，让主次关系一眼可见。",
+      "suitable_for": [
+        "portfolio",
+        "product_overview",
+        "business_model",
+        "capability_map"
+      ],
+      "inputs": {
+        "required": [
+          "eyebrow",
+          "title",
+          "items"
+        ],
+        "optional": [
+          "lede",
+          "variant",
+          "source",
+          "source_note"
+        ]
+      },
+      "implementation": {
+        "engine": "html-css",
+        "file": "components/product-business-bento.html",
+        "dependencies": []
+      },
+      "motion": {
+        "preset": "stagger",
+        "trigger": "presenter",
+        "duration_ms": 420,
+        "static_fallback": "final_state"
+      },
+      "export": {
+        "html": "interactive",
+        "pdf": "final_static_state",
+        "pptx": "text_and_shape_rebuild"
+      },
+      "constraints": [
+        "4–6 个模块；超过 6 个拆页",
+        "每个模块只承担一个业务含义，不把功能清单塞进同一格",
+        "accent 最多 1 个，避免所有卡片都在抢注意力"
+      ],
+      "sample": "sample-data.json#product.business-bento"
+    },
+    {
+      "id": "workflow.animated-flow",
+      "category": "workflow",
+      "title": "Animated Workflow",
+      "purpose": "把 Agent、数据或业务链路拆成有输入输出的步骤，并标出当前卡点。",
+      "suitable_for": [
+        "workflow",
+        "agent_pipeline",
+        "operating_model",
+        "content_pipeline"
+      ],
+      "inputs": {
+        "required": [
+          "eyebrow",
+          "title",
+          "steps"
+        ],
+        "optional": [
+          "lede",
+          "active_step",
+          "output_label",
+          "variant",
+          "note_left",
+          "note_right",
+          "source",
+          "source_note"
+        ]
+      },
+      "implementation": {
+        "engine": "html-css",
+        "file": "components/workflow-animated-flow.html",
+        "dependencies": []
+      },
+      "motion": {
+        "preset": "flow_reveal",
+        "trigger": "presenter",
+        "duration_ms": 460,
+        "static_fallback": "final_state"
+      },
+      "export": {
+        "html": "interactive",
+        "pdf": "final_static_state",
+        "pptx": "text_and_shape_rebuild"
+      },
+      "constraints": [
+        "3–5 步；每步必须有可检查的 output",
+        "不把并行分支画成线性步骤",
+        "当前步骤最多 1 个"
+      ],
+      "sample": "sample-data.json#workflow.animated-flow"
+    },
+    {
+      "id": "product.walkthrough",
+      "category": "product",
+      "title": "Product Walkthrough",
+      "purpose": "用真实界面结构讲解产品操作，而不是用抽象设备框代替产品。",
+      "suitable_for": [
+        "product_demo",
+        "onboarding",
+        "feature_explainer"
+      ],
+      "inputs": {
+        "required": [
+          "eyebrow",
+          "title",
+          "ui",
+          "callouts"
+        ],
+        "optional": [
+          "lede",
+          "metrics",
+          "source"
+        ]
+      },
+      "implementation": {
+        "engine": "html-css",
+        "file": "components/product-walkthrough.html",
+        "dependencies": []
+      },
+      "motion": {
+        "preset": "focus",
+        "trigger": "presenter",
+        "duration_ms": 420,
+        "static_fallback": "final_state"
+      },
+      "export": {
+        "html": "interactive",
+        "pdf": "final_static_state",
+        "pptx": "screenshot_or_shape_rebuild"
+      },
+      "constraints": [
+        "界面示意必须标注“示例界面”，不得冒充实拍截图",
+        "callouts 最多 3 个；每个只指出一个界面区域",
+        "真实产品截图必须来自已发布版本，并标注版本与日期"
+      ],
+      "sample": "sample-data.json#product.walkthrough"
+    },
+    {
+      "id": "roadmap.milestone-story",
+      "category": "roadmap",
+      "title": "Milestone Story",
+      "purpose": "把路线图讲成有退出标准的阶段，而不是一串日期。",
+      "suitable_for": [
+        "roadmap",
+        "project_plan",
+        "fundraising_milestones"
+      ],
+      "inputs": {
+        "required": [
+          "eyebrow",
+          "title",
+          "milestones"
+        ],
+        "optional": [
+          "lede",
+          "focus",
+          "source"
+        ]
+      },
+      "implementation": {
+        "engine": "html-css",
+        "file": "components/roadmap-milestone-story.html",
+        "dependencies": []
+      },
+      "motion": {
+        "preset": "stagger",
+        "trigger": "presenter",
+        "duration_ms": 420,
+        "static_fallback": "final_state"
+      },
+      "export": {
+        "html": "interactive",
+        "pdf": "final_static_state",
+        "pptx": "text_and_shape_rebuild"
+      },
+      "constraints": [
+        "每个阶段必须有退出标准或可验收产物",
+        "now 最多 1 个",
+        "未发生的阶段用“计划”，不得写成“已完成”"
+      ],
+      "sample": "sample-data.json#roadmap.milestone-story"
+    },
+    {
+      "id": "strategy.decision-matrix",
+      "category": "strategy",
+      "title": "Decision Matrix",
+      "purpose": "把方案取舍摊开：评价标准、各方案表现、推荐项和理由在同一页。",
+      "suitable_for": [
+        "decision",
+        "tradeoff",
+        "vendor_selection",
+        "strategy_review"
+      ],
+      "inputs": {
+        "required": [
+          "eyebrow",
+          "title",
+          "options",
+          "criteria",
+          "recommendation"
+        ],
+        "optional": [
+          "lede",
+          "matrix",
+          "cells",
+          "source"
+        ]
+      },
+      "implementation": {
+        "engine": "html-css",
+        "file": "components/strategy-decision-matrix.html",
+        "dependencies": []
+      },
+      "motion": {
+        "preset": "stagger",
+        "trigger": "presenter",
+        "duration_ms": 420,
+        "static_fallback": "final_state"
+      },
+      "export": {
+        "html": "interactive",
+        "pdf": "final_static_state",
+        "pptx": "text_and_shape_rebuild"
+      },
+      "constraints": [
+        "2–3 个方案；超过 3 个拆页",
+        "每个评级必须能说清依据，不用纯星星代替论证",
+        "推荐项只能 1 个；必须写出牺牲了什么"
+      ],
+      "sample": "sample-data.json#strategy.decision-matrix"
+    },
+    {
+      "id": "product.exploded-view",
+      "category": "product",
+      "title": "Exploded View",
+      "purpose": "用概念分解图解释硬件或系统结构，替代反复生成不同角度的产品图。",
+      "suitable_for": [
+        "hardware",
+        "product_architecture",
+        "embodied_ai",
+        "industrial_design"
+      ],
+      "inputs": {
+        "required": [
+          "eyebrow",
+          "title",
+          "parts"
+        ],
+        "optional": [
+          "lede",
+          "view_label",
+          "source"
+        ]
+      },
+      "implementation": {
+        "engine": "html-css-svg",
+        "file": "components/product-exploded-view.html",
+        "dependencies": []
+      },
+      "motion": {
+        "preset": "state_change",
+        "trigger": "presenter",
+        "duration_ms": 520,
+        "static_fallback": "final_state"
+      },
+      "export": {
+        "html": "interactive",
+        "pdf": "final_static_state",
+        "pptx": "image_or_shape_rebuild"
+      },
+      "constraints": [
+        "示意图必须标注“概念分解图”，不得冒充实拍或工程图",
+        "零件数量 3–5 个；超过 5 个只保留影响结构判断的部分",
+        "不根据示意图推导未提供的尺寸、材质或成本"
+      ],
+      "sample": "sample-data.json#product.exploded-view"
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "schema": "my-voice.deck-brief/1",
+  "id": "sample-deck",
+  "title": "从信号到成稿：内容生产链的五页样本",
+  "subtitle": "用于验证组件组合、主题切换和静态导出，不是可交付 deck。",
+  "theme": "executive-editorial",
+  "brand": "MY VOICE / COMPONENT LAB",
+  "audience": "内部设计验证",
+  "date": "2026-11-30",
+  "slides": [
+    {
+      "component": "brand.hero-statement",
+      "data": {
+        "eyebrow": "OVO / PROVE ANYTHING",
+        "statement": "Agent 说完成了，\n只是一项待验证的声明。",
+        "lede": "把执行、证据和验收拆开，才能知道结果是否真的发生。",
+        "proof_points": [
+          {
+            "value": "5",
+            "label": "类记录"
+          },
+          {
+            "value": "P0–P4",
+            "label": "证明分级"
+          },
+          {
+            "value": "3",
+            "label": "产品共用"
+          }
+        ],
+        "brand": "OVO FAMILY",
+        "meta": [
+          "2026-11-30",
+          "管理层讨论稿"
+        ],
+        "source": "示例：OVO 验收契约；仅用于版式演示",
+        "motif": "rings"
+      },
+      "notes": "示例页；正式交付前替换内容并核对来源。"
+    },
+    {
+      "component": "evidence.fact-grid",
+      "data": {
+        "eyebrow": "证据 / EVIDENCE",
+        "title": "四条事实支撑判断，两处缺口仍未覆盖",
+        "lede": "每条事实保留证据编号、来源和时间；缺口不补记忆。",
+        "facts": [
+          {
+            "id": "E01",
+            "claim": "Product X 于 2026 年 11 月发布，定价 99 美元/月。",
+            "source": "官方发布页",
+            "date": "2026-11",
+            "status": "supported"
+          },
+          {
+            "id": "E02",
+            "claim": "发布会现场出现超过 10 秒的响应延迟。",
+            "source": "媒体报道 A",
+            "date": "2026-11-18",
+            "status": "supported"
+          },
+          {
+            "id": "E03",
+            "claim": "公司称延迟来自演示环境网络，正式版本低于 2 秒。",
+            "source": "媒体报道 B",
+            "date": "2026-11-19",
+            "status": "partial"
+          },
+          {
+            "id": "E04",
+            "claim": "竞品 Product Y 定价 59 美元/月，含 5 个并发任务。",
+            "source": "竞品定价页",
+            "date": "2026-11",
+            "status": "supported"
+          }
+        ],
+        "gap": "缺少真实迁移案例；两处延迟数据口径不同，不能直接比较。",
+        "source": "示例证据账本；数字与来源均为虚构",
+        "variant": "lead"
+      },
+      "notes": "示例页；正式交付前替换内容并核对来源。"
+    },
+    {
+      "component": "workflow.animated-flow",
+      "data": {
+        "eyebrow": "内容流水线 / WORKFLOW",
+        "title": "从信号到成稿，五步都有回执",
+        "lede": "每一步的产出都可检查；证据不足就停在原地。",
+        "steps": [
+          {
+            "no": "01",
+            "title": "采集",
+            "desc": "按关键词与来源配置做一次任务式检索。",
+            "output": "items.jsonl"
+          },
+          {
+            "no": "02",
+            "title": "研究",
+            "desc": "保留来源、引语与口径，建立证据账本。",
+            "output": "facts.jsonl"
+          },
+          {
+            "no": "03",
+            "title": "选题",
+            "desc": "从证据缺口和冲突里提出可写的角度。",
+            "output": "topics.json"
+          },
+          {
+            "no": "04",
+            "title": "成稿",
+            "desc": "按平台结构逐节写，保留行内引用。",
+            "output": "draft.md"
+          },
+          {
+            "no": "05",
+            "title": "复核",
+            "desc": "检查引用、数字、来源多样性和平台 fit。",
+            "output": "review.json"
+          }
+        ],
+        "active_step": "03",
+        "note_left": "证据门在选题前拦截",
+        "note_right": "人工确认门不可跳过",
+        "source": "示例：Folovo 内容工作流；仅用于版式演示",
+        "output_label": "产出",
+        "variant": "focus"
+      },
+      "notes": "示例页；正式交付前替换内容并核对来源。"
+    },
+    {
+      "component": "strategy.decision-matrix",
+      "data": {
+        "eyebrow": "决策 / DECISION",
+        "title": "先做组件库，不先做动画平台",
+        "lede": "按投入产出比排序，而不是按效果炫目程度。",
+        "options": [
+          "方案 A：业务组件库",
+          "方案 B：动画平台",
+          "方案 C：每次从零生成"
+        ],
+        "criteria": [
+          "交付速度",
+          "跨页一致性",
+          "维护成本",
+          "可验证性"
+        ],
+        "matrix": [
+          {
+            "criterion": "交付速度",
+            "values": [
+              "高",
+              "低",
+              "中"
+            ]
+          },
+          {
+            "criterion": "跨页一致性",
+            "values": [
+              "高",
+              "中",
+              "低"
+            ]
+          },
+          {
+            "criterion": "维护成本",
+            "values": [
+              "低",
+              "高",
+              "中"
+            ]
+          },
+          {
+            "criterion": "可验证性",
+            "values": [
+              "高",
+              "中",
+              "低"
+            ]
+          }
+        ],
+        "recommendation": "先做 A：9 个高频组件覆盖多数商业页；动画平台等真实需求出现后再评估。",
+        "source": "示例：My Voice 组件层评估；评级为判断，不是测量值"
+      },
+      "notes": "示例页；正式交付前替换内容并核对来源。"
+    },
+    {
+      "component": "roadmap.milestone-story",
+      "data": {
+        "eyebrow": "路线图 / ROADMAP",
+        "title": "先证明一条链，再扩平台",
+        "lede": "每个阶段都有退出标准；未过门不进入下一阶段。",
+        "milestones": [
+          {
+            "phase": "2026 Q3",
+            "name": "项目与选题",
+            "desc": "项目工作区、开放输入、证据账本、选题与大纲。",
+            "evidence": "退出标准：从一篇文章完成选题和大纲。",
+            "now": false
+          },
+          {
+            "phase": "2026 Q4",
+            "name": "平台成稿",
+            "desc": "逐节成稿、引用台账、平台变体与质量门。",
+            "evidence": "退出标准：完成 3 个真实选题的端到端成稿。",
+            "now": false
+          },
+          {
+            "phase": "2026 Q4",
+            "name": "Agent 控制面",
+            "desc": "next 控制面、host search、HTML 与交付包。",
+            "evidence": "退出标准：Agent 不硬编码流程完成一条真实任务。",
+            "now": true
+          },
+          {
+            "phase": "2027",
+            "name": "产品化",
+            "desc": "风格配置、跨项目索引、成本回执与外部接口。",
+            "evidence": "退出标准：L2/L3 验收，至少 3 个外部用户完成任务。",
+            "now": false
+          }
+        ],
+        "source": "示例：Folovo 产品路线图；日期与目标仅用于版式演示",
+        "focus": "当前只做一件事：把 Folovo 的 deck 输出接到 My Voice 渲染器，并用一个真实项目验收。"
+      },
+      "notes": "示例页；正式交付前替换内容并核对来源。"
+    }
+  ]
+}
