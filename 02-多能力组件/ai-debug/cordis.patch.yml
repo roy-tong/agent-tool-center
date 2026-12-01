@@ -1,0 +1,5 @@
+# Bundle patch for @roy-tong/dsh-ai-debug.
+# Installing this package as a profile bundle inserts the plugin row below.
+- insert:
+    - id: ai-debug
+      name: '@roy-tong/dsh-ai-debug'

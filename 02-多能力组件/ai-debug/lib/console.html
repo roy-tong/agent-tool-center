@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI 产品调试台</title>
+<style>
+  :root {
+    --bg: #0e1116;
+    --panel: #151a21;
+    --panel-2: #1a2029;
+    --line: #262d38;
+    --text: #e7eaf0;
+    --muted: #8b93a3;
+    --accent: #4c8dff;
+    --good: #3ecf8e;
+    --bad: #ff6b6b;
+    --warn: #f5a524;
+    --radius: 10px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; background: var(--bg); color: var(--text); }
+  body { display: flex; flex-direction: column; font-size: 13px; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button {
+    background: var(--panel-2); border: 1px solid var(--line); color: var(--text);
+    padding: 6px 12px; border-radius: 7px; cursor: pointer; transition: background .15s, border-color .15s;
+  }
+  button:hover { background: #222a35; border-color: #354051; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  button.primary:hover { background: #3f7ce8; }
+  button.ghost { background: transparent; }
+  button:disabled { opacity: .5; cursor: default; }
+  input, textarea, select {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 7px; padding: 7px 10px; outline: none;
+  }
+  input:focus, textarea:focus, select:focus { border-color: #3b5b8f; }
+  textarea { resize: vertical; line-height: 1.55; }
+  .topbar {
+    display: flex; align-items: center; gap: 12px; padding: 10px 16px;
+    border-bottom: 1px solid var(--line); background: var(--panel);
+  }
+  .brand { font-weight: 700; letter-spacing: .3px; display: flex; align-items: center; gap: 8px; }
+  .brand .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--good); box-shadow: 0 0 8px var(--good); }
+  .project { color: var(--muted); font-size: 12px; max-width: 46vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .spacer { flex: 1; }
+  .topbar label { color: var(--muted); font-size: 12px; display: flex; align-items: center; gap: 6px; }
+  main { flex: 1; display: grid; grid-template-columns: 250px minmax(0, 1fr) 300px; min-height: 0; }
+  .col { display: flex; flex-direction: column; min-height: 0; }
+  .col + .col { border-left: 1px solid var(--line); }
+  .panel-head {
+    display: flex; align-items: center; gap: 8px; padding: 10px 12px;
+    color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .4px;
+    border-bottom: 1px solid var(--line);
+  }
+  .panel-head .count { font-weight: 400; }
+  .panel-head .grow { flex: 1; }
+  .scroll { overflow: auto; min-height: 0; }
+  .scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+  .scroll::-webkit-scrollbar-thumb { background: #2c3542; border-radius: 8px; }
+
+  /* cases */
+  .case {
+    padding: 9px 12px; border-bottom: 1px solid #1d232c; cursor: pointer; display: flex; gap: 8px; align-items: flex-start;
+  }
+  .case:hover { background: #171d25; }
+  .case .meta { min-width: 0; flex: 1; }
+  .case .name { font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .case .sub { color: var(--muted); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .case .del { opacity: 0; color: var(--muted); background: none; border: none; padding: 0 2px; }
+  .case:hover .del { opacity: 1; }
+  .case .del:hover { color: var(--bad); }
+  .case .tag { color: var(--accent); font-size: 10.5px; }
+
+  /* playground */
+  .col.playcol { min-height: 0; }
+  .play { padding: 14px; display: flex; flex-direction: column; gap: 12px; flex: 1; min-height: 0; }
+  details.prompt { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; }
+  details.prompt summary { cursor: pointer; color: var(--muted); font-size: 12px; user-select: none; }
+  details.prompt[open] summary { margin-bottom: 10px; }
+  details.prompt textarea { width: 100%; min-height: 120px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+  .prompt-actions { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+  .hint { color: var(--muted); font-size: 11.5px; }
+  .inputbox { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; }
+  .inputbox textarea { width: 100%; min-height: 96px; border: none; background: transparent; padding: 4px; }
+  .inputbox .row { display: flex; align-items: center; gap: 10px; padding: 6px 4px 0; border-top: 1px solid #1d232c; margin-top: 6px; }
+  .inputbox .row label { color: var(--muted); font-size: 12px; display: flex; align-items: center; gap: 6px; }
+  .inputbox .row input[type="text"] { flex: 1; max-width: 260px; }
+  .output { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); min-height: 220px; flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+  .output .head { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+  .output .head .status { font-weight: 600; }
+  .output .head .spacer { flex: 1; }
+  .output pre {
+    margin: 0; padding: 12px; white-space: pre-wrap; word-break: break-word;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; line-height: 1.6; flex: 1; overflow: auto;
+  }
+  .output .foot { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-top: 1px solid var(--line); }
+  .output .foot input { flex: 1; }
+  .fb { border-radius: 7px; }
+  .fb.good.on { background: rgba(62,207,142,.15); border-color: var(--good); color: var(--good); }
+  .fb.bad.on { background: rgba(255,107,107,.12); border-color: var(--bad); color: var(--bad); }
+  .empty { color: var(--muted); padding: 28px; text-align: center; font-size: 12.5px; }
+
+  /* runs */
+  .run { padding: 9px 12px; border-bottom: 1px solid #1d232c; display: flex; gap: 9px; }
+  .run:hover { background: #171d25; }
+  .run input[type="checkbox"] { margin-top: 3px; }
+  .run .body { min-width: 0; flex: 1; cursor: pointer; }
+  .run .id { font-size: 11.5px; font-family: ui-monospace, Menlo, monospace; }
+  .run .sub { color: var(--muted); font-size: 11px; margin-top: 2px; display: flex; gap: 8px; }
+  .run .pass { color: var(--good); }
+  .run .fail { color: var(--bad); }
+  .run.active { background: #182231; }
+
+  dialog {
+    background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 12px;
+    width: min(1100px, 92vw); max-height: 84vh; padding: 0; overflow: hidden;
+  }
+  dialog::backdrop { background: rgba(0,0,0,.55); }
+  .dlg-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .dlg-head .spacer { flex: 1; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .chip { padding: 2px 9px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line); font-size: 11.5px; }
+  .chip.good { color: var(--good); border-color: rgba(62,207,142,.4); }
+  .chip.bad { color: var(--bad); border-color: rgba(255,107,107,.4); }
+  .chip.warn { color: var(--warn); border-color: rgba(245,165,36,.4); }
+  .diff { overflow: auto; max-height: 60vh; }
+  table { border-collapse: collapse; width: 100%; font-size: 12px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #1f2630; vertical-align: top; }
+  th { position: sticky; top: 0; background: var(--panel-2); color: var(--muted); font-weight: 600; z-index: 1; }
+  td.out { max-width: 340px; color: #c9d1dc; white-space: pre-wrap; word-break: break-word; }
+  .st { font-size: 11px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; }
+  .st.changed { color: var(--warn); border-color: rgba(245,165,36,.45); }
+  .st.same { color: var(--muted); }
+  .st.fixed { color: var(--good); border-color: rgba(62,207,142,.45); }
+  .st.regressed, .st.still-failing { color: var(--bad); border-color: rgba(255,107,107,.45); }
+  .st.added { color: var(--accent); border-color: rgba(76,141,255,.45); }
+  .st.removed { color: var(--muted); }
+
+  #toast {
+    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: #232b36; border: 1px solid #38404d; color: var(--text); padding: 9px 16px; border-radius: 9px;
+    opacity: 0; pointer-events: none; transition: .2s; font-size: 12.5px; z-index: 10;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  #toast.error { border-color: rgba(255,107,107,.6); color: #ffb4b4; }
+  .busy { animation: pulse 1.2s infinite; }
+  @keyframes pulse { 50% { opacity: .55; } }
+  @media (max-width: 1080px) {
+    main { grid-template-columns: 210px minmax(0,1fr); }
+    .col.runs { display: none; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="dot"></span>AI 产品调试台</div>
+    <div class="project" id="projectPath">加载中…</div>
+    <div class="spacer"></div>
+    <label>产品 <select id="productSelect"></select></label>
+    <label>目标 <select id="targetSelect"></select></label>
+    <button id="refresh" class="ghost" title="重新读取配置与运行记录">刷新</button>
+  </header>
+
+  <main>
+    <aside class="col cases">
+      <div class="panel-head">用例 <span class="count" id="caseCount"></span><span class="grow"></span>
+        <button id="newCase" class="ghost" title="新建用例">+</button>
+      </div>
+      <div class="scroll" id="caseList"></div>
+      <div style="padding:10px;border-top:1px solid var(--line)">
+        <button id="runSuite" style="width:100%">运行全部用例</button>
+      </div>
+    </aside>
+
+    <section class="col playcol">
+      <div class="play scroll">
+        <details class="prompt" id="promptBox">
+          <summary>系统提示词 <span id="promptMeta" class="hint"></span></summary>
+          <textarea id="promptText" placeholder="产品的 system prompt（可选）。保存时会自动留一版历史，运行记录会带上提示词指纹。"></textarea>
+          <div class="prompt-actions">
+            <button id="savePrompt">保存并留档</button>
+            <span class="hint" id="promptSaved"></span>
+          </div>
+        </details>
+
+        <div class="inputbox">
+          <textarea id="input" placeholder="输入要发给产品的内容…（⌘ / Ctrl + Enter 运行）"></textarea>
+          <div class="row">
+            <label><input type="checkbox" id="saveAsCase" /> 存为用例</label>
+            <input type="text" id="caseName" placeholder="用例名（可选）" />
+            <span class="spacer" style="flex:1"></span>
+            <button id="run" class="primary">运行</button>
+          </div>
+        </div>
+
+        <div class="output" id="output">
+          <div class="empty">运行结果会显示在这里。左边存好用例后，可以一键跑全套并对比两轮差异。</div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="col runs">
+      <div class="panel-head">运行记录 <span class="grow"></span>
+        <button id="compareBtn" class="ghost" disabled>对比选中</button>
+      </div>
+      <div class="scroll" id="runList"></div>
+    </aside>
+  </main>
+
+  <dialog id="compareDialog">
+    <div class="dlg-head">
+      <strong>运行对比</strong><span class="hint" id="compareMeta"></span>
+      <span class="spacer"></span>
+      <button id="closeCompare" class="ghost">关闭</button>
+    </div>
+    <div class="chips" id="compareChips"></div>
+    <div class="diff" id="compareBody"></div>
+  </dialog>
+
+  <div id="toast"></div>
+
+<script>
+const $ = (id) => document.getElementById(id)
+let STATE = null
+let CURRENT = null
+let SELECTED = new Set()
+
+function toast(message, isError = false) {
+  const el = $('toast')
+  el.textContent = message
+  el.className = isError ? 'show error' : 'show'
+  clearTimeout(el._t)
+  el._t = setTimeout(() => { el.className = '' }, 2600)
+}
+
+async function api(path, body) {
+  const init = body === undefined ? {} : {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(body),
+  }
+  const response = await fetch(path, init)
+  const data = await response.json().catch(() => ({}))
+  if (!response.ok || data.error) throw new Error(data.error || '请求失败 ' + response.status)
+  return data
+}
+
+function relativeTime(iso) {
+  const diff = (Date.now() - new Date(iso).getTime()) / 1000
+  if (diff < 60) return Math.max(1, Math.round(diff)) + ' 秒前'
+  if (diff < 3600) return Math.round(diff / 60) + ' 分钟前'
+  if (diff < 86400) return Math.round(diff / 3600) + ' 小时前'
+  return Math.round(diff / 86400) + ' 天前'
+}
+
+function renderState(state) {
+  STATE = state
+  const label = state.product ? state.product.name : '临时项目'
+  $('projectPath').textContent = label + ' · ' + state.projectDir
+  $('projectPath').title = state.root + '\nregistry: ' + state.registry
+  const productSelect = $('productSelect')
+  productSelect.innerHTML = ''
+  if (state.products.length === 0) {
+    const option = document.createElement('option')
+    option.textContent = '未注册产品'
+    option.value = ''
+    productSelect.appendChild(option)
+  }
+  for (const product of state.products) {
+    const option = document.createElement('option')
+    option.value = product.id
+    option.textContent = product.name || product.id
+    option.selected = product.id === state.active
+    productSelect.appendChild(option)
+  }
+  const select = $('targetSelect')
+  select.innerHTML = ''
+  for (const target of state.targets) {
+    const option = document.createElement('option')
+    option.value = target.id
+    option.textContent = target.label || target.id
+    option.selected = target.id === state.activeTarget
+    select.appendChild(option)
+  }
+  $('promptMeta').textContent = state.prompt.exists ? '已启用 · ' + state.prompt.hash : '未设置'
+  $('promptText').value = state.prompt.text || ''
+  $('caseCount').textContent = state.cases.length ? '(' + state.cases.length + ')' : ''
+  renderCases(state.cases)
+  renderRuns(state.runs)
+  if (!CURRENT && state.runs.length) {
+    const requested = new URLSearchParams(location.search).get('run')
+    showRun(requested && state.runs.some((run) => run.id === requested) ? requested : state.runs[0].id)
+  }
+}
+
+function renderCases(cases) {
+  const list = $('caseList')
+  list.innerHTML = ''
+  if (!cases.length) {
+    const empty = document.createElement('div')
+    empty.className = 'empty'
+    empty.textContent = '还没有用例。把一段输入存为用例，就能反复跑同一批测试。'
+    list.appendChild(empty)
+    return
+  }
+  for (const item of cases) {
+    const row = document.createElement('div')
+    row.className = 'case'
+    row.title = item.input
+    const meta = document.createElement('div')
+    meta.className = 'meta'
+    const name = document.createElement('div')
+    name.className = 'name'
+    name.textContent = item.name
+    const sub = document.createElement('div')
+    sub.className = 'sub'
+    sub.textContent = (item.tags || []).join(', ') || item.input.slice(0, 40)
+    meta.append(name, sub)
+    const del = document.createElement('button')
+    del.className = 'del'
+    del.textContent = '×'
+    del.title = '删除用例'
+    del.onclick = async (event) => {
+      event.stopPropagation()
+      if (!confirm('删除用例「' + item.name + '」？')) return
+      try {
+        renderState(await api('api/cases', { action: 'remove', id: item.id }))
+        toast('已删除')
+      } catch (error) { toast(error.message, true) }
+    }
+    row.append(meta, del)
+    row.onclick = () => {
+      $('input').value = item.input
+      $('caseName').value = item.name
+      $('saveAsCase').checked = false
+      $('input').focus()
+    }
+    list.appendChild(row)
+  }
+}
+
+function renderRuns(runs) {
+  const list = $('runList')
+  list.innerHTML = ''
+  if (!runs.length) {
+    const empty = document.createElement('div')
+    empty.className = 'empty'
+    empty.textContent = '运行历史会出现在这里，勾选两条可以对比。'
+    list.appendChild(empty)
+    return
+  }
+  for (const run of runs) {
+    const row = document.createElement('div')
+    row.className = 'run' + (CURRENT && CURRENT.id === run.id ? ' active' : '')
+    const box = document.createElement('input')
+    box.type = 'checkbox'
+    box.checked = SELECTED.has(run.id)
+    box.onchange = () => {
+      if (box.checked) {
+        SELECTED.add(run.id)
+        if (SELECTED.size > 2) {
+          const first = SELECTED.values().next().value
+          SELECTED.delete(first)
+        }
+      } else {
+        SELECTED.delete(run.id)
+      }
+      renderRuns(STATE.runs)
+      $('compareBtn').disabled = SELECTED.size !== 2
+    }
+    const body = document.createElement('div')
+    body.className = 'body'
+    const id = document.createElement('div')
+    id.className = 'id'
+    id.textContent = run.id
+    const sub = document.createElement('div')
+    sub.className = 'sub'
+    const pass = document.createElement('span')
+    pass.className = run.failed ? 'fail' : 'pass'
+    pass.textContent = run.ok + '/' + run.count
+    const target = document.createElement('span')
+    target.textContent = run.targetLabel
+    const time = document.createElement('span')
+    time.textContent = relativeTime(run.createdAt)
+    sub.append(pass, target, time)
+    body.append(id, sub)
+    body.onclick = () => showRun(run.id)
+    row.append(box, body)
+    list.appendChild(row)
+  }
+}
+
+async function showRun(id) {
+  try {
+    const run = await api('api/runs/' + id)
+    CURRENT = run
+    if (run.cases.length === 1) renderOutput(run, run.cases[0], run.id)
+    else renderSuiteOutput(run)
+    renderRuns(STATE.runs)
+  } catch (error) { toast(error.message, true) }
+}
+
+function metaLine(run, entry) {
+  const parts = [run.targetLabel]
+  if (entry.ms) parts.push((entry.ms / 1000).toFixed(2) + 's')
+  if (entry.usage) {
+    const u = entry.usage
+    const input = u.prompt_tokens ?? u.input_tokens
+    const output = u.completion_tokens ?? u.output_tokens
+    if (input || output) parts.push('tokens ' + (input ?? '-') + '/' + (output ?? '-'))
+  }
+  parts.push(run.fingerprint)
+  return parts.join(' · ')
+}
+
+function renderOutput(run, entry, runId) {
+  const box = $('output')
+  box.innerHTML = ''
+  const head = document.createElement('div')
+  head.className = 'head'
+  const status = document.createElement('span')
+  status.className = 'status'
+  status.style.color = entry.ok ? 'var(--good)' : 'var(--bad)'
+  status.textContent = entry.ok ? '成功' : '失败'
+  const meta = document.createElement('span')
+  meta.textContent = metaLine(run, entry)
+  head.append(status, meta)
+  box.appendChild(head)
+
+  const pre = document.createElement('pre')
+  pre.textContent = entry.ok ? entry.output : (entry.error || '未知错误')
+  box.appendChild(pre)
+
+  const foot = document.createElement('div')
+  foot.className = 'foot'
+  const good = document.createElement('button')
+  good.className = 'fb good' + (entry.verdict === 'good' ? ' on' : '')
+  good.textContent = '👍 认可'
+  const bad = document.createElement('button')
+  bad.className = 'fb bad' + (entry.verdict === 'bad' ? ' on' : '')
+  bad.textContent = '👎 要改'
+  const note = document.createElement('input')
+  note.placeholder = '备注：哪里不对、期望是什么'
+  note.value = entry.note || ''
+  const save = document.createElement('button')
+  save.textContent = '记录反馈'
+  const submit = async (verdict) => {
+    try {
+      await api('api/feedback', { runId, caseId: entry.caseId || entry.name, verdict, note: note.value })
+      entry.verdict = verdict
+      entry.note = note.value
+      good.className = 'fb good' + (verdict === 'good' ? ' on' : '')
+      bad.className = 'fb bad' + (verdict === 'bad' ? ' on' : '')
+      toast('已记录，下次对比会带上这条判断')
+      renderRuns(STATE.runs)
+    } catch (error) { toast(error.message, true) }
+  }
+  good.onclick = () => submit('good')
+  bad.onclick = () => submit('bad')
+  save.onclick = () => submit(entry.verdict || (entry.ok ? 'good' : 'bad'))
+  foot.append(good, bad, note, save)
+  box.appendChild(foot)
+}
+
+function renderSuiteOutput(run) {
+  const box = $('output')
+  box.innerHTML = ''
+  const head = document.createElement('div')
+  head.className = 'head'
+  const status = document.createElement('span')
+  status.className = 'status'
+  status.textContent = run.summary.ok + '/' + run.summary.total + ' 通过'
+  const meta = document.createElement('span')
+  meta.textContent = run.targetLabel + ' · ' + run.id
+  head.append(status, meta)
+  box.appendChild(head)
+
+  const table = document.createElement('table')
+  const headRow = document.createElement('tr')
+  for (const label of ['用例', '状态', '耗时', '输出']) {
+    const th = document.createElement('th')
+    th.textContent = label
+    headRow.appendChild(th)
+  }
+  table.appendChild(headRow)
+  for (const entry of run.cases) {
+    const tr = document.createElement('tr')
+    const name = document.createElement('td')
+    name.textContent = entry.name
+    const st = document.createElement('td')
+    const badge = document.createElement('span')
+    badge.className = 'st ' + (entry.ok ? 'same' : 'regressed')
+    badge.textContent = entry.ok ? (entry.verdict === 'good' ? '认可' : '通过') : '失败'
+    st.appendChild(badge)
+    const time = document.createElement('td')
+    time.textContent = (entry.ms / 1000).toFixed(2) + 's'
+    const out = document.createElement('td')
+    out.className = 'out'
+    const text = entry.ok ? entry.output : entry.error
+    out.textContent = text.length > 160 ? text.slice(0, 160) + '…' : text
+    out.title = '点击查看全文'
+    tr.append(name, st, time, out)
+    tr.style.cursor = 'pointer'
+    tr.onclick = () => renderOutput(run, entry, run.id)
+    table.appendChild(tr)
+  }
+  box.appendChild(table)
+}
+
+async function doRun() {
+  const input = $('input').value
+  if (!input.trim()) return toast('先输入点内容', true)
+  const button = $('run')
+  button.disabled = true
+  button.textContent = '运行中…'
+  button.classList.add('busy')
+  try {
+    const data = await api('api/run', {
+      input,
+      targetId: $('targetSelect').value,
+      saveAs: $('saveAsCase').checked ? ($('caseName').value || input.slice(0, 24)) : undefined,
+    })
+    renderState(data.state)
+    CURRENT = data.run
+    renderOutput(data.run, data.run.cases[0], data.run.id)
+    renderRuns(data.state.runs)
+    if ($('saveAsCase').checked) toast('已存为用例')
+  } catch (error) {
+    toast(error.message, true)
+  } finally {
+    button.disabled = false
+    button.textContent = '运行'
+    button.classList.remove('busy')
+  }
+}
+
+async function doSuite() {
+  if (!STATE || !STATE.cases.length) return toast('还没有用例', true)
+  const button = $('runSuite')
+  button.disabled = true
+  button.textContent = '运行中…'
+  try {
+    const data = await api('api/suite', { targetId: $('targetSelect').value })
+    renderState(data.state)
+    CURRENT = data.run
+    renderSuiteOutput(data.run)
+    renderRuns(data.state.runs)
+  } catch (error) {
+    toast(error.message, true)
+  } finally {
+    button.disabled = false
+    button.textContent = '运行全部用例'
+  }
+}
+
+async function compareSelected() {
+  if (SELECTED.size !== 2) return
+  const [a, b] = [...SELECTED]
+  const ordered = [a, b].sort()
+  try {
+    const data = await api('api/compare', { baseId: ordered[0], headId: ordered[1] })
+    renderCompare(data)
+    $('compareDialog').showModal()
+  } catch (error) { toast(error.message, true) }
+}
+
+const STATUS_LABEL = { same: '相同', changed: '变化', fixed: '修复', regressed: '回归', 'still-failing': '仍失败', added: '新增', removed: '移除' }
+
+function chip(text, cls) {
+  const el = document.createElement('span')
+  el.className = 'chip' + (cls ? ' ' + cls : '')
+  el.textContent = text
+  return el
+}
+
+function renderCompare(data) {
+  const s = data.summary
+  $('compareMeta').textContent = (data.base ? data.base.id : '?') + ' → ' + (data.head ? data.head.id : '?')
+  const chips = $('compareChips')
+  chips.innerHTML = ''
+  chips.append(
+    chip('相同 ' + s.same),
+    chip('变化 ' + s.changed, s.changed ? 'warn' : ''),
+    chip('修复 ' + s.fixed, s.fixed ? 'good' : ''),
+    chip('回归 ' + s.regressed, s.regressed ? 'bad' : ''),
+    chip('仍失败 ' + s.stillFailing, s.stillFailing ? 'bad' : ''),
+    chip('新增 ' + s.added),
+    chip('移除 ' + s.removed),
+  )
+  if (data.promptChanged) chips.append(chip('系统提示词已变', 'warn'))
+  if (data.targetChanged) chips.append(chip('目标配置已变', 'warn'))
+  if (s.verdictRegressions) chips.append(chip(s.verdictRegressions + ' 个认可结果变差', 'bad'))
+
+  const body = $('compareBody')
+  body.innerHTML = ''
+  const table = document.createElement('table')
+  const head = document.createElement('tr')
+  for (const label of ['用例', '状态', '相似度', '字数', '基准输出', '本轮输出']) {
+    const th = document.createElement('th')
+    th.textContent = label
+    head.appendChild(th)
+  }
+  table.appendChild(head)
+  for (const row of data.rows) {
+    if (row.status === 'same' && !row.verdictRegression) continue
+    const tr = document.createElement('tr')
+    const name = document.createElement('td')
+    name.textContent = row.name
+    const st = document.createElement('td')
+    const badge = document.createElement('span')
+    badge.className = 'st ' + row.status
+    badge.textContent = STATUS_LABEL[row.status] || row.status
+    st.appendChild(badge)
+    const sim = document.createElement('td')
+    sim.textContent = row.similarity === null ? '-' : row.similarity.toFixed(2)
+    const delta = document.createElement('td')
+    delta.textContent = row.lengthDelta === null ? '-' : (row.lengthDelta > 0 ? '+' : '') + row.lengthDelta
+    const before = document.createElement('td')
+    before.className = 'out'
+    before.textContent = row.base ? (row.base.ok ? row.base.output : '失败：' + row.base.error) : '（无）'
+    const after = document.createElement('td')
+    after.className = 'out'
+    after.textContent = row.head ? (row.head.ok ? row.head.output : '失败：' + row.head.error) : '（无）'
+    tr.append(name, st, sim, delta, before, after)
+    table.appendChild(tr)
+  }
+  body.appendChild(table)
+}
+
+async function savePrompt() {
+  try {
+    const info = await api('api/prompt', { text: $('promptText').value })
+    $('promptMeta').textContent = info.exists ? '已启用 · ' + info.hash : '未设置'
+    $('promptSaved').textContent = '已保存 ' + new Date().toLocaleTimeString()
+    toast('提示词已保存，旧版本留在 prompts/history/')
+  } catch (error) { toast(error.message, true) }
+}
+
+$('run').onclick = doRun
+$('runSuite').onclick = doSuite
+$('refresh').onclick = () => refresh().then(() => toast('已刷新'))
+$('savePrompt').onclick = savePrompt
+$('compareBtn').onclick = compareSelected
+$('closeCompare').onclick = () => $('compareDialog').close()
+$('productSelect').onchange = async (event) => {
+  if (!event.target.value) return
+  CURRENT = null
+  SELECTED.clear()
+  try {
+    const state = await api('api/product', { action: 'activate', id: event.target.value })
+    $('compareDialog').close()
+    renderState(state)
+    toast('已切换到 ' + (state.product ? state.product.name : event.target.value))
+  } catch (error) { toast(error.message, true) }
+}
+$('targetSelect').onchange = async (event) => {
+  try { renderState(await api('api/target', { active: event.target.value })) }
+  catch (error) { toast(error.message, true) }
+}
+$('newCase').onclick = () => {
+  $('input').value = ''
+  $('caseName').value = ''
+  $('saveAsCase').checked = true
+  $('input').focus()
+}
+document.addEventListener('keydown', (event) => {
+  if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') {
+    event.preventDefault()
+    doRun()
+  }
+})
+
+async function refresh() {
+  try {
+    renderState(await api('api/state'))
+    const cmp = new URLSearchParams(location.search).get('compare')
+    if (cmp) {
+      const ids = cmp.split(',').filter(Boolean)
+      if (ids.length === 2) {
+        SELECTED = new Set(ids)
+        renderRuns(STATE.runs)
+        await compareSelected()
+      }
+    }
+  } catch (error) { toast(error.message, true) }
+}
+refresh()
+</script>
+</body>
+</html>

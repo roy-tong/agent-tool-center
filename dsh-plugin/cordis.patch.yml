@@ -1,0 +1,13 @@
+# 工具中心 → DSH 组合包
+#
+# 这个 patch 只插入一行 Host 插件；skill 提供方与工具都在 lib/index.js 中注册。
+# 需要覆盖默认配置时，在 profile 自己的 cordis.patch.yml 里用同一个 id 覆盖即可：
+#
+# - id: tool-center
+#   config:
+#     toolCenterRoot: /Users/you/Documents/AI 工作台/05-工具中心
+#     python: /opt/homebrew/bin/python3
+#
+- insert:
+    - id: tool-center
+      name: '@roy-tong/dsh-tool-center'

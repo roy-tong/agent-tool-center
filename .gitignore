@@ -6,7 +6,7 @@ skills/shuorenhua/
 skills/deck-humanizer/
 skills/bilibili-transcript
 skills/iread
-skills/user-demand-research
+# SURE 已并入 Askovo（产品仓库），不再作为本中心挂载 skill
 pipelines/bilibili-transcript-pipeline/
 pipelines/deck-scaffold/
 # 运行时产物
@@ -14,3 +14,20 @@ pipelines/deck-scaffold/
 __pycache__/
 .DS_Store
 node_modules/
+
+# 已有独立仓库的资产（本地挂载用，发布走各自仓库）
+skills/folovo
+01-单环节能力/bilibili-transcript-pipeline/
+01-单环节能力/deck-scaffold/
+02-多能力组件/内容生产线/代码仓库/
+02-多能力组件/自动化营销组件/代码仓库/
+03-场景解决方案/iRead/代码仓库/
+03-场景解决方案/iRead/历史副本/
+03-场景解决方案/iRead/runtime/we-mp-rss/
+# 私有运行数据与日志
+02-多能力组件/内容生产线/运行工作台/
+02-多能力组件/chatgpt-deepseek-workflow/logs/
+03-场景解决方案/iRead/runtime/werss.log
+03-场景解决方案/iRead/data/
+03-场景解决方案/iRead/subscriptions/
+

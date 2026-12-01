@@ -1,0 +1,44 @@
+{
+  "name": "@roy-tong/dsh-tool-center",
+  "version": "0.1.0",
+  "description": "把工具中心接入 DeepSeek Harness：11 个本地 skill + 4 个可执行管线工具（HTML 报告、deck 审计、deck 脚手架、contact sheet）。",
+  "keywords": [
+    "dsh",
+    "dsh-bundle",
+    "deepseek-harness",
+    "agent-skills",
+    "report-html",
+    "pptx"
+  ],
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "license": "MIT",
+  "author": "Roy Tong",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/roy-tong/agent-tool-center.git",
+    "directory": "dsh-plugin"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": ">=0.2.0-0",
+    "@deepseek-ai/dsh-skill": ">=0.2.0-0"
+  }
+}
