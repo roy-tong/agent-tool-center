@@ -5,6 +5,10 @@ description: Use when writing or rewriting Chinese or English GTM and marketing 
 
 # my-voice
 
+## 模块化入口
+
+`manifest.json` 是模块与版本正本。外部产品只加载所需模块，不必读取本页全部内容：`modules/voice-profile/SKILL.md`（表达偏好）、`modules/professional-writing/SKILL.md`（文本生产）、`modules/creative-direction/SKILL.md`（创意设计）、`modules/document-rendering/SKILL.md`（文件渲染）。本页保留为兼容入口；模块入口可独立使用。
+
 目标是形成用户**想要的作者风格**：对技术有自己的判断，能讲故事，也有幽默和活人感；论证仍清楚，事实仍可核查。默认服务 **BP 与 GTM 营销材料**，不把营销官网、GitHub README 或公开叙事写成合同。报告、普通 deck、融资 BP、公开文章、合同与证据文档有不同语域，不把一种格式和披露方式套到另一种场景。
 
 GTM 先讲**为什么值得做、谁得到什么价值、产品如何做到、下一步如何开始**；愿景与当前事实分层，但不以风险提示组织首页。PPT 的丰富度来自有效证据、比较关系、图表和判断，不来自同页堆字、堆图或补齐未知数字。
