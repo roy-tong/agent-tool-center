@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自动化营销组件 · 梳理与架构</title>
+<style>:root{--bg:#f7f6f3;--panel:#ffffff;--ink:#26222b;--sub:#6b6570;--line:#e5e1dc;--accent:#2d6a4f;--accent-ink:#1d4d38}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+.layout{display:flex;min-height:100vh}
+aside{width:290px;flex:none;background:var(--panel);border-right:1px solid var(--line);padding:24px 0;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{padding:0 20px 16px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.brand h1{font-size:16px;margin:0 0 4px;color:var(--accent-ink)}
+.brand p{margin:0;font-size:12px;color:var(--sub)}
+.search{padding:8px 20px 10px;border-bottom:1px solid var(--line)}
+.search input{width:100%;padding:6px 10px;border:1px solid var(--line);border-radius:6px;font-size:12.5px;background:#faf9f8}
+.search input:focus{outline:none;border-color:var(--accent)}
+.qinfo{font-size:11px;color:var(--sub);padding:4px 2px 0;min-height:14px}
+.tree-group{padding:14px 20px 6px;font-size:11px;letter-spacing:.12em;color:var(--sub)}
+.tree-link{display:block;padding:7px 20px 7px 26px;color:var(--ink);text-decoration:none;font-size:13.5px;border-left:3px solid transparent}
+.tree-link:hover{background:#f2f0ec}
+.tree-link.active{border-left-color:var(--accent);color:var(--accent-ink);font-weight:600;background:#ecf3ef}
+.tree-link.dim{display:none}
+main{flex:1;padding:48px 56px;max-width:1020px}
+.doc{display:none;animation:fade .25s ease}
+.doc.show{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+h2,h3,h4,h5{line-height:1.35}
+h2{border-bottom:1px solid var(--line);padding-bottom:8px;margin-top:44px}
+h3{margin-top:30px}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#f2f0ec;font-weight:600}
+blockquote{margin:12px 0;padding:8px 16px;border-left:3px solid var(--accent);background:#ecf3ef;color:#31463b}
+code{background:#f2f0ec;padding:1px 5px;border-radius:4px;font-size:.9em}
+pre code{display:block;padding:12px;overflow-x:auto;background:#f2f0ec}
+hr{border:none;border-top:1px solid var(--line);margin:32px 0}
+a{color:var(--accent-ink)}
+ul.num{list-style:decimal;padding-left:24px}
+ul{padding-left:24px}
+@media(max-width:900px){aside{display:none}main{padding:24px}.doc{display:block}}</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand"><h1>自动化营销组件</h1><p>梳理与抽象 · mkt-automation<br>2026-10-04 · P0 交付<br>现状 / 架构 / 渠道 / 迁移路线</p></div>
+  <div class="search"><input id="q" type="search" placeholder="搜索全文…" oninput="filterDocs(this.value)"><div id="qinfo" class="qinfo"></div></div>
+  <div class="tree-group">文档</div>
+  <a class="tree-link active" href="#doc0" onclick="show(0);return false;">导读</a>
+<a class="tree-link" href="#doc1" onclick="show(1);return false;">01 现状梳理：营销自动化资产盘点</a>
+<a class="tree-link" href="#doc2" onclick="show(2);return false;">02 架构设计：自动化营销组件服务（mkt-automation）</a>
+<a class="tree-link" href="#doc3" onclick="show(3);return false;">03 渠道接入设计：Email / Reddit / LinkedIn</a>
+<a class="tree-link" href="#doc4" onclick="show(4);return false;">04 迁移路线与验证计划</a>
+<a class="tree-link" href="#doc5" onclick="show(5);return false;">05 产品方案：目标驱动与 MCP·CLI·Skill 三形态</a>
+<a class="tree-link" href="#doc6" onclick="show(6);return false;">06 平台风控与账号限额（调研落档）</a>
+<a class="tree-link" href="#doc7" onclick="show(7);return false;">07 用户视角完善清单</a>
+</aside>
+<main>
+<section class="doc show" id="doc0"><p><strong>这个项目做什么</strong>：以 X/Twitter 自动化（x-ops-automation，CDP 驱动真实 Chrome 的开源仓库）为种子，收编邮件外联的已验证设施，抽象成一个<strong>独立、完整的自动化营销组件服务</strong>（mkt-automation），接入 Email、Reddit、LinkedIn，并升级为<strong>目标驱动</strong>：用户给平台+业务目标，系统出方案、找客群、多通道执行。</p>
+<p><strong>交付了什么</strong>：五篇存档文档 + 本地 git 代码仓库。执行内核（六原语/写路径事务管道/四横切件）之上，新增规划层（plan.json 数据工件 + planlint 校验 + <strong>人审强制门禁</strong>）、客群层协议、通道显式抽象（api / browser-cdp / os-input 键鼠模拟 / protocol），以及同一内核的三种产品外壳：<strong>CLI（操作面）／Skill（agent 协议）／MCP（集成面，mcp-server 六工具）</strong>。</p>
+<p><strong>一句话架构</strong>：agent 当参谋（出方案，产出可 lint 的数据工件）、内核当执行（守门禁——上限是内核属性，计划越权直接拒）、人当闸门（未经人审的 campaign 拒跑）。教训全部固化：449 空正文→回读校验硬闸；X 限流→节流表；LinkedIn 实测降级人工→半自动 Tier。</p>
+<p><strong>验证等级诚实口径</strong>：41 项离线单测全绿；MCP stdio 冒烟通过（含"未经人审计划实跑被拒"）；email dry-run 与新 CLI（pause/report/contacts/check）冒烟通过。X=PROVEN（vendor）／Email=PORTED／Reddit·LinkedIn·os-input=UNVERIFIED（首跑人工盯）。最大未验证假设是规划质量——所以规划层做成 Skill（人审把关）而非全自动黑盒。</p>
+<p><strong>06/07 两篇补充</strong>：06=平台风控与账号限额调研落档（X 官方限额页亲核：未验证档 50 原创+200 回复/日；代码预算一律低于官方上限）+ 风控信号第一响应 + 通道储备库 RESERVE×6（webdriver／rss-public／esp-api／mobile-appium／integration／semi-auto-ui）——<strong>降级用于"路不通"，不用于"绕风控"</strong>。07=用户视角四时刻卡点盘点：本轮已补 pause 总闸／report／contacts CLI／check 四渠道，最大剩余缺口=plan→queue 生成器与收件闭环接线。</p></section>
+<section class="doc" id="doc1"><h2>01 现状梳理：营销自动化资产盘点</h2>
+<blockquote>日期：2026-10-04。目的：回答&quot;把 X/邮件/Reddit/LinkedIn 整合成一个独立组件服务&quot;之前，先看清现在有什么、什么被验证过、教训是什么。<br>证据方式：全部基于本机文件实测（文件数、行数、状态计数为 2026-10-04 当天跑命令得出）；脚本机制读源码得出，不引用记忆数字。</blockquote>
+<h3>1. 一句话结论</h3>
+<p>营销自动化资产已经真实存在并跑过多轮，但分散在 4 个目录、3 种触达机制（CDP 驱动 UI / SMTP / 人工 runbook），没有统一队列、账本和调度。<strong>X 渠道已被代码化为干净的开源仓库（x-ops-automation），邮件渠道在事故后演化出最完整的纪律设施（双通道+门禁+熔断），Reddit/LinkedIn 尚无自动化。</strong>抽象工作不是从零设计，而是把已验证的部分提炼成框架、把教训固化成横切层、把缺失的渠道按同一模式接入。</p>
+<h3>2. 资产地图</h3>
+<table><thead><tr><th>---</th><th>---</th><th>---</th><th>---</th></tr></thead><tbody><tr><td><code>AgentMeasure/代码仓库/x-ops-automation/</code></td><td>X 运营 7 动作：发布/线程、搜索、回复、关注、点赞、DM 队列、Gmail 收件箱扫描</td><td>CDP（Playwright connect_over_cdp:9222 驱动本机已登录 Chrome）</td><td><strong>已开源</strong>（roy-tong/x-ops-automation，单提交），代码化最干净</td></tr><tr><td><code>AgentMeasure/市场推广/邮件营销-20260910/</code></td><td>求评式邮件波次：13 个队列、288 封千人千面正文</td><td>CDP 驱动 Gmail Web UI</td><td>跑通多轮：实测各队列合计 <strong>235 COMMITTED / 2 INDETERMINATE / 12 FAILED</strong></td></tr><tr><td><code>AgentMeasure/市场推广/GTM工作区/newoutreach/</code></td><td>邮件外联中枢：演进史+事故复盘+SMTP 恢复通道</td><td>CDP + <strong>SMTP 双通道</strong></td><td>最成熟：sent_log.txt 实测 1300 行、suppress 名单 32 人、五门禁、退信分层</td></tr><tr><td><code>AgentMeasure/运营/发布自动化/</code></td><td>x-ops-automation 的前身 + 未进仓库的多渠道脚本（GitHub Discussions/Issue、小红书、DevTo、Gmail 收发）</td><td>CDP</td><td>工作目录性质，402 个日志文件；X 部分已被 x-ops-automation 取代</td></tr><tr><td><code>AgentMeasure/市场推广/GTM工作区/leads/</code></td><td>线索原料库：221 个 GitHub issues/comments 抓取文件</td><td>GitHub API（读）</td><td>原始数据，无 schema 统一</td></tr><tr><td><code>AgentMeasure/市场推广/GTM工作区/growth-ops/</code></td><td>X+GitHub 30 天内容战役的 markdown 作战系统</td><td>人工执行 + x-ops 脚本</td><td>战役已收尾（原创 215/回复 25），无 cron 无仪表盘</td></tr><tr><td><code>AgentMeasure/市场推广/发现冲刺-20260919/</code></td><td>渠道转化率实测 + 触达数据库（70+ 具名联系人，含 LinkedIn 检索式字段）</td><td>实测记录</td><td><strong>渠道优先级的证据来源</strong>（见 §4）</td></tr></tbody></table>
+<h3>3. 三种触达机制对比</h3>
+<table><thead><tr><th>---</th><th>---</th><th>---</th><th>---</th></tr></thead><tbody><tr><td>凭据</td><td><strong>零凭据</strong>（复用本机登录态）</td><td>需 App Password / token 管理</td><td>人工输入</td></tr><tr><td>事务性</td><td>弱（UI 填充≠成功，靠回读校验兜底）</td><td>强（协议层确认）</td><td>强</td></tr><tr><td>平台风控</td><td>友好（真实指纹+真实会话）</td><td>中性（受服务商限额）</td><td>最友好</td></tr><tr><td>速度</td><td>慢（人类节奏）</td><td>快</td><td>最慢</td></tr><tr><td>适用</td><td>强风控社交平台（X/LinkedIn/Reddit UI）</td><td>邮件（SMTP）、Reddit（官方 API 可选）</td><td>LinkedIn 高危动作</td></tr></tbody></table>
+<p>关键事实：<strong>邮件渠道最终演化成&quot;SMTP 写 + CDP 读&quot;的双通道结构</strong>——写走协议（事务可靠），读（收件箱/退信检测）走 CDP（零凭据）。这个&quot;每渠道按动作选通道&quot;的模式是抽象的直接依据。</p>
+<h3>4. 已验证的渠道优先级（来自发现冲刺实测）</h3>
+<p><code>最高转化率触达方案-20260922.md</code> 的实测结论：</p>
+<table><thead><tr><th>---</th><th>---</th><th>---</th><th>---</th></tr></thead><tbody><tr><td>求评式邮件</td><td>113 封</td><td>6+ 实质回复 ≈ <strong>5.3%</strong></td><td>最高，继续</td></tr><tr><td>X 冷触达（DM/回复）</td><td>199 次</td><td>3 ≈ 1.5-2.4%</td><td>停止冷触达，保留内容运营</td></tr><tr><td>冷邮件批发</td><td>449 封（事故）</td><td>—</td><td>通道关闭</td></tr><tr><td>GitHub 站内</td><td>—</td><td>—</td><td>A2 主通道</td></tr><tr><td>LinkedIn</td><td>—</td><td>—</td><td><strong>当时降级为纯人工</strong>（自动化不可用）</td></tr></tbody></table>
+<p>这决定了整合顺序：<strong>Email &gt; Reddit（新） &gt; LinkedIn（半自动）</strong>，而不是把四个渠道平均用力。</p>
+<h3>5. 事故与教训（必须固化进框架的约束）</h3>
+<h4>5.1 「449 空正文」事故（2026-08-22，newoutreach/INCIDENT）</h4>
+<p>CDP Gmail 批发脚本 UI 填充失败但流程继续 → 449 封空正文邮件发出。四层根因复盘的产物：</p>
+<ul><li>发送前<strong>回读校验</strong>（收件人+主题+正文精确匹配才可 SEND）</li><li><strong>五门禁</strong>（check_send.py）：名单完整性 / 内容 hash / 反模板 / 投递状态 / campaign 隔离</li><li>事后恢复：suppress 名单（32 人）+ 退信读取 + 449 人分层 A-D 重补发</li><li>通道降级：CDP → SMTP</li></ul>
+<h4>5.2 X 平台纪律（x-ops-automation README + growth-ops HANDOVER）</h4>
+<ul><li>每日发帖上限横幅检测（免费号 ~100/日），触顶即停当日</li><li>关注/点赞单次 ≤10（脚本硬限制）；DM 间隔 75-150s 随机；发布间隔 45-90s 随机</li><li>逐字符输入（press_sequentially / 慢速 type），失败即停不重试轰炸</li><li>DM 防发错人：会话面板必须包含目标 handle 才可发送；no-dm 名单自动跳过</li><li>全部写操作 dry-run 优先，截图留证（logs/dryrun-*.png）</li></ul>
+<h4>5.3 脚本碎片化（抽象的直接动因）</h4>
+<p>newoutreach 目录 80+ 个 js/py 探针脚本按事故驱动堆叠；渠道脚本分散 4 处目录；线索库 3 种异构格式（GitHub raw JSON / markdown 表格 / 批次 JSON）；回复检测靠探针+人工；campaign_tally 手工计数。<strong>每一块单独都能跑，合起来没有系统。</strong></p>
+<h3>6. 可复用资产 → 组件服务的映射</h3>
+<table><thead><tr><th>---</th><th>---</th></tr></thead><tbody><tr><td>x-ops-automation 的选择器集+流程</td><td>X 渠道适配器（vendor 引入，不改写已验证代码）</td></tr><tr><td>send_marketing.py 状态机（COMPOSE→FILL→VERIFIED→SEND→COMMITTED）</td><td>框架统一写路径事务管道</td></tr><tr><td>newoutreach 五门禁 + suppress + sent_log</td><td>框架门禁层 + 全局账本 + 抑制名单</td></tr><tr><td>xdm.py 防错人/no-dm 检测</td><td>MESSAGE 原语的通用安全钩子</td></tr><tr><td>scan_inbox.py / bounce_read</td><td>INBOX 原语（CDP 读通道参考实现）</td></tr><tr><td>er_batch 线索字段（email/name/org/source/verified/bounce/dnc）</td><td>统一线索 schema 底版</td></tr><tr><td>触达数据库的钩子字段（公司/头衔/公开数字钩子/LinkedIn 检索式）</td><td>线索 schema 的跨平台扩展字段</td></tr><tr><td>growth-ops 作战手册</td><td>Campaign 运营层（波次/配额/复盘）的概念来源</td></tr></tbody></table>
+<h3>7. 缺口清单（组件服务要补的）</h3>
+<ul class="num"><li><strong>统一入口</strong>：一个 CLI 覆盖所有渠道所有动作（现在每渠道一个脚本一个用法）</li><li><strong>全局账本</strong>：跨渠道 ledger（现在 sent_log / xdm-log / publish-*.json 各自为政）</li><li><strong>统一线索库</strong>：一份 contacts schema 承载跨平台身份（现在 3 种异构格式）</li><li><strong>统一队列格式</strong>：每 campaign 一个队列文件（现在 txt/json 混杂）</li><li><strong>调度</strong>：可选的每日 runner（现在全手工起）</li><li><strong>Reddit 渠道</strong>：从零（CDP + 可选官方 API 双通道设计）</li><li><strong>LinkedIn 渠道</strong>：从零（半自动优先，尊重&quot;当时降级人工&quot;的实测结论）</li><li><strong>回复/退信闭环</strong>：INBOX 原语 → 更新线索状态 → 生成跟进队列（现在人工）</li></ul>
+<h3>8. 边界（这个组件服务不做什么）</h3>
+<ul><li>不做大规模群发/买量（发现冲刺已证伪，且 449 事故教训）</li><li>不碰他人账号，只驱动本人拥有/运营的账号</li><li>不做验证码绕过、设备指纹伪造等对抗性动作</li><li>LinkedIn 全自动连接请求默认禁用（风控最凶，半自动模式见 03 文档）</li><li>不替代内容生成（正文/推文仍由人+写作流程产出，组件只负责&quot;投递与留痕&quot;）</li></ul></section>
+<section class="doc" id="doc2"><h2>02 架构设计：自动化营销组件服务（mkt-automation）</h2>
+<blockquote>日期：2026-10-04。定位：<strong>独立的营销自动化组件服务</strong>——多渠道（X/Email/Reddit/LinkedIn 及可扩展）、单机、零凭据优先、CLI 优先。<br>设计原则来自 01 文档的实测教训，不从零发明。代码骨架见同目录 <code>代码仓库/mkt-automation/</code>。</blockquote>
+<h3>1. 总体形态</h3>
+<p>单机 Python 组件，不做后台服务、不做 Web 面板（一期）。形态：</p>
+<pre><code>mkt &lt;channel&gt; &lt;action&gt; [参数] [--dry-run] [--campaign &lt;id&gt;] [--only &lt;target&gt;]
+
+例：
+mkt x publish --campaign launch-day3 --dry-run
+mkt x dm --campaign er-wave6
+mkt email send --campaign er-wave7 --dry-run
+mkt email inbox                      # 扫 Gmail 收件箱 → 更新线索状态
+mkt reddit search --query &quot;agent observability&quot;
+mkt linkedin prepare --campaign pilot --semi-auto</code></pre>
+<p>为什么 CLI 优先：现状所有资产都是 CLI 脚本；调度可用 launchd/cron 包 CLI 实现；服务化（HTTP/MCP）是后续包一层的事，不影响内核。</p>
+<h3>2. 五层抽象 + 四个横切件</h3>
+<pre><code>┌─────────────────────────────────────────────────────┐
+│ L5 Campaign 运营层   波次/配额/复盘（数据，不是代码）      │
+├─────────────────────────────────────────────────────┤
+│ L4 Action 原语层     publish / reply / message /      │
+│                     engage / search / inbox          │
+├─────────────────────────────────────────────────────┤
+│ L3 Channel 渠道层    x │ email │ reddit │ linkedin │ … │
+│                     （每渠道实现原语的一个子集）           │
+├─────────────────────────────────────────────────────┤
+│ L2 Transport 通道层  cdp-ui │ smtp │ http-api         │
+│                     （动作级选择，可降级）                │
+├─────────────────────────────────────────────────────┤
+│ L1 Session 会话层    launch.command(CDP:9222) / SMTP  │
+├─────────────────────────────────────────────────────┤
+│ 横切  Ledger 账本 │ Gate 门禁 │ Throttle 节流 │         │
+│      Evidence 留证 │ State 事务状态机                   │
+└─────────────────────────────────────────────────────┘</code></pre>
+<h4>2.1 六个动作原语（L4）</h4>
+<p>所有渠道的营销动作归约为六个跨渠道同构原语：</p>
+<table><thead><tr><th>---</th><th>---</th><th>---</th><th>---</th><th>---</th><th>---</th></tr></thead><tbody><tr><td>publish</td><td>发布公开内容</td><td>推文/线程</td><td>发信（campaign 性）</td><td>帖子</td><td>动态</td></tr><tr><td>reply</td><td>在已有内容下回复</td><td>回复</td><td>回信</td><td>评论</td><td>评论</td></tr><tr><td>message</td><td>1:1 私信触达</td><td>DM</td><td>单发信</td><td>PM</td><td>InMail/连接 note</td></tr><tr><td>engage</td><td>轻互动（建立在场）</td><td>like/follow</td><td>—</td><td>upvote（不建议）</td><td>点赞</td></tr><tr><td>search</td><td>发现目标/讨论</td><td>搜索候选</td><td>—（线索另管）</td><td>子版块搜索</td><td>人/公司搜索</td></tr><tr><td>inbox</td><td>读收件侧</td><td>—（通知页）</td><td>Gmail 扫描+退信</td><td>通知/PM 收件</td><td>通知/InMail</td></tr></tbody></table>
+<p>原语是 CLI 与队列的唯一动词集合。新渠道接入 = 声明支持的原语子集 + 提供实现。</p>
+<h4>2.2 通道层（L2）：动作级选择，不是渠道级绑定</h4>
+<p>来自邮件渠道的实测结论（CDP 写出过事故 → SMTP 写 + CDP 读）：</p>
+<table><thead><tr><th>---</th><th>---</th><th>---</th></tr></thead><tbody><tr><td><code>cdp</code></td><td>本机 Chrome + 登录态 + <code>launch.command</code>；零凭据；选择器集按渠道维护</td><td>强风控平台的一切动作</td></tr><tr><td><code>smtp</code></td><td>凭据走环境变量；协议级事务确认</td><td>Email 写路径</td></tr><tr><td><code>http-api</code></td><td>官方 API（OAuth/token 环境变量）</td><td>Reddit 可选升级；未来任何有官方 API 的渠道</td></tr></tbody></table>
+<p>同一渠道的不同原语可走不同通道（Email = smtp 写 + cdp 读）；同一原语可有多通道互为降级（Email 写：smtp 主，cdp 兜底恢复）。</p>
+<h4>2.3 渠道能力声明（L3）</h4>
+<pre><code># channels/x.py 的声明（示意）
+CAPABILITIES = {
+    &quot;publish&quot;: [&quot;cdp&quot;], &quot;reply&quot;: [&quot;cdp&quot;], &quot;message&quot;: [&quot;cdp&quot;],
+    &quot;engage&quot;: [&quot;cdp&quot;], &quot;search&quot;: [&quot;cdp&quot;], &quot;inbox&quot;: [],
+}</code></pre>
+<p>框架按声明路由；未声明的原语直接报&quot;渠道不支持&quot;，不猜。</p>
+<h3>3. 统一写路径（核心管道）</h3>
+<p>所有<strong>写原语</strong>（publish/reply/message/engage 的执行部分）走同一条事务管道，从「449 空正文」事故与 send_marketing.py 状态机抽象：</p>
+<pre><code>queue 加载
+  → Gate.check(content, target, campaign)        # 不过 = 拒绝，不留模糊
+  → Throttle.wait(channel, action)               # 随机间隔 + 单次上限 + 日预算
+  → State: COMPOSE                               # 渠道回调：打开编辑器/草稿
+  → State: FILL                                  # 渠道回调：逐字符输入
+  → State: VERIFIED                              # 渠道回调：回读校验（不过 = 终态 FAILED）
+  → Evidence.screenshot()                        # 发送前必截图
+  → [dry-run ? 终态 DRY_RUN : 继续]
+  → State: SEND                                  # 渠道回调：点发送/提交
+  → State: COMMITTED / INDETERMINATE             # 渠道回调：成功确认（URL 变化/框清空/协议回执）
+  → Ledger.append(一条记录)                       # 全局账本，幂等依据
+  → 失败即停（默认不重试轰炸；--continue-on-error 显式开启）</code></pre>
+<p><strong>回读校验（VERIFIED）是写路径的硬闸</strong>：CDP 通道下 UI 填充成功≠内容真的进了编辑器，必须在提交前读回并精确比对。这一条不做，449 事故就会重演。</p>
+<h3>4. 数据三件套（统一 schema）</h3>
+<h4>4.1 队列 <code>data/queues/&lt;campaign&gt;.json</code></h4>
+<pre><code>{
+  &quot;campaign&quot;: &quot;er-wave7&quot;,
+  &quot;channel&quot;: &quot;email&quot;,
+  &quot;action&quot;: &quot;message&quot;,
+  &quot;items&quot;: [
+    {&quot;id&quot;: &quot;w7-001&quot;, &quot;target&quot;: &quot;someone@example.com&quot;, &quot;subject&quot;: &quot;...&quot;,
+     &quot;body_file&quot;: &quot;data/content/er-wave7/w7-001.txt&quot;, &quot;ref&quot;: &quot;contact-0412&quot;}
+  ]
+}</code></pre>
+<h4>4.2 全局账本 <code>data/ledger.jsonl</code>（跨渠道唯一事实源）</h4>
+<pre><code>{&quot;ts&quot;: &quot;2026-10-04T09:12:33&quot;, &quot;channel&quot;: &quot;email&quot;, &quot;transport&quot;: &quot;smtp&quot;,
+ &quot;action&quot;: &quot;message&quot;, &quot;campaign&quot;: &quot;er-wave7&quot;, &quot;target&quot;: &quot;someone@example.com&quot;,
+ &quot;result&quot;: &quot;committed&quot;, &quot;evidence&quot;: &quot;data/shots/er-wave7/w7-001.png&quot;,
+ &quot;ref&quot;: &quot;contact-0412&quot;}</code></pre>
+<p>账本回答三个问题：这个目标在这渠道发过没有（幂等/防重发）、这个 campaign 进度到哪（断点续跑）、退信/no-dm 谁在名单里（抑制）。</p>
+<h4>4.3 线索库 <code>data/contacts.jsonl</code>（统一跨平台身份）</h4>
+<pre><code>{&quot;id&quot;: &quot;contact-0412&quot;, &quot;name&quot;: &quot;Some One&quot;, &quot;org&quot;: &quot;microsoft&quot;, &quot;title&quot;: &quot;PM&quot;,
+ &quot;platforms&quot;: {&quot;email&quot;: &quot;someone@example.com&quot;, &quot;x&quot;: &quot;@someone&quot;, &quot;linkedin&quot;: &quot;…&quot;, &quot;reddit&quot;: &quot;u/someone&quot;},
+ &quot;source&quot;: &quot;github:semantic-kernel/issues&quot;, &quot;hooks&quot;: [&quot;写过 MCP 计量评论&quot;],
+ &quot;verification&quot;: {&quot;email&quot;: &quot;github-public-commit@2026-09&quot;},
+ &quot;state&quot;: {&quot;dnc&quot;: false, &quot;bounced&quot;: null, &quot;replies&quot;: 1, &quot;last_touch&quot;: {&quot;email&quot;: &quot;2026-09-20&quot;}},
+ &quot;tier&quot;: 1}</code></pre>
+<p>字段底版 = er_batch 实测字段（email/name/org/source/email_status/verification/bounce/dnc）+ 触达数据库的钩子字段（title/hooks/检索式）。</p>
+<h3>5. 四个横切件的职责边界</h3>
+<table><thead><tr><th>---</th><th>---</th><th>---</th></tr></thead><tbody><tr><td>Gate</td><td>内容断言（禁字符/长度/反模板）、账本查重、dnc/suppress 拦截、campaign 注册校验</td><td>不改内容，只放行/拒绝</td></tr><tr><td>Throttle</td><td>随机间隔、单次硬上限（如 follow ≤10）、日预算（如 publish ≤N/日）、平台上限信号回调</td><td>不做排队（队列由 campaign 数据决定）</td></tr><tr><td>Evidence</td><td>截图目录约定、结构化结果落盘</td><td>不做截图分析</td></tr><tr><td>State</td><td>写路径状态机与终态判定</td><td>不含渠道细节（细节是渠道回调）</td></tr></tbody></table>
+<h3>6. 目录结构（代码仓库 mkt-automation）</h3>
+<pre><code>mkt-automation/
+├── README.md               # 用法与纪律（继承 x-ops-automation README 结构）
+├── requirements.txt        # playwright（CDP）；SMTP 用标准库
+├── launch.command          # 通用 CDP 启动（profile 按 --site 参数分目录）
+├── mkt.py                  # CLI 路由：mkt &lt;channel&gt; &lt;action&gt;
+├── core/
+│   ├── ledger.py           # 全局账本：append / sent_set / no_retry_set
+│   ├── gates.py            # 门禁：内容断言/查重/抑制名单/campaign 注册
+│   ├── throttle.py         # 节流：随机间隔/单次上限/日预算（状态文件）
+│   ├── pipeline.py         # 写路径事务管道（渠道四回调：compose/fill/verify/send）
+│   ├── evidence.py         # 截图与结果落盘
+│   └── cdp.py              # CDP 会话：连接/慢速输入/safe_goto（自 x-ops 提炼）
+├── channels/
+│   ├── x/                  # vendor 引入 x-ops-automation 已验证脚本 + adapter
+│   ├── email_smtp.py       # SMTP 写通道（自 newoutreach do_send 模式移植）
+│   ├── email_cdp.py        # Gmail 读通道（自 scan_inbox 移植）
+│   ├── reddit.py           # CDP 通道（选择器 UNVERIFIED，dry-run 门槛）
+│   └── linkedin.py         # CDP 半自动（UNVERIFIED，Tier 分级）
+├── data/                   # queues/ contacts.jsonl ledger.jsonl shots/（gitignore）
+└── tests/test_core.py      # core 离线单测（不碰网络与浏览器）</code></pre>
+<h4>6.1 「vendor 引入，不改写」原则（X 渠道）</h4>
+<p>X 渠道的 7 个脚本已在真实账号上验证（选择器、限流、防错人逻辑都是实测产物）。组件<strong>原样 vendor 进 <code>channels/x/vendor/</code></strong>，由 <code>adapter.py</code> 包一层：注册能力声明、调用 vendor CLI、解析其结果 JSON、补写全局账本。<strong>不为了架构好看而重写已验证代码。</strong>vendor 内部自带的节流/校验保留（动作内安全），框架层只加跨渠道账本与门禁（跨动作安全），避免双重节流。</p>
+<h4>6.2 验证状态分级（诚实交付）</h4>
+<p>每渠道实现带显式验证等级，写进模块 docstring 与 README：</p>
+<table><thead><tr><th>---</th><th>---</th><th>---</th></tr></thead><tbody><tr><td>PROVEN</td><td>在真实账号跑通过</td><td>X（vendor）、Email SMTP 模式（模式来源已跑 1300 封）、Email CDP 读（scan_inbox 已用）</td></tr><tr><td>PORTED</td><td>模式已验证、本次移植后未整跑</td><td>Email SMTP/CDP 的框架化封装</td></tr><tr><td>UNVERIFIED</td><td>选择器/流程按公开 UI 写，未实测</td><td>Reddit CDP、LinkedIn CDP</td></tr></tbody></table>
+<p>UNVERIFIED 渠道强制 dry-run 门槛：<code>--go</code> 之前永远只截图不发送，首次实测需人工盯跑。</p>
+<h3>7. 合规与安全边界（继承并强化 x-ops 的立场）</h3>
+<ul class="num"><li><strong>只驱动本人拥有/运营的账号</strong>；不碰他人账号，不做代运营他人号的自动化</li><li><strong>零凭据哲学</strong>：CDP 通道不保存任何密码/token/Cookie；SMTP/API 凭据只经环境变量（<code>MKT_EMAIL_*</code> / <code>MKT_REDDIT_*</code>），不落仓库不入账本</li><li><strong>人类节奏</strong>：一切写操作随机间隔+硬上限；检测到平台限流信号即停</li><li><strong>不群发</strong>：队列以千人千面内容为前提（千人千面正文是邮件 5.3% 回复率的成因之一，模板批发已被 449 事故证伪）</li><li><strong>不做对抗</strong>：不绕验证码、不伪造指纹、不用代理池规避封禁</li><li><strong>LinkedIn 特别约束</strong>：全自动连接请求默认禁用（见 03 文档 Tier 设计）</li></ul>
+<h3>8. 与现状的关系（不是替代，是收编）</h3>
+<ul><li><code>x-ops-automation</code>：保持独立开源仓库；mkt-automation vendor 引用其快照。上游修选择器 → 同步 vendor</li><li><code>邮件营销-20260910</code> / <code>newoutreach</code>：历史数据不动；新波次起用 <code>data/queues/</code> 格式；sent_log/suppress 可一次性导入全局账本（迁移脚本列入 04 文档）</li><li><code>运营/发布自动化</code>：标为归档；其中 GitHub/小红书/DevTo 渠道脚本在扩展渠道时按 vendor 模式收编</li><li><code>growth-ops</code>：作为 Campaign 层的运营方法保留（markdown 手册），不代码化</li></ul></section>
+<section class="doc" id="doc3"><h2>03 渠道接入设计：Email / Reddit / LinkedIn</h2>
+<blockquote>日期：2026-10-04。X 渠道已 PROVEN（vendor 引入），本文写三个待整合渠道的接入设计。<br>每渠道回答：通道选择、动作映射、风控红线、数据接口、验证状态与首跑门槛。</blockquote>
+<h3>1. Email（优先级最高：5.3% 实测回复率渠道）</h3>
+<h4>1.1 通道矩阵（双通道，动作级选择）</h4>
+<table><thead><tr><th>---</th><th>---</th><th>---</th></tr></thead><tbody><tr><td>publish / reply / message（写）</td><td><strong>SMTP</strong>（smtp.gmail.com:465 + App Password）</td><td>449 事故后验证的正道；协议级回执，无 UI 填充风险</td></tr><tr><td>写通道恢复兜底</td><td>CDP Gmail</td><td>SMTP 限额/故障时的降级路径（沿用 send_marketing.py 状态机）</td></tr><tr><td>inbox（读）</td><td><strong>CDP Gmail</strong>（只读）</td><td>scan_inbox.py 已验证；零凭据读线程概要+退信标记</td></tr><tr><td>退信检测</td><td>CDP Gmail 搜索 <code>from:mailer-daemon</code></td><td>bounce_read 模式</td></tr></tbody></table>
+<h4>1.2 实现（email_smtp.py，PORTED）</h4>
+<ul><li>队列驱动：<code>data/queues/er-*.json</code>，正文仍一人一文件（<code>body_file</code> 字段）</li><li>发送前 Gate：内容断言（禁空正文/禁占位符残留/禁 em-en dash——沿用 xdm 教训）、suppress 名单、账本查重（同 target 同 campaign 只发一次）</li><li>事务确认：SMTP 协议回执 = COMMITTED；超时/异常 = INDETERMINATE（记录，人工裁决，不自动重发）</li><li>限额：Gmail 普通账号 SMTP 500 封/日，框架日预算默认 <strong>≤100/日</strong>（远低于限额，保持信誉）</li><li>凭据：<code>MKT_EMAIL_USER</code> / <code>MKT_EMAIL_APP_PASSWORD</code> 环境变量，绝不入 data/</li></ul>
+<h4>1.3 收件闭环（inbox 原语的价值）</h4>
+<pre><code>mkt email inbox → CDP 扫描 to:me 线程 → 匹配 contacts.jsonl（按发件人 email）
+  → 回复了：state.replies += 1，标记 WARM（进 active_conversations 等价视图）
+  → 退信了：state.bounced = code，自动进抑制名单
+  → 账本记录扫描事件（audit）</code></pre>
+<p>这是现状最大的手工缺口（现在探针脚本+人工），闭环后跟进队列可自动生成。</p>
+<h3>2. Reddit（新渠道，第二优先）</h3>
+<h4>2.1 通道选择：CDP 优先，官方 API 为可选升级</h4>
+<table><thead><tr><th>---</th><th>---</th><th>---</th></tr></thead><tbody><tr><td>CDP 驱动 old.reddit.com</td><td>零凭据一致；old.reddit 表单结构 20 年稳定（submit 有 <code>#title</code> / 文本编辑器固定结构）</td><td><strong>一期实现</strong></td></tr><tr><td>官方 API（OAuth, PRAW）</td><td>事务最稳、100 QPM 免费档够用；但需注册 app + token 管理，破坏零凭据</td><td>二期，接口已在 Transport 层预留</td></tr></tbody></table>
+<h4>2.2 动作映射与红线</h4>
+<table><thead><tr><th>---</th><th>---</th><th>---</th></tr></thead><tbody><tr><td>publish</td><td>子版块发帖（text post 起步，链接帖后置）</td><td>日 ≤3 帖；<strong>新账号 30 天内不发外链</strong>；发前查子版块规则（rules 页可读）</td></tr><tr><td>reply</td><td>评论/回帖（主用法：在相关讨论里贡献观点，非推销）</td><td>90/10 法则：≥90% 纯贡献，≤10% 涉及自身项目</td></tr><tr><td>message</td><td>PM（稀缺使用）</td><td>仅回应过/互动过的用户</td></tr><tr><td>engage</td><td>upvote</td><td><strong>默认禁用</strong>（vote manipulation 判定风险高，收益低）</td></tr><tr><td>search</td><td>子版块/全站搜索找讨论</td><td>只读，安全</td></tr><tr><td>inbox</td><td>通知/PM 扫描</td><td>只读</td></tr></tbody></table>
+<p>Reddit 特有风险：shadowban 与自动垃圾过滤（帖子发出但仅自己可见）。<strong>UNVERIFIED 门槛</strong>：首跑必须人工盯 + 无痕窗口验证帖子公开可见，确认未被过滤。</p>
+<h4>2.3 首个 beachhead（建议）</h4>
+<p>沿用求评式邮件的逻辑：不批发，先在 2-3 个目标子版块（如 r/MCP、r/AI_Agents、r/LangChain 一类，按 AgentMeasure 受众定）以<strong>纯贡献评论</strong>建立在场（reply/search 原语），2-4 周后再发首帖（publish），帖子内容用&quot;求评式&quot;（show + 请人挑刺）而非推广。</p>
+<h3>3. LinkedIn（风控最凶，半自动优先）</h3>
+<h4>3.1 设计立场</h4>
+<p>发现冲刺实测结论是&quot;LinkedIn 自动化当时不可用，降级人工&quot;。尊重该结论：<strong>组件目标不是替代人工，是把人工动作的准备成本降到近零。</strong>官方无个人 API，CDP 是唯一通道。</p>
+<h4>3.2 动作 Tier 分级（核心安全设计）</h4>
+<table><thead><tr><th>---</th><th>---</th><th>---</th><th>---</th></tr></thead><tbody><tr><td>A（低风险）</td><td>search：按触达数据库的检索式搜人/公司，抓结果进线索库</td><td>全自动（只读）</td><td>宽松</td></tr><tr><td>A（低风险）</td><td>inbox：通知/InMail 扫描</td><td>全自动（只读）</td><td>宽松</td></tr><tr><td>B（默认）</td><td>message：连接请求（带个性化 note）/ InMail</td><td><strong>半自动</strong>：agent 找到目标→生成 note→填入表单→截图→<strong>人按一下确认键才发送</strong></td><td>≤10 连接</td></tr><tr><td>C（禁用）</td><td>全自动连接/自动 sequence</td><td>代码留 capability 但默认锁定，开启需环境变量显式解锁</td><td>—</td></tr></tbody></table>
+<h4>3.3 半自动确认交互</h4>
+<pre><code>mkt linkedin message --campaign pilot --semi-auto
+  → CDP 打开目标 profile → 填好连接表单与 note → 截图 → 终端提示：
+  &quot;[1/5] John Doe（Microsoft PM）已备好。回车=发送 / s=跳过 / q=退出&quot;
+  → 人工确认后才点 Send；全部动作进账本</code></pre>
+<p>LinkedIn UI 变化频繁且选择器带动态 id，全部选择器标注 UNVERIFIED，首跑人工盯。<strong>连接请求 note 严禁模板痕迹</strong>（LinkedIn 用户对模板 note 极敏感，note 质量直接决定通过率——这也符合千人千面纪律）。</p>
+<h4>3.4 与 b2b-account-mapping skill 的衔接</h4>
+<p>LinkedIn 是 B2B 触达的上游：搜索抓到的公司账号须富化到具体员工（部门+权责+persona）才进队列——这步在线索库 <code>hooks</code>/<code>title</code> 字段完成，组件只投递，不判断换人策略（那是 b2b-account-mapping 协议的职责）。</p>
+<h3>4. 扩展渠道（不在本期，接口已兼容）</h3>
+<table><thead><tr><th>---</th><th>---</th><th>---</th></tr></thead><tbody><tr><td>GitHub</td><td>CDP（github_marketing.py 已存在于发布自动化，vendor 收编）+ API 读（leads 模式）</td><td>A2 主通道，优先级实际很高，列为首个扩展</td></tr><tr><td>小红书 / DevTo</td><td>CDP（脚本已存在）</td><td>国内/开发者分发放尾部</td></tr><tr><td>HN</td><td>CDP（PUBLISH_AGENT.md 已评估可行）</td><td>发布类</td></tr></tbody></table>
+<h3>5. 各渠道首跑验证清单（UNVERIFIED → PROVEN 的路径）</h3>
+<table><thead><tr><th>---</th><th>---</th><th>---</th></tr></thead><tbody><tr><td>Email SMTP</td><td>dry-run 打印发信内容 → 实发 1 封给自己 → 实发 3 封小波次</td><td>收到+无占位符残留+账本 COMMITTED；3 封无退信</td></tr><tr><td>Email CDP inbox</td><td>扫自己收件箱</td><td>与 Gmail Web 显示一致，误报 ≤0</td></tr><tr><td>Reddit CDP</td><td>search 只读 → dry-run 评论 → 实评 1 条（无链接） → 无痕窗口确认公开可见</td><td>评论公开可见+账号无 warning</td></tr><tr><td>LinkedIn CDP</td><td>search 只读抓 5 人进线索库 → 半自动连接 1 人</td><td>表单填充正确+人工确认发送+连接成功</td></tr></tbody></table></section>
+<section class="doc" id="doc4"><h2>04 迁移路线与验证计划</h2>
+<blockquote>日期：2026-10-04。原则（来自既有纪律）：默认推验证而非文档；每阶段有明确的&quot;通过标准&quot;与&quot;停止条件&quot;；未验证不升级状态。</blockquote>
+<h3>1. 阶段总览</h3>
+<table><thead><tr><th>---</th><th>---</th><th>---</th><th>---</th></tr></thead><tbody><tr><td>P0（本次交付）</td><td>框架代码骨架：core 四横切件 + 统一 CLI + X vendor + Email 双通道移植 + Reddit/LinkedIn UNVERIFIED 骨架；core 离线单测通过</td><td><code>tests/test_core.py</code> 全绿；<code>mkt --help</code> 路由正确</td><td>无</td></tr><tr><td>P1</td><td>X 渠道切新入口实跑</td><td>用 mkt CLI 完成 1 次真实 dry-run publish + 1 次 dry-run dm，账本出现记录</td><td>本机 Chrome + X 登录态</td></tr><tr><td>P2</td><td>Email SMTP 通道实跑</td><td>dry-run → 自发 1 封 → 3 封小波次全 COMMITTED</td><td>App Password 配置</td></tr><tr><td>P3</td><td>存量数据导入</td><td>sent_log（1300 行）+ suppress（32 人）+ no-dm 名单导入全局账本，查重生效</td><td>P2</td></tr><tr><td>P4</td><td>Reddit 上线</td><td>search 只读 → 首条纯贡献评论公开可见</td><td>账号养号策略先行</td></tr><tr><td>P5</td><td>LinkedIn 半自动首例</td><td>1 次人工确认的连接请求</td><td>触达数据库线索就绪</td></tr><tr><td>P6（可选）</td><td>调度：launchd 每日 runner（读 campaign 日历→按配额执行）</td><td>连续 3 天无人工干预跑完每日计划</td><td>P1-P3</td></tr></tbody></table>
+<p>P1-P3 是收编期（不产生新渠道能力，只统一底座）；P4-P5 是扩渠道期。<strong>每阶段通过前不进下一阶段</strong>——避免四个渠道同时半成品。</p>
+<h3>2. P0 交付物清单（本目录）</h3>
+<pre><code>自动化营销组件/
+├── README.md                        # 导航（入口）
+├── 01-现状梳理-20261004.md           # 资产盘点（证据实测）
+├── 02-架构设计-20261004.md           # 五层+四横切+统一写路径
+├── 03-渠道接入设计-20261004.md       # Email/Reddit/LinkedIn
+├── 04-迁移路线-20261004.md           # 本文
+├── 自动化营销组件.html               # 展示版（文档树合并）
+└── 代码仓库/mkt-automation/          # 代码骨架（git 仓库）</code></pre>
+<h3>3. 风险与停止条件</h3>
+<table><thead><tr><th>---</th><th>---</th><th>---</th></tr></thead><tbody><tr><td>Gmail 发信信誉受损</td><td>退信率 &gt;5% 或大量进垃圾箱（收件方反馈）</td><td>停波次，检查内容与名单质量，冷却 48h</td></tr><tr><td>X 账号限流升级</td><td>发布连续 INDETERMINATE / 功能可见性下降</td><td>停自动化，人工运营一周</td></tr><tr><td>Reddit shadowban 迹象</td><td>帖子/评论无痕窗口不可见</td><td>停发，账号转纯浏览 2 周</td></tr><tr><td>LinkedIn 限制</td><td>&quot;restricted&quot; 提示 / 验证要求</td><td>停自动化，转纯人工</td></tr><tr><td>框架回归</td><td>vendor X 脚本经 adapter 调用行为与直跑不一致</td><td>回退直跑，修 adapter（不动 vendor）</td></tr></tbody></table>
+<p>通用停止条件：任何渠道连续 2 次出现&quot;账本记录与实际平台状态不一致&quot;，停该渠道自动化，人工核对修复后才恢复。</p>
+<h3>4. 明确不做的事（对齐 01 文档边界）</h3>
+<ul><li>不迁移历史正文/线索正文内容进新仓库（历史目录原样保留，只导账本类数据）</li><li>不做 Web 仪表盘（funnel 聚合用账本+jq/脚本查询即可，等真实需求再立项）</li><li>不自动生成触达内容（正文/推文/note 由人+写作流程产出；组件红线是不发未审内容）</li><li>不做多账号矩阵（单账号纪律优先，矩阵化=风控与合规双输）</li></ul></section>
+<section class="doc" id="doc5"><h2>05 产品方案：目标驱动的自动化营销组件（goal → plan → audience → execute）</h2>
+<blockquote>日期：2026-10-04。本文回答升级需求：不只是&quot;执行组件&quot;，而是一个<strong>用户给平台+业务目标，系统自动出方案、找客群、多方式执行</strong>的完整产品，并抽象成 MCP / CLI / Skill 三种交付形态。<br>与 02 架构的关系：02 的执行内核（Kernel）原样保留；本文在它上面加两层（Planning 规划 / Targeting 客群）、把下面的 Transport 显式化，再包三种产品外壳。</blockquote>
+<h3>0. 需求映射（用户 5 条 → 设计元素）</h3>
+<table><thead><tr><th>---</th><th>---</th><th>---</th><th>---</th></tr></thead><tbody><tr><td>1</td><td>用户提供目标平台+业务目标</td><td>Plan 对象（goal + platform 约束）；规划层输入协议 §2</td><td>本文设计，schema 已落</td></tr><tr><td>2</td><td>多种操作方式（接口/键鼠模拟/其他）</td><td>Transport 四通道：api / browser-cdp / <strong>os-input</strong> / protocol（§4）</td><td>registry 已落，os-input 为 UNVERIFIED 骨架</td></tr><tr><td>3</td><td>基于不同方式在平台完成操作</td><td>渠道×动作×通道能力矩阵 + 降级链（§4.3）</td><td>email/X 已验证，矩阵已落</td></tr><tr><td>4</td><td>发帖/私信/邮件等营销运营活动</td><td>六原语（02 §2.1）+ 渠道适配器</td><td>P0 已交付</td></tr><tr><td>5</td><td>基于业务目标自动出方案、找客群</td><td>规划层（§2）+ 客群发现（§3）：agent 产出 plan.json，人审后进执行</td><td>协议+lint 已落，规划 agent 由 Skill 承载</td></tr></tbody></table>
+<h3>1. 产品总览</h3>
+<p>一句话：<strong>一个营销自动化内核（确定性执行），向上服务目标驱动的规划 agent，向下适配任意平台与操作方式，外壳按场景取 CLI / MCP / Skill。</strong></p>
+<pre><code>        用户：目标平台 + 业务目标（+约束：预算/渠道/节奏）
+          │
+┌─────────▼──────────────────────────────────────────┐
+│ L7 Planning 规划层（agent + skills，产出数据工件）     │
+│    目标拆解 → ICP/单一 beachhead → 渠道策略 → 波次计划  │
+│    产出：data/plans/&lt;plan_id&gt;.json（可 lint、可人审）   │
+├──────────────────────────────────────────────────────┤
+│ L6 Targeting 客群层（发现→资格→分级→入线索库）           │
+│    search 原语 + 研究技能 + 账号富化 → contacts.jsonl    │
+├──────────────────────────────────────────────────────┤
+│ L5-L1 执行内核（= 02 文档五层，P0 已交付）               │
+│    Campaign/Action/Channel + 四横切件                  │
+│    门禁→节流→回读校验→截图→发送→账本（不变量守卫）        │
+├──────────────────────────────────────────────────────┤
+│ L0 Transport 通道层（本文显式化，四通道）                │
+│    api │ browser-cdp │ os-input │ protocol            │
+└──────────────────────────────────────────────────────┘
+          │
+   三种产品外壳（同一内核）：CLI（操作面）/ Skill（agent 协议）/ MCP（集成面）</code></pre>
+<p><strong>核心设计立场</strong>：规划层是 LLM agent（会提方案、会犯错），内核是确定性代码（守不变量）。两者之间的契约只有两个：</p>
+<ul class="num"><li><strong>计划是数据</strong>（plan.json，可校验、可审计、可拒收）——规划层的全部产出必须落到数据工件，不留口头发令；</li><li><strong>计划不能越过门禁</strong>——plan 里写&quot;今天发 500 封&quot;会被内核的日预算/门禁直接拒绝。上限是内核属性，不是计划属性。</li></ul>
+<h3>2. 规划层（L7）：业务目标 → 落地方案</h3>
+<h4>2.1 输入协议</h4>
+<pre><code>goal: &quot;为 AgentMeasure 拿到前 20 个企业试用&quot;
+platforms: [email, x, reddit, linkedin]     # 用户指定或让规划层建议
+constraints:
+  budget_daily_actions: 50                   # 可选；缺省走内核节流表
+  channels_banned: []                        # 例如禁用 linkedin
+  deadline: 2026-11-15
+assets:                                      # 已有资产（内容/线索/口碑）
+  content: [&quot;博客 24 篇&quot;, &quot;求评式外联模板&quot;]
+  contacts: 70                               # 触达数据库存量</code></pre>
+<h4>2.2 规划流程（agent 执行，Skill 承载协议）</h4>
+<ul class="num"><li><strong>目标拆解</strong>：假设 → ICP（组织+persona）→ <strong>单一 beachhead</strong>（继承 BP 纪律：不铺多线）</li><li><strong>渠道策略</strong>：按<strong>实测转化优先级</strong>排渠道（现有证据：求评邮件 5.3% &gt; GitHub 站内 &gt; X 冷触达 1.5-2.4%&gt;冷邮件批发=事故关闭），而非平均用力</li><li><strong>客群定义</strong>：目标客群检索式 + 资格条件（见 §3）</li><li><strong>波次计划</strong>：每波 = 渠道×动作×规模×内容方针×停止条件；规模必须 ≤ 内核该动作日预算</li><li><strong>成功判据预注册</strong>：metric + 目标值 + 停止条件（继承&quot;失败判据预注册&quot;纪律）</li></ul>
+<h4>2.3 产出：plan.json（数据工件）</h4>
+<pre><code>{
+  &quot;plan_id&quot;: &quot;am-trial20&quot;,
+  &quot;goal&quot;: &quot;…&quot;, &quot;created&quot;: &quot;2026-10-04&quot;,
+  &quot;hypothesis&quot;: &quot;AI 平台团队的 eval 负责人有计量痛点…&quot;,
+  &quot;icp&quot;: {&quot;org&quot;: &quot;做 agent 产品的团队&quot;, &quot;persona&quot;: &quot;平台/eval 工程负责人&quot;, &quot;beachhead&quot;: &quot;MCP 工具作者&quot;},
+  &quot;audience&quot;: {&quot;spec&quot;: &quot;github:MCP servers 目录维护者&quot;, &quot;target_count&quot;: 40, &quot;evidence_grade&quot;: &quot;B&quot;},
+  &quot;waves&quot;: [
+    {&quot;wave&quot;: 1, &quot;channel&quot;: &quot;email&quot;, &quot;action&quot;: &quot;message&quot;, &quot;size&quot;: 30,
+     &quot;content_policy&quot;: &quot;求评式/千人千面/禁模板&quot;, &quot;queue&quot;: &quot;data/queues/am-trial20-w1.json&quot;,
+     &quot;caps&quot;: {&quot;daily&quot;: 30}}
+  ],
+  &quot;success_criteria&quot;: {&quot;metric&quot;: &quot;reply_rate&quot;, &quot;target&quot;: &quot;≥5%&quot;,
+                        &quot;stop&quot;: &quot;退信率&gt;5% 或 连续2波&lt;2% 即停&quot;},
+  &quot;review&quot;: {&quot;human_approved&quot;: false, &quot;approved_at&quot;: null}
+}</code></pre>
+<h4>2.4 计划校验与强制（planlint，代码已落）</h4>
+<p><code>core/planlint.py</code> 两级：</p>
+<ul><li><strong>lint（生成后）</strong>：schema 完整性；每波 channel×action 在能力矩阵内；size ≤ 内核日预算；content_policy 非空；success_criteria 预注册。不通过 = 计划回到规划层，<strong>不进执行</strong></li><li><strong>enforce（执行前）</strong>：<code>email_smtp.send_queue</code> 执行时若 <code>data/plans/</code> 存在同 campaign 的 plan 且 <code>review.human_approved != true</code> → 拒跑。<strong>人审是执行前置条件，不是礼节</strong></li></ul>
+<h3>3. 客群层（L6）：目标客群发现</h3>
+<pre><code>规划层给的客群 spec（检索式/来源）
+  → 发现：search 原语（x/reddit/linkedin）+ 研究资产（leads 221 文件模式、arctic-shift）
+  → 资格：证据分级（A=公开自证 B=强信号 C=推断），低于 B 不入队
+  → 富化：公司账号→具体员工（b2b-account-mapping 协议：部门+权责+persona）
+  → 入库：contacts.jsonl（hooks/title/verification 字段即触达弹药）
+  → 出队：按 plan 波次生成 queues/&lt;campaign&gt;.json</code></pre>
+<p>关键纪律（继承研究证据纪律）：客群证据分层不跳跃、未验证不入队、分母口径写明。<strong>找客群可以自动，判断&quot;谁值得触达&quot;的资格线是协议写死的。</strong></p>
+<h3>4. 通道层（L0）：多种操作方式的显式抽象</h3>
+<h4>4.1 四通道</h4>
+<table><thead><tr><th>---</th><th>---</th><th>---</th><th>---</th><th>---</th><th>---</th></tr></thead><tbody><tr><td><code>api</code></td><td>官方/开放 HTTP API（OAuth）</td><td>中性（限额内）</td><td>token（env）</td><td>Reddit OAuth、GitHub、未来一切有 API 的平台</td><td>接口预留</td></tr><tr><td><code>browser-cdp</code></td><td>CDP 接管真实浏览器（Playwright）</td><td>友好（真实指纹+登录态）</td><td><strong>零</strong></td><td>X、LinkedIn、Reddit web、Gmail web</td><td><strong>PROVEN</strong>（X/邮件已跑）</td></tr><tr><td><code>os-input</code></td><td><strong>OS 级键鼠/Accessibility 模拟</strong>（macOS CGEvent/AppleScript/AX API）</td><td>最像人（作用于任意 App）</td><td>零</td><td>兜底：CDP 被检测/不可用、桌面客户端 App</td><td><strong>UNVERIFIED 骨架</strong></td></tr><tr><td><code>protocol</code></td><td>应用层协议（SMTP/IMAP）</td><td>中性</td><td>app password（env）</td><td>Email 写/读</td><td><strong>PROVEN</strong>（1300 封模式）</td></tr></tbody></table>
+<p>不做的：无头浏览器+反检测指纹伪装、代理池轮换、验证码绕过——对抗性手段与&quot;本人账号+人类节奏&quot;纪律冲突（01 §8）。</p>
+<h4>4.2 通道选择策略：不是全设成 auto</h4>
+<p>选择策略写进渠道能力矩阵（每渠道×动作：首选通道+降级链）：</p>
+<pre><code>email.write  : protocol(smtp) → browser-cdp     # 事故后定的顺序
+email.read   : browser-cdp                      # 零凭据读
+x.*          : browser-cdp                      # 无 API 可用
+reddit.write : browser-cdp → api                # api 通道二期（需 OAuth 注册）
+reddit.read  : browser-cdp
+desktop_app.*: os-input                         # 无浏览器界面的平台</code></pre>
+<p>降级触发条件：通道连续失败 N 次、平台风控信号（限流横幅/验证码）、通道维护中。降级是<strong>执行内核内的确定性规则</strong>，规划层无权指定用哪条通道执行（只说做什么）。</p>
+<h4>4.3 os-input 通道骨架（本次交付，UNVERIFIED）</h4>
+<p><code>transports/os_input.py</code>：macOS 上用 AppleScript/System Events 做&quot;激活窗口→定位元素（AX）→键鼠事件&quot;的三步原语，供未来桌面客户端渠道复用。与 CDP 的差别：无 DOM 选择器，靠 Accessibility 树定位 + 坐标兜底，<strong>必须</strong>配合截图留证。选择器与流程未经实测，首跑门槛同 Reddit/LinkedIn。</p>
+<h3>5. 三种产品形态：同一内核，三种外壳</h3>
+<h4>5.1 定位与取舍</h4>
+<table><thead><tr><th>---</th><th>---</th><th>---</th><th>---</th><th>---</th></tr></thead><tbody><tr><td><strong>CLI</strong>（<code>mkt</code>）</td><td>运营者本人、cron/launchd</td><td><strong>操作面/地面真值</strong>：全功能、确定性、可审计</td><td>命令行，dry-run 默认</td><td>P0 已交付</td></tr><tr><td><strong>Skill</strong>（marketing-ops）</td><td>ZCode/Claude 等 agent 宿主</td><td><strong>agent 操作协议</strong>：教 agent 按纪律走&quot;目标→plan→客群→人审→执行→复盘&quot;，底层调 CLI</td><td>自然语言→结构化动作</td><td>草稿已交付</td></tr><tr><td><strong>MCP</strong>（mkt-server）</td><td>任何 MCP 客户端（Claude Desktop/IDE agent/第三方）</td><td><strong>集成面/产品形态</strong>：把内核暴露为受控工具集，进 agent 生态</td><td>tools/list + tools/call</td><td>骨架已交付（stdio，无 SDK 依赖）</td></tr></tbody></table>
+<p><strong>建议交付顺序：CLI（已有）→ Skill（立即可用，零依赖）→ MCP（产品化时点）</strong>。若只能选一个产品形态，选 MCP——它是唯一能让<strong>别人家的 agent</strong>安全使用这套内核的形态；CLI 永远保留为运维地面真值。</p>
+<h4>5.2 MCP 工具面（mcp_server.py 已落）</h4>
+<p>粗粒度、写操作强制 dry-run 默认 + UNVERIFIED 渠道拒绝实跑：</p>
+<table><thead><tr><th>---</th><th>---</th><th>---</th></tr></thead><tbody><tr><td><code>mkt_status</code></td><td>账本聚合（channel/campaign/result）</td><td>只读</td></tr><tr><td><code>mkt_channels</code></td><td>渠道注册表（能力+验证等级+通道矩阵）</td><td>只读</td></tr><tr><td><code>mkt_plan_lint</code></td><td>校验 plan.json（schema/矩阵/上限/预注册）</td><td>只读</td></tr><tr><td><code>mkt_search</code></td><td>渠道只读搜索（x/reddit/linkedin）</td><td>只读</td></tr><tr><td><code>mkt_ledger_query</code></td><td>账本查询</td><td>只读</td></tr><tr><td><code>mkt_run_queue</code></td><td>跑队列（<strong>默认 dry-run</strong>；<code>go:true</code> + UNVERIFIED 渠道 = 拒绝；plan 未经人审 = 拒绝）</td><td>写，双重门禁</td></tr></tbody></table>
+<p>MCP 不暴露&quot;直接发一条消息&quot;的细粒度工具——所有写操作必须以队列+campaign 为单位，天然带审计与配额。这是把 449 教训设计进 API 形状：<strong>没有绕过留痕的路径</strong>。</p>
+<p>（延伸：账本即审计——与 AgentMeasure 的 agent 计量方向同构，未来可挂 AMS 对账。）</p>
+<h4>5.3 Skill 形态（skills/marketing-ops/SKILL.md 已落草稿）</h4>
+<p>Skill 是协议不是代码：触发词、七步流程（立场确认→目标拆解→客群证据→plan.json→人审门禁→执行→复盘）、红线、与既有 skills 的分工（内容写作→warm-email-outreach/expert-review-outreach；公司找人→b2b-account-mapping；证据纪律→user-demand-research）。宿主 agent 按 skill 走流程，动作落到 CLI/MCP。</p>
+<h4>5.4 同一内核的复用关系</h4>
+<pre><code>        ┌─ CLI（mkt.py）────────── 运营者/cron
+内核 ────┼─ MCP（mcp_server.py）── 外部 agent 宿主
+(core)  └─ Skill（SKILL.md）───── 本会话 agent（指挥 CLI/MCP）</code></pre>
+<p>三种外壳都只做<strong>参数翻译与权限声明</strong>，业务逻辑全部在内核——保证&quot;换外壳不换纪律&quot;。</p>
+<h3>6. 安全与合规（规划自动化带来的新风险）</h3>
+<table><thead><tr><th>---</th><th>---</th></tr></thead><tbody><tr><td>规划 agent 生成越权计划（超量/越渠道）</td><td>planlint 拒收 + 内核节流硬上限兜底（上限是内核属性）</td></tr><tr><td>未经人审的方案直接执行</td><td>plan.review.human_approved 强制（send_queue/MCP 双点检查）</td></tr><tr><td>内容自动化滑向模板群发</td><td>门禁禁占位符残留 + content_policy 必填 + 内容仍由人审产出</td></tr><tr><td>MCP 被第三方 agent 滥用</td><td>写操作默认 dry-run；UNVERIFIED 拒实跑；队列粒度=天然审计；凭据只在服务端 env</td></tr><tr><td>os-input 误操作系统级 UI</td><td>仅限目标 App 前台激活态执行 + 全程截图 + 单次硬上限</td></tr></tbody></table>
+<h3>7. 演进路线（接 04 文档，P 编号延续）</h3>
+<ul><li><strong>P0.5（本次交付）</strong>：transport registry + os-input 骨架 + plan schema/planlint + MCP server + Skill 草稿 + 测试</li><li><strong>P1-P5</strong>：不变（X 实跑→Email 实发→存量导入→Reddit 首评→LinkedIn 半自动首例）</li><li><strong>P7</strong>：Skill 在 ZCode 实战一个完整 plan 周期（目标→客群→人审→执行→复盘）</li><li><strong>P8</strong>：MCP server 对接一个真实 MCP 客户端验收（tools/list + dry-run 调用）</li><li><strong>P9（可选）</strong>：Reddit OAuth api 通道；os-input 首个桌面渠道实测</li></ul>
+<h3>8. 结论：这个产品成立吗</h3>
+<p>成立，且每一层都有已验证的局部证据：执行内核（P0 测试全绿+X/邮件 PROVEN 模式）、通道抽象（cdp/protocol 双双实测）、规划协议（求评式 5.3% 的实测方法论、发现冲刺的渠道优先级数据）。<strong>最大的未验证假设不是技术，是&quot;目标→方案&quot;的规划质量</strong>——这正是把它做成 Skill（agent 承载、人审把关）而非全自动黑盒的原因：先让 agent 当参谋、内核当执行、人当闸门，验证规划质量后再谈自动化程度加深。</p></section>
+<section class="doc" id="doc6"><h2>06 平台风控与账号限额（调研落档）</h2>
+<blockquote>日期：2026-10-04。调研方式：官方帮助文档优先亲核（X 限额页本人复核），社区共识标注来源；两个检索代理交叉 + 抽查。<br>证据分级：<strong>官方</strong>（帮助文档原文）／<strong>社区共识</strong>（多来源高一致）／<strong>未公开</strong>（平台刻意不公布，宁缺毋编）。<br>注意：平台限额随时会改，以来源链接现行内容为准；本文数字是 2026-10-04 时点快照。<br>代码落点：<code>core/throttle.py</code> 的 INTERVALS（我们的运营预算，一律低于官方上限）与 OFFICIAL_LIMITS（本表参考数据）。</blockquote>
+<h3>1. X（Twitter）</h3>
+<h4>1.1 频率风控</h4>
+<table><thead><tr><th>---</th><th>---</th><th>---</th><th>---</th><th>---</th></tr></thead><tbody><tr><td>发帖（未验证账号）</td><td><strong>50 原创 + 200 回复 / 日</strong></td><td>&quot;每日上限&quot;横幅，当日禁发</td><td>官方（2026-05 版限额页，本人复核）</td><td><a href="https://help.x.com/en/rules-and-policies/x-limits" target="_blank" rel="noopener">help.x.com/en/rules-and-policies/x-limits</a></td></tr><tr><td>DM</td><td>500 条/日</td><td>当日禁发</td><td>官方</td><td>同上</td></tr><tr><td>关注</td><td>400/日；总关注 5000 后按粉丝比例放行</td><td>锁关注功能</td><td>官方</td><td>同上</td></tr><tr><td>点赞</td><td>未公开（社区 ~1000/日）</td><td>软限制/临时禁赞</td><td>社区共识</td><td>xengageai.com</td></tr><tr><td>邮箱变更</td><td>4 次/小时</td><td>—</td><td>官方</td><td>同上</td></tr><tr><td>新账号（&lt;30 天）/未验证邮箱手机</td><td>配额更低、信任分低</td><td>限流+低曝光</td><td>官方（定性）+社区（数字）</td><td>同上</td></tr><tr><td>批量关注/取关（churn）</td><td>阈值未公开</td><td>判平台操纵，锁号/封禁</td><td>官方规则</td><td>同上</td></tr><tr><td>第三方自动化</td><td>开发者协议禁止（2023-01 起）</td><td>封 API/封号</td><td>官方</td><td>同上</td></tr></tbody></table>
+<p>⚠️ 口径矛盾如实记录：同一官方页残留旧&quot;2,400 updates/日&quot;字样（历史口径），与新的分档限额并列。本项目按新表（50+200）执行。</p>
+<h4>1.2 账号类型限额</h4>
+<table><thead><tr><th>---</th><th>---</th><th>---</th><th>---</th></tr></thead><tbody><tr><td>Free/未验证</td><td>发帖/DM/关注</td><td>50+200/日；DM 500/日；关注 400/日</td><td>官方</td></tr><tr><td>Basic（$3/月）</td><td>发帖/DM</td><td>未公开（略高于免费档）</td><td>未公开</td></tr><tr><td>Premium（$8/月）</td><td>发帖</td><td>未公开（社区传 1 万帖/月，2023 公告残留，不可信）</td><td>未公开</td></tr><tr><td>API 付费</td><td>写入</td><td>Basic $200/月起</td><td>官方价格页</td></tr></tbody></table>
+<h4>1.3 我们的预算（INTERVALS）</h4>
+<p>publish 40/日（官方 50 留余量）、reply 40/日（官方 200）、DM 30/日（官方 500——节奏比上限重要）、engage 40/日（官方 400）。间隔与单次上限见代码注释。</p>
+<h3>2. LinkedIn</h3>
+<h4>2.1 频率风控</h4>
+<table><thead><tr><th>---</th><th>---</th><th>---</th><th>---</th><th>---</th></tr></thead><tbody><tr><td>连接邀请（免费）</td><td>~100/周（建议 10-15/日）</td><td>触顶后禁发邀请约一周</td><td>社区共识</td><td>salesrobot.co；linkboost.co</td></tr><tr><td>新账号</td><td>更严（前期 5-10/日）</td><td>限制/要求验证</td><td>社区共识</td><td>dripify.com</td></tr><tr><td>发帖</td><td>无官方硬上限；社区 ≤1 帖/日</td><td>第二帖曝光被压</td><td>社区共识</td><td>growwithghost.io</td></tr><tr><td><strong>自动化工具</strong></td><td>用户协议 8.2 明文禁止 bots/脚本加联系人、发消息、爬取</td><td>账号 restricted、要求证件验证</td><td><strong>官方（原文核实）</strong></td><td><a href="https://www.linkedin.com/legal/user-agreement" target="_blank" rel="noopener">linkedin.com/legal/user-agreement</a></td></tr><tr><td>邀请被大量忽略</td><td>无数字</td><td>触发限制</td><td>社区共识</td><td>evaboot.com</td></tr></tbody></table>
+<h4>2.2 账号类型限额</h4>
+<table><thead><tr><th>---</th><th>---</th><th>---</th><th>---</th></tr></thead><tbody><tr><td>Free</td><td>0</td><td>~100</td><td>InMail 官方 / 邀请社区</td></tr><tr><td>Premium Career</td><td>5</td><td>~100</td><td><a href="https://www.linkedin.com/help/linkedin/answer/a1103528" target="_blank" rel="noopener">官方</a></td></tr><tr><td>Premium Business</td><td>15</td><td>~100</td><td>官方</td></tr><tr><td>SN Core</td><td>50（回复退还，90 天内）</td><td>~200</td><td>官方+社区</td></tr><tr><td>SN Advanced</td><td>150</td><td>~200</td><td>官方</td></tr></tbody></table>
+<h4>2.3 本项目的立场</h4>
+<p>官方明文禁自动化是硬约束——因此 LinkedIn 只做 Tier A 只读 + Tier B 半自动（人按键才算发送，协议意义上是人操作），全自动默认锁死。预算：连接 ≤10/日（远低于社区周限折算）。</p>
+<h3>3. Reddit</h3>
+<table><thead><tr><th>---</th><th>---</th><th>---</th><th>---</th><th>---</th></tr></thead><tbody><tr><td>新号/低 karma 评论发帖冷却</td><td>~1 条/10 分钟（3-15 分钟浮动），karma 放宽</td><td>&quot;doing that too much&quot; 报错</td><td>社区共识</td><td>r/help</td></tr><tr><td>子版块门槛</td><td>各版自定（常见数十-数百 karma + 30 天账龄）</td><td>帖子自动移除/禁发</td><td>官方定性</td><td>r/NewToReddit</td></tr><tr><td>自推比例</td><td>官方 Spam 规则禁批量链接；社区 90/10 法则</td><td>过滤器/shadowban/封号</td><td>官方+社区</td><td><a href="https://redditinc.com/policies/reddit-rules" target="_blank" rel="noopener">redditinc.com/policies/reddit-rules</a></td></tr><tr><td>API 速率</td><td>100 QPM/OAuth client（10 分钟窗口）</td><td>HTTP 429</td><td>官方</td><td><a href="https://github.com/reddit/reddit/blob/master/docs/api.md" target="_blank" rel="noopener">reddit API docs</a></td></tr><tr><td>Vote manipulation</td><td>禁拉票/投票环（无论站内外召集）</td><td>票数作废→警告→3天→7天→永久</td><td>官方梯度</td><td>透明度报告 2021</td></tr><tr><td>批量 DM</td><td>未公开</td><td>站级 spam 处罚</td><td>官方定性</td><td>同上</td></tr></tbody></table>
+<p>本项目预算：publish ≤3/日（03 文档红线）、engage 禁用（vote manipulation 判定风险）。</p>
+<h3>4. Email（Gmail / Outlook / 通用送达）</h3>
+<table><thead><tr><th>---</th><th>---</th><th>---</th><th>---</th><th>---</th></tr></thead><tbody><tr><td>Gmail 免费</td><td>500 封/日（网页）；单封 ≤500 收件人；SMTP ~100/日</td><td>锁定 1-24h</td><td>官方+社区</td><td><a href="https://support.google.com/mail/answer/22839" target="_blank" rel="noopener">support.google.com/mail/answer/22839</a></td></tr><tr><td>Workspace</td><td>2,000 封/日/用户；外部收件人 3,000/日</td><td>暂停发送 ≤24h</td><td>官方</td><td><a href="https://knowledge.workspace.google.com/admin/gmail/gmail-sending-limits-in-google-workspace" target="_blank" rel="noopener">Workspace 限额</a></td></tr><tr><td>Workspace 试用</td><td>500 封/日（累计付费 $100 后升级，75 天过渡）</td><td>—</td><td>官方</td><td>同上</td></tr><tr><td>Outlook.com</td><td>~300 封/日</td><td>—</td><td>社区共识</td><td>Microsoft Q&amp;A</td></tr><tr><td>垃圾投诉率</td><td>强制 &lt;0.3%；建议 ≤0.10%</td><td>拒收/临时错误</td><td>官方</td><td><a href="https://support.google.com/a/answer/81126" target="_blank" rel="noopener">发件人指南</a></td></tr><tr><td>≥5000 封/日 bulk sender</td><td>必须 SPF+DKIM+DMARC 对齐+一键退订</td><td>不合规拒收</td><td>官方</td><td>同上</td></tr><tr><td>退信率</td><td>官方无红线（社区建议 &lt;2%）</td><td>锁定 ~24h</td><td>官方定性</td><td>同上</td></tr><tr><td>新邮箱冷启动</td><td>官方无数字（社区 20-50 封/日逐周爬升）</td><td>放量即进垃圾箱</td><td>社区共识</td><td>—</td></tr><tr><td>SMTP 认证</td><td>须两步验证 + App Password（低安全应用已停用）</td><td>拒登录</td><td>官方</td><td><a href="https://support.google.com/accounts/answer/185833" target="_blank" rel="noopener">App Password</a></td></tr></tbody></table>
+<p>本项目预算：100 封/日（≤SMTP 社区共识线）；停止条件：退信 &gt;5% 停波次（04 文档）。</p>
+<h3>5. 风控信号识别与第一响应</h3>
+<table><thead><tr><th>---</th><th>---</th><th>---</th></tr></thead><tbody><tr><td>X&quot;每日发帖上限&quot;横幅</td><td>正常触顶</td><td>停当日 publish（渠道已自动）</td></tr><tr><td>X 连续 INDETERMINATE / 功能可见性骤降</td><td>预警</td><td><code>mkt pause --on &#x27;X 异常&#x27;</code> → 人工运营一周</td></tr><tr><td>LinkedIn &quot;restricted&quot;/要求证件</td><td>严重</td><td><code>mkt pause --on</code> → 转纯人工，申诉</td></tr><tr><td>Reddit 帖/评论无痕窗口不可见（shadowban 迹象）</td><td>严重</td><td>停发 → 账号纯浏览 2 周</td></tr><tr><td>邮件退信率 &gt;5% / 连续 550</td><td>严重</td><td>停波次 → 查名单质量与内容 → 冷却 48h</td></tr><tr><td>验证码/异常验证弹窗</td><td>严重</td><td>停止操作（不绕）→ 人工过验证 → 记录</td></tr><tr><td>账本与平台实际状态不一致（连续 2 次）</td><td>信任问题</td><td>停该渠道 → 对账修复后才恢复</td></tr></tbody></table>
+<p><code>mkt pause</code> 总闸已实现：PAUSED 文件存在时 pipeline / X adapter / MCP 全部拒跑写操作。</p>
+<h3>6. 通道储备库（&quot;当一条路走不通&quot;的备件）</h3>
+<h4>6.1 全量通道（core/transports.py，ACTIVE×4 + RESERVE×6）</h4>
+<table><thead><tr><th>---</th><th>---</th><th>---</th><th>---</th></tr></thead><tbody><tr><td>browser-cdp</td><td>ACTIVE·PROVEN</td><td>默认主力</td><td>—</td></tr><tr><td>protocol (SMTP/IMAP)</td><td>ACTIVE·PROVEN</td><td>email 写/读主力</td><td>—</td></tr><tr><td>api (OAuth)</td><td>ACTIVE·预留</td><td>Reddit 等官方 API</td><td>注册 OAuth 后</td></tr><tr><td>os-input</td><td>ACTIVE·UNVERIFIED</td><td>键鼠/AX 模拟</td><td>CDP 不可用/桌面 App</td></tr><tr><td><strong>webdriver</strong></td><td>RESERVE</td><td>WebDriver 协议驱动真实浏览器，自动化指纹与 CDP 族不同</td><td>CDP 连接被识别/失联</td></tr><tr><td><strong>rss-public</strong></td><td>RESERVE</td><td>Reddit .json/RSS 等公共只读端点</td><td>读侧降级（零风险）</td></tr><tr><td><strong>esp-api</strong></td><td>RESERVE</td><td>SendGrid/Postmark 事务邮件</td><td>Gmail SMTP 限额/送达瓶颈</td></tr><tr><td><strong>mobile-appium</strong></td><td>RESERVE</td><td>adb/Appium 驱动移动 App</td><td>Web 面全被封、App 面可用</td></tr><tr><td><strong>integration</strong></td><td>RESERVE</td><td>平台原生定时发帖/官方连接器</td><td>发布类动作（白名单路径，风控最低）</td></tr><tr><td><strong>semi-auto-ui</strong></td><td>RESERVE</td><td>agent 准备+人工确认（LinkedIn Tier B 已用）</td><td>一切渠道的最后兜底</td></tr></tbody></table>
+<h4>6.2 降级决策表</h4>
+<table><thead><tr><th>---</th><th>---</th></tr></thead><tbody><tr><td>通道连续失败 ≥N 次（N=3）</td><td>按该渠道×动作的 chain 顺序切下一通道（email: smtp→esp-api→cdp）</td></tr><tr><td>平台风控信号（§5 严重级）</td><td>不切通道，<code>mkt pause</code> 停渠道——降级不是规避风控的手段</td></tr><tr><td>读操作通道慢/失效</td><td>切只读备件（reddit: cdp→rss-public）</td></tr><tr><td>全部 ACTIVE 通道不可用</td><td>落 semi-auto-ui（人工确认）或暂停，<strong>绝不</strong>启用对抗性手段（指纹伪造/代理池/验证码绕过——永久不做）</td></tr></tbody></table>
+<p>原则：<strong>降级用于&quot;路不通&quot;，不用于&quot;绕风控&quot;</strong>。风控信号的唯一正确响应是降节奏或停，不是换马甲。</p>
+<h3>7. 本轮代码变更对照</h3>
+<ul><li><code>core/throttle.py</code>：X 预算校准（publish 100→40、reply 60→40，对齐官方未验证档）；新增 OFFICIAL_LIMITS 参考表（含证据分级注释）</li><li><code>core/transports.py</code>：RESERVE 备件 ×6 + 各渠道降级链扩容 + <code>active_chain()</code> 区分可执行链</li><li>测试：<code>test_safety.py</code> 新增预算校准断言（预算必须低于官方上限）</li></ul>
+<h3>8. 来源清单</h3>
+<p>官方：X limits（亲核）、LinkedIn 用户协议/InMail 帮助页/SN 帮助、Reddit Rules+API docs+透明度报告、Gmail/Workspace 限额、Google 发件人指南、App Password、Exchange Online limits。 社区共识（多来源交叉，仅供节奏参考，不进预算依据）：SalesRobot/Linkboost/Dripify/Evaboot/Taplio（LinkedIn 邀请限额）、r/help 与 r/NewToReddit（Reddit 冷却）、gmass（Gmail SMTP）、Microsoft Q&amp;A（Outlook）、xengageai/xautopilot（X 社区数字）。</p></section>
+<section class="doc" id="doc7"><h2>07 用户视角完善清单</h2>
+<blockquote>日期：2026-10-04。方法：沿&quot;第一次用 → 日常运营 → 出事时 → 复盘时&quot;四个真实时刻走一遍产品，记录每个卡点。已补齐的标注【本轮已补】，其余按优先级分级。<br>原则不变：不加没被真实使用需要的复杂度（Web 仪表盘、多账号矩阵仍然不做）。</blockquote>
+<h3>1. 四个时刻的卡点盘点</h3>
+<h4>第一次用</h4>
+<table><thead><tr><th>---</th><th>---</th></tr></thead><tbody><tr><td>首次 <code>launch.command</code> 复制 1-2GB profile 要几分钟，且不知道要等</td><td>文档已写，CLI 无进度提示——按需</td></tr><tr><td>登录态检查只查 X/Gmail</td><td>【本轮已补】<code>mkt check</code> 现查 X/Gmail/Reddit/LinkedIn 四渠道</td></tr><tr><td>UNVERIFIED 渠道首跑没人引导（首跑清单在 03 文档里，跑的时候看不见）</td><td>缺：<code>--first-run</code> 交互检查单——近期</td></tr><tr><td>skill 还是草稿，agent 宿主触发不了</td><td>待用户确认后拷入 <code>~/.agents/skills/</code>（不擅自全局安装）</td></tr></tbody></table>
+<h4>日常运营</h4>
+<table><thead><tr><th>---</th><th>---</th></tr></thead><tbody><tr><td>线索库有 schema 无操作入口，加人/查人/标 DNC 全靠手改 JSONL</td><td>【本轮已补】<code>mkt contacts add/find/dnc/mark/import</code>（幂等去重、DNC 默认隐藏、er-batch 旧格式导入）</td></tr><tr><td>plan 批了之后，队列 JSON 还要手工拼</td><td><strong>最大缺口</strong>：<code>mkt plan build-queues</code>（plan 波次 × contacts 查询 → 队列文件）——下轮 P0.6 首位</td></tr><tr><td>内容生产不在环内：正文手工写文件，与 warm-email-outreach 等 skill 靠人搬</td><td>下轮：队列生成器产出&quot;内容工单&quot;（每人 hooks+模板槽位），写作流程填完即队列就绪</td></tr><tr><td>收件闭环断在最后一步：inbox 扫描出了 JSON，但&quot;更新线索回复/退信状态、生成跟进队列&quot;没人做</td><td>下轮 P0.6：<code>mkt email inbox --update-contacts</code>（按发件人匹配 → replies+1 / bounced 记录 → 自动进抑制名单）</td></tr><tr><td>没有调度：每天要人肉起命令</td><td>近期：launchd plist 模板 + <code>mkt daily</code>（读当日计划→按配额执行，即 04 文档 P6）</td></tr><tr><td>看不到&quot;今天干了什么&quot;</td><td>【本轮已补】<code>mkt report</code>（近 24h 账本聚合/需人工裁决项/暂停态/抑制名单规模）</td></tr></tbody></table>
+<h4>出事时</h4>
+<table><thead><tr><th>---</th><th>---</th></tr></thead><tbody><tr><td>出风控信号后没有一键停</td><td>【本轮已补】<code>mkt pause --on/--off</code> 总闸：pipeline/X adapter/MCP 三处同查，暂停期间一切写操作拒绝且留痕</td></tr><tr><td>INDETERMINATE 记录后不知道谁去裁决、裁决完怎么记回</td><td>缺：<code>mkt ledger resolve &lt;ts&gt; --result committed/failed --note …</code>——下轮 P0.6</td></tr><tr><td>风控阈值散在文档里，跑的时候想不起来</td><td>【本轮已补】06 文档 + <code>throttle.py</code> OFFICIAL_LIMITS 参考表（代码内注释即查）</td></tr><tr><td>截图留证了但没有索引（&quot;给 a@b.c 那封的截图在哪&quot;）</td><td>近期：<code>mkt evidence find --target &lt;t&gt;</code>（按账本 evidence 字段反查）</td></tr></tbody></table>
+<h4>复盘时</h4>
+<table><thead><tr><th>---</th><th>---</th></tr></thead><tbody><tr><td>回复率/退信率要自己算</td><td>部分解决：<code>mkt report</code> 给了分母分子原始数；趋势对比（周环比）按需</td></tr><tr><td>预注册的成功判据没有对账视图（plan 说 ≥5%，实际多少）</td><td>近期：<code>mkt report --plan &lt;id&gt;</code> 对照 success_criteria</td></tr></tbody></table>
+<h3>2. 分级 backlog</h3>
+<p><strong>下轮 P0.6（堵断点，工作量小价值大）</strong></p>
+<ul class="num"><li><code>mkt plan build-queues</code>：plan → 队列生成器（含内容工单）</li><li><code>mkt email inbox --update-contacts</code>：收件闭环接线</li><li><code>mkt ledger resolve</code>：INDETERMINATE 人工裁决记回</li></ul>
+<p><strong>近期</strong></p>
+<ul class="num"><li>launchd 调度模板 + <code>mkt daily</code></li><li><code>mkt evidence find --target</code> 截图索引</li><li>UNVERIFIED 渠道 <code>--first-run</code> 首跑检查单</li><li><code>mkt report --plan &lt;id&gt;</code> 判据对账</li><li>skill 装载（用户确认后）</li></ul>
+<p><strong>按需（出现真实触发再做）</strong></p>
+<ul class="num"><li>账号档位配置（account_tier：free/premium/SN——06 文档已入 OFFICIAL_LIMITS，多档预算待多档真实使用）</li><li>esp-api 通道实现（Gmail 限额真撞墙时）</li><li>webdriver / rss-public 通道实现（CDP 真失联时）</li><li>周报/趋势对比</li></ul>
+<p><strong>明确不做（重申）</strong></p>
+<ul><li>Web 仪表盘（<code>mkt report</code> JSON 够用，等真实需要再说）</li><li>多账号矩阵（单账号纪律优先）</li><li>对抗性手段（指纹伪造/代理池/验证码绕过——见 06 §6.2 原则）</li></ul>
+<h3>3. 本轮代码变更一览</h3>
+<table><thead><tr><th>---</th><th>---</th></tr></thead><tbody><tr><td><code>mkt pause</code> 总闸（core/safety.py + pipeline/X adapter/MCP 三处接线）</td><td>出事时一键停</td></tr><tr><td><code>mkt report</code>（core/safety.py report）</td><td>日常/复盘可见性</td></tr><tr><td><code>mkt contacts add/find/dnc/mark/import</code>（core/contacts.py）</td><td>线索库操作入口</td></tr><tr><td><code>mkt check</code> 四渠道登录态</td><td>第一次用</td></tr><tr><td>预算校准 + OFFICIAL_LIMITS（core/throttle.py）</td><td>风控阈值随身查</td></tr><tr><td>通道储备库 RESERVE×6 + 降级决策表（core/transports.py）</td><td>一条路走不通时</td></tr><tr><td>测试 41 项全绿（新增暂停闸/线索库/报告/预算校准断言）</td><td>—</td></tr></tbody></table></section>
+</main>
+</div>
+<script>function show(i){document.querySelectorAll('.doc').forEach((d,k)=>d.classList.toggle('show',k===i));
+document.querySelectorAll('.tree-link').forEach((a,k)=>a.classList.toggle('active',k===i));
+window.scrollTo(0,0);}
+function filterDocs(q){q=q.trim().toLowerCase();let n=0;
+document.querySelectorAll('.tree-link').forEach(a=>{const hit=!q||a.textContent.toLowerCase().includes(q)||document.getElementById(a.getAttribute('href').slice(1)).textContent.toLowerCase().includes(q);a.classList.toggle('dim',!hit);if(hit)n++;});
+document.getElementById('qinfo').textContent=q?n+' 篇命中':'';}</script>
+</body>
+</html>

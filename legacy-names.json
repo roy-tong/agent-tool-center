@@ -1,0 +1,55 @@
+{
+  "schema": "agent-tool-center.legacy-names/1",
+  "updated": "2026-11-30",
+  "aliases": [
+    {
+      "old_name": "user-demand-research",
+      "current_name": "Askovo",
+      "repository": "https://github.com/roy-tong/Askovo",
+      "relation": "replaced_by_product",
+      "notes": "The old skill entry is retired; Askovo owns the current research workflow."
+    },
+    {
+      "old_name": "SURE",
+      "current_name": "Askovo",
+      "repository": "https://github.com/roy-tong/Askovo",
+      "relation": "engine_inside_product",
+      "notes": "SURE remains the evidence engine name, not a separate product or repository."
+    },
+    {
+      "old_name": "marketing-ops-automation",
+      "current_name": "Growovo",
+      "repository": "https://github.com/roy-tong/Growovo",
+      "relation": "renamed_repository",
+      "notes": "GitHub redirects may remain, but current installation and documentation must use Growovo."
+    },
+    {
+      "old_name": "mkt-automation",
+      "current_name": "Growovo",
+      "repository": "https://github.com/roy-tong/Growovo",
+      "relation": "legacy_local_directory",
+      "notes": "The local directory name may remain for compatibility; it is not the current product name."
+    },
+    {
+      "old_name": "AgentMeasure",
+      "current_name": "Verovo",
+      "repository": "https://github.com/roy-tong/Verovo",
+      "relation": "renamed_product",
+      "notes": "Historical records keep the old name; current product entry points use Verovo."
+    },
+    {
+      "old_name": "intel-sweep",
+      "current_name": "Folovo",
+      "repository": "https://github.com/roy-tong/Folovo",
+      "relation": "renamed_and_moved",
+      "notes": "Renamed to Topicovo and moved to 01-商业项目/ovo family/Topicovo on 2026-11-30; renamed again to Folovo the same day and published at github.com/roy-tong/Folovo. CLI is folovo, MCP is folovo-mcp."
+    },
+    {
+      "old_name": "Topicovo",
+      "current_name": "Folovo",
+      "repository": "https://github.com/roy-tong/Folovo",
+      "relation": "renamed_product",
+      "notes": "Renamed to Folovo on 2026-11-30; package, CLI, MCP, Skill, schema (folovo/1), environment variables and data directory renamed. Old GitHub URLs redirect."
+    }
+  ]
+}
