@@ -50,10 +50,51 @@ class RegistryTest(unittest.TestCase):
         brief = registry.sample_brief(registry.load_samples())
         self.assertEqual(render_deck.validate_brief(brief), [])
         html = render_deck.render_deck(brief)
-        self.assertEqual(html.count('<section class="slide'), len(brief["slides"]))
+        self.assertEqual(html.count('<section data-component='), len(brief["slides"]))
         self.assertIn("fitDeck", html)
         self.assertIn("DeckMotion", html)
         self.assertIn("data-theme=\"executive-editorial\"", html)
+
+    def test_three_page_modes_share_one_runtime(self) -> None:
+        samples = registry.load_samples()
+        brief = {
+            "schema": "my-voice.deck-brief/1",
+            "title": "Mixed modes",
+            "slides": [
+                {"component": "evidence.fact-grid",
+                 "data": samples["evidence.fact-grid"], "mode": "standard"},
+                {"component": "evidence.fact-grid",
+                 "data": samples["evidence.fact-grid"], "mode": "composition",
+                 "style": {"accent": "#c00"}},
+                {"mode": "custom", "html": "<div class='hero'><h1>Custom</h1></div>",
+                 "css": ".hero h1{font-size:72px}"},
+            ],
+        }
+        self.assertEqual([], render_deck.validate_brief(brief))
+        html = render_deck.render_deck(brief)
+        self.assertIn('data-page-mode="standard"', html)
+        self.assertIn('data-page-mode="composition"', html)
+        self.assertIn('data-page-mode="custom"', html)
+        self.assertIn("@scope", html)
+        self.assertIn("deck-stage", html)
+        self.assertIn("__deckLayout", html)
+        creative = {"schema": "my-voice.creative-brief/1",
+                    "slides": [{"html": "<p>host page</p>"}]}
+        self.assertEqual([], render_deck.validate_brief(creative))
+        self.assertIn("host page", render_deck.render_deck(creative))
+        bad = {"schema": "my-voice.deck-brief/1", "slides": [{"mode": "custom"}]}
+        self.assertTrue(any("custom" in item for item in render_deck.validate_brief(bad)))
+
+    def test_renderer_probe_declares_all_page_modes(self) -> None:
+        import subprocess
+        done = subprocess.run(
+            [sys.executable, str(HERE / "render_deck.py"), "--probe"],
+            capture_output=True, text=True, timeout=30)
+        self.assertEqual(0, done.returncode, done.stderr)
+        probe = json.loads(done.stdout)
+        self.assertEqual("my-voice.renderer-probe/1", probe["schema"])
+        self.assertEqual({"standard", "composition", "custom"}, set(probe["page_modes"]))
+        self.assertTrue(probe["sha256"].startswith("sha256:"))
 
     def test_unknown_component_is_rejected(self) -> None:
         brief = {

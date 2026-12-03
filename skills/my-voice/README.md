@@ -6,9 +6,9 @@
 
 ## 当前版本
 
-当前工作区版本：`my-voice-v2.6.0`（2026-12-01）。上一发行版：[`my-voice-v2.1.0`](https://github.com/roy-tong/agent-tool-center/releases/tag/my-voice-v2.1.0)（2026-11-23）。
+当前工作区版本：`my-voice-v2.7.0`（2026-12-01）。上一发行版：[`my-voice-v2.1.0`](https://github.com/roy-tong/agent-tool-center/releases/tag/my-voice-v2.1.0)（2026-11-23）。
 
-| 模块清单、独立版本与输入输出合同 | [manifest.json](manifest.json) | 2.6.0；四模块独立加载 |
+| 模块清单、独立版本与输入输出合同 | [manifest.json](manifest.json) | 2.7.0；四模块独立加载 |
 | 表达、写作、创意与渲染模块入口 | [modules/](modules/) | 现行；无需加载聚合 SKILL |
 | 材料 | 文件 | 状态 |
 | --- | --- | --- |
