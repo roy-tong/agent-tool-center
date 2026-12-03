@@ -36,12 +36,13 @@ unit of work:
 | `sample-data.json` | Placeholder data for every component; all numbers and companies are examples |
 | `components.py` | Standard-library render functions, one per component |
 | `components.css` | Component styles; only theme tokens, no new hard-coded palette |
-| `render_deck.py` | Deck brief → one self-contained HTML file (inlined CSS/JS) |
+| `render_deck.py` | Standard deck brief → one self-contained HTML file (inlined CSS/JS) |
+| `render_creative.py` | Free-form creative brief → one self-contained HTML file; reuses themes/motion, does not force components |
 | `registry.py` | CLI: list, show, build, validate, render, check-brief |
 | `components/` | Generated single-slide reference HTML |
 | `gallery.html` | Generated catalog with theme switcher |
 | `examples/` | Generated 5-slide sample deck and brief |
-| `tests/` | Contract, render and brief tests |
+| `tests/` | Contract, render and brief tests; includes `test_render_creative.py` |
 
 ## Commands
 
@@ -65,6 +66,21 @@ python3 registry/registry.py render all --out /tmp/components --format pdf
 python3 registry/registry.py check-brief registry/examples/sample-deck.json
 python3 registry/render_deck.py --brief registry/examples/sample-deck.json --out /tmp/deck.html
 ```
+
+## Free-form creative deck
+
+`render_deck.py` is the standard path: business-semantic components. `render_creative.py` is the free-form path: the host authors each page in HTML/CSS/SVG, while My Voice supplies the theme tokens, motion CSS/JS and a self-contained output contract. It does not replace the component renderer and does not turn free-form pages into components.
+
+```bash
+python3 registry/render_creative.py --brief creative.json --out deck.html --json
+python3 registry/render_creative.py --brief creative.json --check
+```
+
+Brief schema: `my-voice.creative-brief/1` with `title`, `theme`, optional `css`, `motion`, and `slides[]` where each slide has `html`, optional `theme`/`motion`/`notes`.
+
+Measurement contract: mark the content region with `data-measure` so the runtime can exclude footers and decorative layers; `window.__deckLayout` reports per-page `text_chars`, `body_font_px`, `geometry`, `fill`, `footer_top`, `overflow` and `broken_media`. A free-form deck without `data-measure` falls back to measuring all non-footer elements.
+
+Keep the two paths distinct: standard decks for high-density, repeatable, PPTX/PDF-oriented work; free-form for brand, launch, portfolio and motion-led pages. Renderer identity is an engineering record, not a quality score.
 
 ## Deck brief
 

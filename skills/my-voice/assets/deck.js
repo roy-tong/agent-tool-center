@@ -25,7 +25,7 @@
     if (!document.body.classList.contains('deck')) return;
     const availableW = Math.max(320, window.innerWidth - 56);
     const availableH = Math.max(240, window.innerHeight - 56);
-    const scale = Math.min(1, availableW / 1600, availableH / 900);
+    const scale = Math.min(1.8, availableW / 1600, availableH / 900);
     document.querySelectorAll('.slide').forEach((slide) => {
       slide.style.zoom = String(scale);
     });
@@ -56,6 +56,8 @@
 
   const audit = () => {
     const issues = [];
+    let previousComponent = '';
+    let componentRun = 0;
 
     document.querySelectorAll('.slide').forEach((slide, slideIndex) => {
       const slideRect = slide.getBoundingClientRect();
@@ -97,6 +99,34 @@
           });
         }
       });
+
+      const component = slide.dataset.component || '';
+      if (component && component === previousComponent) {
+        componentRun += 1;
+      } else {
+        previousComponent = component;
+        componentRun = 1;
+      }
+      if (componentRun === 3) {
+        issues.push({
+          slide: slideIndex + 1,
+          type: 'repetition',
+          component,
+          detail: '连续 3 页使用同一组件，建议插入图表、对比或分隔页',
+        });
+      }
+      const density = slide.dataset.density || '';
+      const blocks = slide.querySelectorAll(
+        '.c-fact, .c-flow-step, .c-bento-item, .c-milestone, .c-proof-item, .data-table tbody tr'
+      ).length;
+      if (density && density !== 'L1' && blocks > 0 && blocks < 2) {
+        issues.push({slide: slideIndex + 1, type: 'sparse', component, count: blocks,
+                     detail: '页面只有 1 个内容单元，可能过空'});
+      }
+      if (blocks > 12) {
+        issues.push({slide: slideIndex + 1, type: 'dense', component, count: blocks,
+                     detail: '页面内容单元超过 12 个，建议拆分或移入附录'});
+      }
 
       const leaves = slide.querySelectorAll('p, li, td, th, span, h1, h2, h3, text');
       leaves.forEach((el) => {

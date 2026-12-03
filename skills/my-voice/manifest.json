@@ -1,37 +1,95 @@
 {
   "schema": "my-voice.modules/1",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "modules": {
     "voice_profile": {
       "version": "1.0.0",
       "entry": "modules/voice-profile/SKILL.md",
-      "inputs": ["user_feedback", "accepted_examples", "task_context"],
-      "outputs": ["voice_preferences", "register", "calibration_boundary"],
-      "references": ["references/voice-calibration.md"]
+      "inputs": [
+        "user_feedback",
+        "accepted_examples",
+        "task_context"
+      ],
+      "outputs": [
+        "voice_preferences",
+        "register",
+        "calibration_boundary"
+      ],
+      "references": [
+        "references/voice-calibration.md"
+      ]
     },
     "writing_engine": {
       "version": "1.0.0",
       "entry": "modules/professional-writing/SKILL.md",
-      "inputs": ["task", "source_material", "voice_preferences", "delivery_scene"],
-      "outputs": ["written_artifact", "fact_ledger", "editorial_boundary"],
-      "dependencies": ["voice_profile"],
-      "references": ["references/business-language.md", "references/gtm.md", "references/report.md", "references/social.md"]
+      "inputs": [
+        "task",
+        "source_material",
+        "voice_preferences",
+        "delivery_scene"
+      ],
+      "outputs": [
+        "written_artifact",
+        "fact_ledger",
+        "editorial_boundary"
+      ],
+      "dependencies": [
+        "voice_profile"
+      ],
+      "references": [
+        "references/business-language.md",
+        "references/gtm.md",
+        "references/report.md",
+        "references/social.md"
+      ]
     },
     "creative_direction": {
       "version": "1.0.0",
       "entry": "modules/creative-direction/SKILL.md",
-      "inputs": ["business_goal", "audience", "fact_pack", "visual_references"],
-      "outputs": ["creative_contract", "art_direction", "scene_plan", "visual_qa_contract"],
-      "references": ["references/creative-direction.md", "references/deck-art-direction.md", "references/deck-storyboard.md", "references/deck-motion.md", "references/deck-visual-qa.md"]
+      "inputs": [
+        "business_goal",
+        "audience",
+        "fact_pack",
+        "visual_references"
+      ],
+      "outputs": [
+        "creative_contract",
+        "art_direction",
+        "scene_plan",
+        "visual_qa_contract"
+      ],
+      "references": [
+        "references/creative-direction.md",
+        "references/deck-art-direction.md",
+        "references/deck-storyboard.md",
+        "references/deck-motion.md",
+        "references/deck-visual-qa.md"
+      ]
     },
     "document_renderer": {
       "version": "1.0.0",
       "entry": "modules/document-rendering/SKILL.md",
-      "inputs": ["approved_content", "creative_contract", "delivery_format"],
-      "outputs": ["html", "pdf", "pptx", "render_manifest"],
-      "dependencies": ["creative_direction"],
-      "references": ["references/deck-production.md", "design/DESIGN.md"],
-      "executables": ["registry/render_deck.py"]
+      "inputs": [
+        "approved_content",
+        "creative_contract",
+        "delivery_format"
+      ],
+      "outputs": [
+        "html",
+        "pdf",
+        "pptx",
+        "render_manifest"
+      ],
+      "dependencies": [
+        "creative_direction"
+      ],
+      "references": [
+        "references/deck-production.md",
+        "design/DESIGN.md"
+      ],
+      "executables": [
+        "registry/render_deck.py"
+      ]
     }
   }
 }
