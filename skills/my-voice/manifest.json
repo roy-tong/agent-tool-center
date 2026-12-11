@@ -76,7 +76,6 @@
       ],
       "outputs": [
         "html",
-        "pdf",
         "pptx",
         "render_manifest"
       ],
@@ -87,9 +86,7 @@
         "references/deck-production.md",
         "design/DESIGN.md"
       ],
-      "executables": [
-        "registry/render_deck.py"
-      ]
+      "boundary": "declarative theme and voice assets only; rendering is provided by ovo_content.slide_renderer"
     }
   }
 }
