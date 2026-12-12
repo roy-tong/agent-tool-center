@@ -1,6 +1,6 @@
 # @roy-tong/dsh-tool-center
 
-把 `05-工具中心` 接进 DeepSeek Harness 的组合包（bundle）：一个 Host 插件，注册 **11 个本地 skill** 和 **4 个可执行工具**。安装后不需要逐个端挂符号链接，skill 与管线跟着 profile 走。
+把 `agent-tool-center` 接进 DeepSeek Harness 的组合包（bundle）：一个 Host 插件，自动发现 `skills/` 下的本地 skill（含独立拆分的 `my-voice` 与 `my-taste`）并注册 **4 个可执行工具**。安装后不需要逐个端挂符号链接，skill 与管线跟着 profile 走。
 
 - 包类型：DSH bundle（`dsh.bundle.patch`）+ Host 插件（无 Web UI）
 - 依赖：DSH `0.2.x`（`@deepseek-ai/dsh-tools` / `dsh-skill` 由安装提供，不随包下载）
@@ -11,13 +11,13 @@
 本地路径安装（推荐，改动即时生效）：
 
 ```bash
-dsh plugin --profile desktop add "/Users/tongxiarui/Documents/AI 工作台/05-工具中心/dsh-plugin"
+dsh plugin --profile desktop add "$TOOL_CENTER_ROOT/dsh-plugin"
 ```
 
 或在 DSH Web 的「插件」页安装本地目录，或用 `plugin_manager` 工具：
 
 ```json
-{ "action": "install_bundle", "target": "/Users/tongxiarui/Documents/AI 工作台/05-工具中心/dsh-plugin" }
+{ "action": "install_bundle", "target": "<TOOL_CENTER_ROOT>/dsh-plugin" }
 ```
 
 安装后重启或等 HMR 重新组合；当前会话下一步的工具目录里会出现 `tc_*` 工具，skill 目录里会出现工具中心的 skill。
@@ -45,15 +45,15 @@ dsh plugin --profile desktop remove @roy-tong/dsh-tool-center
 
 插件扫描工具中心的 `skills/`，把每个 `SKILL.md` 注册为一个 bundled skill（rank 600，低于项目级 `.dsh/skills` 与 `.agents/skills`，不会抢占项目内同名 skill）。
 
-当前可发现 11 个（5 个本仓库第一方 + 3 个产品仓库挂载 + 3 个第三方）：
+当前默认可发现 `skills/` 目录下的所有第一方与挂载 skill（含独立拆分的 `my-voice` 与 `my-taste`）：
 
 ```
 b2b-account-mapping   bilibili-transcript   deck-design      deck-humanizer
 expert-review-outreach impeccable            iread            khazix-writer
-my-voice              shuorenhua            warm-email-outreach
+my-taste              my-voice              shuorenhua       warm-email-outreach
 ```
 
-**SURE 不在这个列表里，也不应该在这里。** SURE（Structured User Research with Evidence）已并入产品 Askovo，代码在 `01-商业项目/Askovo/skills/askovo/scripts/sure_engine.py`；它由 `askovo` 这一个 skill 承载，不再有独立的 `user-demand-research` skill。工具中心原来的断链已删除。DSH 里的 Askovo 能力来自产品自己的 `~/.agents/skills/askovo`（或将来独立的产品 bundle），不要塞回工具中心重复分发。
+**SURE 不在这个列表里，也不应该在这里。** SURE（Structured User Research with Evidence）已并入产品 Askovo，代码在 `01-商业项目/ovo family/Askovo/skills/askovo/scripts/sure_engine.py`；它由 `askovo` 这一个 skill 承载，不再有独立的 `user-demand-research` skill。工具中心原来的断链已删除。DSH 里的 Askovo 能力来自产品自己的 `~/.agents/skills/askovo`（或将来独立的产品 bundle），不要塞回工具中心重复分发。
 
 遇到断链时插件会显式告警（skill 名 + 链接目标），不会再静默消失：
 
@@ -81,8 +81,8 @@ Askovo、Growovo、Verovo 都是 Skill + MCP + CLI 三入口的产品，SURE 只
 ```yaml
 - id: tool-center
   config:
-    toolCenterRoot: /Users/you/Documents/AI 工作台/05-工具中心
-    skillsRoot: /Users/you/Documents/AI 工作台/05-工具中心/skills
+    toolCenterRoot: /path/to/agent-tool-center
+    skillsRoot: /path/to/agent-tool-center/skills
     python: /opt/homebrew/bin/python3
     bash: /bin/bash
     enabledTools: [report_html, deck_audit]

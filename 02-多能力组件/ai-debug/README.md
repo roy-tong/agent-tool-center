@@ -30,9 +30,9 @@ dsh plugin --profile desktop add "/Users/tongxiarui/Documents/AI 工作台/05-�
 三个产品各自一套目标、用例、提示词和运行记录。注册一次即可：
 
 ```text
-aip_product action=add id=askovo name=Askovo dir="/Users/.../01-商业项目/Askovo" note="产品问题 → 业务方案"
-aip_product action=add id=growovo name=Growovo dir="/Users/.../01-商业项目/Growovo" note="GTM / 增长执行"
-aip_product action=add id=verovo name=Verovo dir="/Users/.../01-商业项目/Verovo" note="AI 成本与结果核验"
+aip_product action=add id=askovo name=Askovo dir="/Users/.../01-商业项目/ovo family/Askovo" note="产品问题 → 业务方案"
+aip_product action=add id=growovo name=Growovo dir="/Users/.../01-商业项目/ovo family/Growovo" note="GTM / 增长执行"
+aip_product action=add id=verovo name=Verovo dir="/Users/.../01-商业项目/ovo family/Verovo" note="AI 成本与结果核验"
 ```
 
 ```text

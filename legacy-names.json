@@ -1,6 +1,6 @@
 {
   "schema": "agent-tool-center.legacy-names/1",
-  "updated": "2026-11-30",
+  "updated": "2026-12-12",
   "aliases": [
     {
       "old_name": "user-demand-research",
@@ -50,6 +50,13 @@
       "repository": "https://github.com/roy-tong/Folovo",
       "relation": "renamed_product",
       "notes": "Renamed to Folovo on 2026-11-30; package, CLI, MCP, Skill, schema (folovo/1), environment variables and data directory renamed. Old GitHub URLs redirect."
+    },
+    {
+      "old_name": "my-voice (combined)",
+      "current_name": "My Voice + My Taste",
+      "repository": "https://github.com/roy-tong/agent-tool-center",
+      "relation": "split_skills",
+      "notes": "Split into two independent skills: skills/my-voice (language & writing, MYVOICE_HOME) and skills/my-taste (visual direction & design tokens, MYTASTE_HOME)."
     }
   ]
 }

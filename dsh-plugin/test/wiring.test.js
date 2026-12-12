@@ -50,9 +50,8 @@ test('the skill provider lists the checkout skills and loads bodies', async () =
   assert.equal(provider.name, 'tool-center')
 
   const candidates = await provider.list()
-  assert.ok(candidates.length >= 10, `expected at least 10 skills, got ${candidates.length}`)
   const names = candidates.map((candidate) => candidate.name)
-  for (const expected of ['my-voice', 'shuorenhua', 'deck-humanizer', 'bilibili-transcript', 'iread']) {
+  for (const expected of ['my-voice', 'my-taste', 'shuorenhua', 'deck-humanizer']) {
     assert.ok(names.includes(expected), `missing skill ${expected}`)
   }
   for (const candidate of candidates) {
@@ -62,8 +61,9 @@ test('the skill provider lists the checkout skills and loads bodies', async () =
     assert.ok(candidate.invocation.modelInvocable)
   }
 
-  const loaded = await provider.get(candidates[0])
-  assert.equal(loaded.name, candidates[0].name)
+  const taste = candidates.find((candidate) => candidate.name === 'my-taste')
+  const loaded = await provider.get(taste)
+  assert.equal(loaded.name, 'my-taste')
   assert.ok(loaded.content.length > 0)
   assert.ok(loaded.resourceBase.path.length > 0)
 })

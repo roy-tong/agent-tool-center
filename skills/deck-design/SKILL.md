@@ -1,6 +1,6 @@
 ---
 name: deck-design
-description: 用 python-pptx 从零搭 16:9 高质量演示 deck：统一网格、字号与页脚，图表优先，逐页渲染与几何审计。用于 BP、业务汇报、方案 deck 的设计与重排；只改文案时不要用本 skill（用 my-voice / deck-humanizer）。
+description: 用 python-pptx 从零搭 16:9 高质量演示 deck：统一网格、字号与页脚，图表优先，逐页渲染与几何审计。用于 BP、业务汇报、方案 deck 的设计与重排；只改文案时不要用本 skill（用 my-taste / deck-humanizer）。
 ---
 
 # deck-design：把 deck 当版面做，不当文档排
@@ -13,7 +13,7 @@ description: 用 python-pptx 从零搭 16:9 高质量演示 deck：统一网格�
 - 已有 deck 排版散、留白怪、全是表格没有图，需要重排。
 - 需要把表格/段落改成图表、流程图、矩阵、时间线、甘特图。
 
-只改文案、不去动版式时，走 `my-voice` 或 `deck-humanizer`。渲染与转换工具按环境取用：DSH 侧用 `office_render` / `office_convert`；ZCode 里用官方 `presentations:pptx` 插件（LibreOffice 转 PDF、pdftoppm 出逐页 PNG）。
+只改文案、不去动版式时，走 `my-taste` 或 `deck-humanizer`。渲染与转换工具按环境取用：DSH 侧用 `office_render` / `office_convert`；ZCode 里用官方 `presentations:pptx` 插件（LibreOffice 转 PDF、pdftoppm 出逐页 PNG）。
 
 ## 质量底线
 

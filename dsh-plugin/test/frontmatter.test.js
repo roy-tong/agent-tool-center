@@ -9,11 +9,11 @@ const PACKAGE_ROOT = fileURLToPath(new URL('..', import.meta.url))
 const SKILLS_ROOT = join(PACKAGE_ROOT, '..', 'skills')
 
 test('parses a plain front matter and keeps the body', async () => {
-  const text = await readFile(join(SKILLS_ROOT, 'my-voice', 'SKILL.md'), 'utf8')
+  const text = await readFile(join(SKILLS_ROOT, 'my-taste', 'SKILL.md'), 'utf8')
   const { data, body } = parseFrontmatter(text)
-  assert.equal(data.name, 'my-voice')
+  assert.equal(data.name, 'my-taste')
   assert.match(data.description, /Roy Tong/)
-  assert.match(body, /^# my-voice/m)
+  assert.match(body, /^# my-taste/m)
   assert.ok(!body.startsWith('---'))
 })
 
