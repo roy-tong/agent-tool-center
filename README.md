@@ -17,7 +17,7 @@
 
 **外部产品仓库**：[Askovo](https://github.com/roy-tong/Askovo) · [Growovo](https://github.com/roy-tong/Growovo) · [Verovo](https://github.com/roy-tong/Verovo) · [bilibili-transcript-pipeline](https://github.com/roy-tong/bilibili-transcript-pipeline) · [deck-scaffold](https://github.com/roy-tong/deck-scaffold) · [deck-humanizer](https://github.com/roy-tong/deck-humanizer) · [iRead](https://github.com/roy-tong/iRead) · [research-to-publish](https://github.com/roy-tong/research-to-publish)
 
-**族内孵化产品**：[Folovo](../01-商业项目/ovo%20family/Folovo/README.md)（内容与文档；CLI/MCP/Skill；v1.0.0，原 Topicovo）
+**族内孵化产品**：[Folovo](../01-商业项目/ovo%20family/Folovo/README.md)（内容与文档；CLI/MCP/Skill；v1.1.0，原 Topicovo）
 
 旧名称到当前产品的机器可读映射见 [`legacy-names.json`](legacy-names.json)。已归档留档：[x-ops-automation](https://github.com/roy-tong/x-ops-automation) 已并入 Growovo；**My Voice**（语言与写作，[入口](skills/my-voice/SKILL.md)）与 **My Taste**（视觉与设计，[入口](skills/my-taste/SKILL.md)）已拆分为两个独立版本化 skill，[原独立仓](https://github.com/roy-tong/my-voice)保留历史版本。
 

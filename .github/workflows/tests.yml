@@ -1,0 +1,48 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  skills:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install test dependencies
+        run: python3 -m pip install pytest
+      - name: Test My Voice (unittest + pytest)
+        working-directory: skills/my-voice
+        run: |
+          python3 -m unittest discover -s tests -v
+          python3 -m pytest -q tests
+      - name: Test My Taste (unittest + pytest)
+        working-directory: skills/my-taste
+        env:
+          PYTHONPATH: ${{ github.workspace }}/skills/my-taste/registry
+        run: |
+          python3 -m unittest discover -s registry/tests -v
+          python3 -m pytest -q registry/tests
+      - name: Verify skill manifest versions
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          voice = json.loads(Path("skills/my-voice/manifest.json").read_text(encoding="utf-8"))
+          taste = json.loads(Path("skills/my-taste/manifest.json").read_text(encoding="utf-8"))
+          assert voice["version"] == "2.8.0", voice["version"]
+          assert taste["version"] == "1.0.0", taste["version"]
+          print("Verified manifests:", voice["version"], taste["version"])
+          PY
