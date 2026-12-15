@@ -1,9 +1,9 @@
 {
   "schema": "my-voice.modules/1",
-  "version": "2.8.0",
+  "version": "2.9.0",
   "modules": {
     "voice_profile": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "entry": "modules/voice-profile/SKILL.md",
       "inputs": [
         "user_feedback",
@@ -16,11 +16,12 @@
         "calibration_boundary"
       ],
       "references": [
-        "references/voice-calibration.md"
+        "references/voice-calibration.md",
+        "references/essay-style-anchor.md"
       ]
     },
     "writing_engine": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "entry": "modules/professional-writing/SKILL.md",
       "inputs": [
         "task",
@@ -38,6 +39,7 @@
       ],
       "references": [
         "references/business-language.md",
+        "references/essay-style-anchor.md",
         "references/gtm.md",
         "references/report.md",
         "references/social.md"

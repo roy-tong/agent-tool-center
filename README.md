@@ -67,7 +67,7 @@
 
 | skill | 用途 |
 |---|---|
-| my-voice | 语言表达、写作风格、语气与对外审稿底线（`voice_profile`、`writing_engine`，独立版本 `2.8.0`） |
+| my-voice | 语言表达、写作风格、语气与对外审稿底线（`voice_profile`、`writing_engine`，独立版本 `2.9.0`） |
 | my-taste | 视觉审美、色彩、版式、设计 tokens 与演示创意方向（`creative_direction`、`document_renderer`，独立版本 `1.0.0`） |
 | warm-email-outreach | 1:1 邮件外联（千人千面、先拉近距离再谈正事） |
 | expert-review-outreach | 求评式外联（Raju 模式，请目标人物评审仓库/规格） |

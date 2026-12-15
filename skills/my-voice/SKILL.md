@@ -9,8 +9,8 @@ description: 个人语言风格、语气、写作习惯与表达审稿底线（v
 
 ## 模块
 
-1. `voice_profile`（`modules/voice-profile/SKILL.md`）：口吻画像、表达偏好与校准边界。
-2. `writing_engine`（`modules/professional-writing/SKILL.md`）：商务语言、GTM 叙事、报告与社媒成稿。
+1. `voice_profile`（`modules/voice-profile/SKILL.md`）：口吻画像、长文基准风格锚点（`references/essay-style-anchor.md`）、表达偏好与校准边界。
+2. `writing_engine`（`modules/professional-writing/SKILL.md`）：中文长文随笔、商务语言、GTM 叙事、报告与社媒成稿。
 
 ## 边界
 

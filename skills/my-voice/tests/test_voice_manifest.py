@@ -31,6 +31,13 @@ class VoiceManifestTest(unittest.TestCase):
             path = (ROOT / spec["entry"]).resolve()
             self.assertIn((ROOT / "modules").resolve(), path.parents)
 
+    def test_essay_style_anchor_is_declared_and_present(self):
+        manifest = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))
+        anchor = "references/essay-style-anchor.md"
+        self.assertTrue((ROOT / anchor).is_file())
+        for name in ("voice_profile", "writing_engine"):
+            self.assertIn(anchor, manifest["modules"][name].get("references") or [])
+
 
 if __name__ == "__main__":
     unittest.main()
