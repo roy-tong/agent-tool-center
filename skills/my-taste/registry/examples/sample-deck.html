@@ -6,8 +6,8 @@
 <title>从信号到成稿：内容生产链的五页样本</title>
 <meta name="description" content="用于验证组件组合、主题切换和静态导出，不是可交付 deck。">
 <style>
-/* my-taste deck themes — 6 visual directions, one token contract.
-   Usage: <html data-theme="executive-editorial"> + deck.css
+/* my-taste deck themes — 9 visual directions (6 business + 3 fashion/architectural monograph), one token contract.
+   Usage: <html data-theme="gallery-monolith"> + deck.css
    Themes change tokens only; layout and components stay in deck.css. */
 
 :root {
@@ -253,6 +253,103 @@
   --font-display: var(--font-sans);
 }
 
+/* Fashion / Architectural Monograph / Avant-Garde Exhibition themes (anti-AI-slop, 0px hairline grammar) */
+[data-theme="gallery-monolith"] {
+  --fs-display: 96px;
+  --fs-h1: 50px;
+  --fs-h2: 34px;
+  --fs-lead: 23px;
+  --fs-body: 19px;
+  --tracking-display: -0.012em;
+  --title-weight: 700;
+  --radius: 0px;
+
+  --bg: #F2EFEA;
+  --surface: #FAF8F4;
+  --surface-2: #E7E2D9;
+  --ink: #121211;
+  --ink-2: #46433E;
+  --ink-3: #66615B;
+  --line: #D4CEC4;
+  --accent: #A3261A;
+  --accent-ink: #FAF8F4;
+  --accent-soft: #EFE0DC;
+  --data-1: #121211;
+  --data-2: #A3261A;
+  --data-3: #7A5C3E;
+  --data-4: #3D5459;
+  --data-5: #66615B;
+  --cover-bg: #141312;
+  --cover-ink: #F2EFEA;
+  --cover-ink-2: #B9B3AA;
+  --cover-line: #322F2B;
+  --font-display: var(--font-serif);
+}
+
+[data-theme="runway-monochrome"] {
+  --fs-display: 104px;
+  --fs-h1: 54px;
+  --fs-h2: 36px;
+  --fs-lead: 23px;
+  --fs-body: 19px;
+  --tracking-display: -0.024em;
+  --title-weight: 700;
+  --radius: 0px;
+
+  --bg: #F7F6F3;
+  --surface: #FFFFFF;
+  --surface-2: #ECEAE4;
+  --ink: #0B0B0B;
+  --ink-2: #3F3F3C;
+  --ink-3: #61615D;
+  --line: #CECDC7;
+  --accent: #0A34B5;
+  --accent-ink: #F7F6F3;
+  --accent-soft: #E2E7F7;
+  --data-1: #0B0B0B;
+  --data-2: #0A34B5;
+  --data-3: #B5243A;
+  --data-4: #4A5A54;
+  --data-5: #6A6A66;
+  --cover-bg: #0B0B0B;
+  --cover-ink: #F7F6F3;
+  --cover-ink-2: #B8B8B2;
+  --cover-line: #2C2C2A;
+  --font-display: var(--font-sans);
+}
+
+[data-theme="maison-oxblood"] {
+  --fs-display: 100px;
+  --fs-h1: 52px;
+  --fs-h2: 34px;
+  --fs-lead: 23px;
+  --fs-body: 19px;
+  --tracking-display: -0.014em;
+  --title-weight: 700;
+  --radius: 0px;
+
+  --bg: #13100F;
+  --surface: #1C1816;
+  --surface-2: #26201D;
+  --ink: #F3EDE3;
+  --ink-2: #C2B8AA;
+  --ink-3: #968C7F;
+  --line: #362E2A;
+  --accent: #D66872;
+  --accent-ink: #13100F;
+  --accent-soft: #311A1D;
+  --data-1: #D66872;
+  --data-2: #C9A472;
+  --data-3: #F3EDE3;
+  --data-4: #7FA39A;
+  --data-5: #968C7F;
+  --cover-bg: #0E0B0A;
+  --cover-ink: #F3EDE3;
+  --cover-ink-2: #BEB4A6;
+  --cover-line: #312925;
+  --font-display: var(--font-serif);
+}
+
 /* Cover accents: readable on each dark cover, independent of body accent. */
 [data-theme="executive-editorial"] { --cover-accent: #C9A86A; }
 [data-theme="venture-narrative"] { --cover-accent: #E2542C; }
@@ -260,6 +357,9 @@
 [data-theme="technical-precision"] { --cover-accent: #4FD1C5; }
 [data-theme="research-intelligence"] { --cover-accent: #8FB4E8; }
 [data-theme="brand-keynote"] { --cover-accent: #C9A86A; }
+[data-theme="gallery-monolith"] { --cover-accent: #D96B5C; }
+[data-theme="runway-monochrome"] { --cover-accent: #6E93FF; }
+[data-theme="maison-oxblood"] { --cover-accent: #D66872; }
 
 /* Semantic + IBCS-style comparison tokens.
    actual: solid fill; budget: outline; forecast: hatched/dashed; prior: muted.
@@ -309,6 +409,24 @@
   --warning: #C9A86A;
   --danger: #FF6B5A;
   --info: #8FA8FF;
+}
+[data-theme="gallery-monolith"] {
+  --success: #2A5C45;
+  --warning: #855213;
+  --danger: #A3261A;
+  --info: #2D536B;
+}
+[data-theme="runway-monochrome"] {
+  --success: #1D6344;
+  --warning: #8C510A;
+  --danger: #B5243A;
+  --info: #0A34B5;
+}
+[data-theme="maison-oxblood"] {
+  --success: #79B596;
+  --warning: #D4A76A;
+  --danger: #E07070;
+  --info: #89ABC7;
 }
 
 

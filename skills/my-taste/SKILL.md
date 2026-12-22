@@ -60,7 +60,7 @@ GTM 先讲**为什么值得做、谁得到什么价值、产品如何做到、�
 | 任务 | 加载 | 要达到的效果 |
 | --- | --- | --- |
 | 整份 deck 的创意概念、视觉参考、页面模式与原型 | [Creative Direction](references/creative-direction.md) + [Creative Direction Contract](assets/contracts/creative-direction.md) | 先有概念、参考和模式，再开页；关键页允许 Custom，不先套组件 |
-| 整份 deck 的艺术指导、视觉主题、视觉母题、字体/色彩/图表/图像风格 | [艺术指导](references/deck-art-direction.md) | 先有统一的视觉立场，再开页；主题可执行，不是形容词 |
+| 整份 deck 的艺术指导、视觉主题、视觉母题、字体/色彩/图表/图像风格 | [艺术指导](references/deck-art-direction.md) + [时尚/高定 23 套配色全表](references/fashion-palettes.md) | 先有统一的视觉立场，再开页；按题材从 23 套时尚/高定/建筑色系动态选色，不退回大众 AI 皮肤 |
 | 场景划分、跨页连续、共享元素、分镜与密度节奏 | [分镜与场景叙事](references/deck-storyboard.md) | Deck/Scene/Slide 三层成立，页面之间有真实关系 |
 | 动效、转场、共享元素变化与静态降级 | [动效规格](references/deck-motion.md) | 动效解释关系，克制、可跳过、可降级 |
 | 图表选型、IBCS 语义、数据口径与图表 QA | [图表智能](references/chart-intelligence.md) + [图表配方](assets/charts/) | 从「会画图」到知道为什么画这张图 |
@@ -73,7 +73,9 @@ GTM 先讲**为什么值得做、谁得到什么价值、产品如何做到、�
 
 完整商业演示（BP、发布会、产品方案、管理层汇报、研究型演示）走完整管线：事实账本 → 商业主线 → Creative Direction（概念/参考/母题/模式）→ 页级内容合同 → 艺术指导 → 4 页原型 → 分镜与全量组装 → 设计批评 → 内容/几何/视觉/动效/文件审计。三页以内、只改文案或无跨页关系要求的轻量 deck，用内容合同加轻量艺术指导即可，不套全套流程。
 
-**设计系统层**：[`design/DESIGN.md`](design/DESIGN.md) 管审美判断，[`design/tokens.json`](design/tokens.json) 管六套主题的机器可读参数，[`assets/themes.css`](assets/themes.css) 是运行时实现。改主题先改 tokens + CSS，跑 `design/build_tokens.py` 和 `design/check_tokens.py`；不在一页里临时改字号或色号。图表先读 [chart-intelligence.md](references/chart-intelligence.md)，再选 [assets/charts/](assets/charts/) 里的配方；叙事先选 [narrative-patterns.md](references/narrative-patterns.md) 的模式，再排 Scene。
+**设计系统层**：[`design/DESIGN.md`](design/DESIGN.md) 管审美判断，[`design/tokens.json`](design/tokens.json) 管九套主题（含三套时尚/建筑/展陈反 AI 味主题：`gallery-monolith`、`runway-monochrome`、`maison-oxblood`）的机器可读参数，[`assets/themes.css`](assets/themes.css) 是运行时实现。改主题先改 tokens + CSS，跑 `design/build_tokens.py` 和 `design/check_tokens.py`；不在一页里临时改字号或色号。图表先读 [chart-intelligence.md](references/chart-intelligence.md)，再选 [assets/charts/](assets/charts/) 里的配方；叙事先选 [narrative-patterns.md](references/narrative-patterns.md) 的模式，再排 Scene。
+
+**反大众 AI 味铁律**：禁止默认给出「暖白象牙 + 松针绿 + 琥珀金」与「曜石黑 + 霓虹青/电光琥珀」二选一；禁止圆角套娃卡片、满屏 `999px` 胶囊标签、毛玻璃和蓝紫渐变。默认从时尚屋、建筑与独立出版展陈汲取视觉语言：建筑级网格、杂志级留白、极细 1px 裁切线、0px 锐角、无框交互演示器与克制的翻页揭幕动效。
 
 **组件层**：[`registry/index.json`](registry/index.json) 用业务语义登记 9 个首批组件（品牌主张、证据事实网格、指标趋势、业务 Bento、工作流、产品走查、路线图、决策矩阵、概念分解图），每个合同声明必填输入、动效触发和 HTML/PDF/PPTX 降级。**注册表是工具箱，不是起点**：先完成 Creative Direction 和页面模式，再查可用组件；关键页用 Custom，正文页可用 Composition/Standard，再用 `registry/render_deck.py` 输出自包含 HTML。新增页型先加合同、样例和渲染器，不在一页里临时改网格。AntV Infographic、Inspira UI、Motion for Vue、ECharts 等前端库仍是研究候选，未完成许可、兼容和导出验证前不作为运行时依赖。
 

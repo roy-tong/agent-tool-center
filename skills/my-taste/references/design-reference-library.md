@@ -14,29 +14,24 @@
 
 只收藏案例，会得到一堆风格；只有方法论，会得到正确但平庸的页面。两层都要，最后落到组件。
 
-## 二、值得长期跟踪的机构与作品
+## 二、值得长期跟踪的机构与作品（时尚 / 建筑 / 展陈 / 设计优先）
 
-| 对象 | 重点看 | 可迁移到 |
-| --- | --- | --- |
-| **Pentagram** | 品牌母题、图形语言、字体系统、动态品牌；Capacity 案例把品牌延伸到图表体系 | 品牌型 BP、发布会、研究视觉 |
-| **Collins** | 有辨识度的品牌叙事与字体表达 | 品牌主张、封面、愿景页 |
-| **Wolff Olins** | 品牌战略、动态视觉系统 | 战略变革、新品类叙事 |
-| **DesignStudio** | 科技产品品牌与视觉系统 | 产品发布、SaaS 官网 |
-| **Instrument** | 品牌、数字体验与交互结合 | 产品方案、交互演示 |
-| **BUCK** | 动态品牌、MG 动效、视觉叙事 | 发布会、共享元素转场 |
-| **ManvsMachine** | 高端产品视觉、三维、动态艺术指导 | 硬件、消费电子、产品发布 |
-| **IBM Carbon** | 企业级网格、Productive/Expressive 字体、色彩与动效 | 管理层汇报、技术方案、研究 |
-| **NASA Brand Guidelines** | 视觉秩序、标识、字体和应用规则 | 设计规范、模板系统 |
-| **Apple Keynote** | 产品聚焦、叙事节奏、视觉冲击 | 产品发布、愿景页 |
-| **Stripe Sessions** | 复杂技术转商业价值、数据与品牌结合 | 技术产品、金融基础设施 |
-| **Financial Times** | 图表叙事、重点标注、编辑式信息密度 | 研究、市场、经营分析 |
-| **Bloomberg** | 商业信息密度、编辑式视觉 | 数据密集型 deck、行业研究 |
-| **McKinsey Global Institute** | 研究框架、证据组织、商业判断 | 管理层汇报、行业研究 |
-| **Monocle** | 排版、内容层级、高级编辑设计 | 品牌型报告、研究出版物 |
-| **Linear** | 软件产品、极简界面、产品视觉 | 产品方案、SaaS 发布 |
-| **Porsche** | 产品视觉连续性、材质、品牌感 | 硬件、工业设计、产品族 |
+**反 AI 味原则**：不要只从硅谷 SaaS 官网（Linear/Vercel/Stripe）找参考——所有大模型都被喂了同一批 SaaS 案例，结果就是千篇一律的暗场卡片与绿白编辑风。真正的审美破圈来自**高定时装屋、建筑与策展、独立出版物与顶级平面设计事务所**：
 
-平台索引：Awwwards、Siteinspire、Land-book、Lapa Ninja、Mobbin、Behance、Dribbble、Are.na、Figma Community、SlideShare、站酷、优设。平台用于找样本，不用于直接套模板。
+| 对象 | 领域 | 重点看 | 可迁移到 |
+| --- | --- | --- | --- |
+| **The Row / Céline / Phoebe Philo** | 时尚静奢 | 原生石膏/骨瓷材质感、极端克制的负空间、0px 锐利边界、零装饰自信 | 创始人 BP、战略方案、高定品牌叙事 |
+| **Maison Margiela / Acne Studios / Loewe** | 先锋时装 | 解构式等宽编号索引（`01 / 02`）、非对称跨页张力、单一高纯度点睛色 | 产品发布、先锋科技、创意提案 |
+| **Bottega Veneta / Saint Laurent / Dries Van Noten** | 暗调高定 | 烟熏胡桃/氧化暗红哑光暗场、衬线与极细双线秩序、**无发光无霓虹的戏剧感** | 旗舰发布、高端资本/消费提案 |
+| **Kinfolk / Cereal / Apartamento / 032c / Wallpaper\*** | 独立出版 | 杂志跨页节奏（34/66 非对称）、图注与版心呼吸、文字与影像的安静张力 | 商业画册、深度洞察、行业白皮书 |
+| **Tadao Ando / Herzog & de Meuron / Aesop / Vitsoe** | 建筑与空间 | 建筑级网格、1px 裁切线与标尺、材料诚实感、展墙式信息层级 | 架构展陈、硬件与空间产品、无框组件 |
+| **Dieter Rams / Braun / Leica / Rimowa / Polestar** | 工业实体 | 精密坐标标尺、阳极氧化材质语汇、功能即美学、毫无多余修饰 | 硬件、机器人、具身智能、精密工具 |
+| **Pentagram / Studio Dumbar / Experimental Jetset** | 平面与动态品牌 | 品牌母题、瑞士网格变异、字体即图形、品牌延伸到图表体系 | 品牌型 BP、发布会、数据视觉系统 |
+| **Collins / Wolff Olins / BUCK / ManvsMachine** | 品牌与动态指导 | 辨识度叙事、克制揭幕动效、共享元素转场与高端产品材质渲染 | 发布会、跨页连续动效、产品主视觉 |
+| **Financial Times / Bloomberg / Monocle** | 商业编辑与数据 | 高密度编辑式图表叙事、清晰口径标注、多栏阅读流 | 经营分析、行业研究、尽调报告 |
+| **IBM Carbon / NASA Brand Guidelines** | 秩序与工程标准 | Productive/Expressive 字体分工、严格网格与标识应用规则 | 复杂系统、设计规范、长文档治理 |
+
+平台索引：Are.na（强烈推荐，设计师真实灵感图板）、ItsNiceThat、Brand New (UnderConsideration)、Typewolf、Siteinspire、Awwwards、Read.cv、Behance、站酷。平台用于拆解构图、留白与材质规则，不用于套模板。
 
 ## 三、六种美学流派
 

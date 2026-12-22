@@ -9,7 +9,7 @@
 | `audience` | 谁看、什么场合、已经知道什么 |
 | `decision` | 看完要做什么决定或形成什么判断 |
 | `impression` | 三个形容词，按优先级 |
-| `visual_theme` | `executive-editorial` / `venture-narrative` / `product-minimalism` / `technical-precision` / `research-intelligence` / `brand-keynote` |
+| `visual_theme` | 优先时尚/建筑/展陈三套（`gallery-monolith` / `runway-monochrome` / `maison-oxblood`），或传统六套（`executive-editorial` / `venture-narrative` / `product-minimalism` / `technical-precision` / `research-intelligence` / `brand-keynote`） |
 | `visual_motif` | 贯穿全篇的业务对象 + 稳定 ID |
 | `typography` | display / body 字体，标题与正文字号层级 |
 | `color_system` | 底色、主色、强调色、4 个数据色及语义 |

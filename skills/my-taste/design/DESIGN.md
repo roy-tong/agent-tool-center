@@ -1,6 +1,6 @@
 ---
 name: my-taste — Executive Editorial
-description: Default business presentation design system for my-taste. Six themes are mirrored in design/tokens.json and assets/themes.css.
+description: Default business and fashion-editorial presentation design system for my-taste. Nine themes (6 business + 3 fashion/architectural monograph) are mirrored in design/tokens.json and assets/themes.css.
 version: alpha
 colors:
   primary: "#17251D"
@@ -110,7 +110,7 @@ my-taste 的默认商业演示设计系统：**Executive Editorial**。目标是
 3. **信息层**：图表优先，来源、单位、分母和实际/推算/目标必须可复核。
 4. **生产层**：1600×900 画布、12 列网格、L1–L5 密度；HTML / PPTX / PDF 共享同一套 token。
 
-完整六套主题、语义色和 IBCS 对照色在 [`tokens.json`](tokens.json)；运行时实现是 [`../assets/themes.css`](../assets/themes.css)。本文件只锁定默认主题和设计判断。
+完整九套主题（含三套反 AI 味时尚/建筑/展陈主题：`gallery-monolith`、`runway-monochrome`、`maison-oxblood`）、语义色和 IBCS 对照色在 [`tokens.json`](tokens.json)；运行时实现是 [`../assets/themes.css`](../assets/themes.css)。高定/品牌/对外商业演示优先使用三套时尚与建筑展陈主题，不把「松针绿编辑风 vs 曜石霓虹青暗房」当作默认二选一。
 
 ## Colors
 
@@ -164,9 +164,9 @@ my-taste 的默认商业演示设计系统：**Executive Editorial**。目标是
 
 ## Shapes
 
-- 圆角由主题决定：Executive 2px、Venture 6px、Product 10px、Technical 0、Research 4px、Keynote 0。
-- 同一份 deck 只用一个圆角级别；不在一页里混用 2px、8px、16px。
-- 卡片是容器，不是论证；默认用分隔线和留白，不用满屏圆角卡片。
+- 圆角由主题决定：`gallery-monolith` / `runway-monochrome` / `maison-oxblood` / `Technical` / `Keynote` 均为 `0px` 建筑锐角；`Executive` 2px、`Research` 4px、`Venture` 6px、`Product` 10px。
+- 同一份 deck 只用一个圆角级别；不在一页里混用 2px、8px、16px；禁用圆角套娃卡片（圆角卡里套圆角卡）与满屏 `999px` 胶囊标签。
+- 卡片是容器，不是论证；默认用 1px 建筑裁切线、分隔线和杂志级留白，不用满屏圆角卡片；交互演示器同样采用无框网格融入版面。
 - 图标只用于功能识别，不用作装饰或填空。
 
 ## Motion & Micro-interaction
@@ -214,7 +214,8 @@ my-taste 的默认商业演示设计系统：**Executive Editorial**。目标是
 
 **Don't**
 
-- 不做「小标题 + 三张卡片」的机械页；不用渐变球、玻璃拟态、发光边框。
+- 不把「松针绿 + 象牙白 + 琥珀金」或「曜石黑 + 霓虹青/电光琥珀」当默认二选一；不套用蓝紫渐变、暗场径向大光斑。
+- 不做「小标题 + 三张圆角卡片」的机械页；不用圆角套娃卡片、满屏胶囊标签、渐变球、玻璃拟态、发光边框。
 - 不用 logo 墙、全满分雷达图、无分母增长图、假仪表盘。
 - 不把示例数据写成实际业绩；不用概念图冒充实拍。
 - 不为动效硬造共享元素；不让动画掩盖布局抖动或内容缺失。

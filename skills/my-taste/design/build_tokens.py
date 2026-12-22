@@ -26,6 +26,9 @@ THEMES = [
     "technical-precision",
     "research-intelligence",
     "brand-keynote",
+    "gallery-monolith",
+    "runway-monochrome",
+    "maison-oxblood",
 ]
 
 COLOR_KEYS = [
@@ -77,7 +80,7 @@ def main() -> None:
     data = {
         "$schema": "https://design-tokens.github.io/community-group/format/",
         "name": "my-taste deck system",
-        "version": "2.5.0",
+        "version": "2.6.0",
         "color": {
             "themes": themes,
         },
