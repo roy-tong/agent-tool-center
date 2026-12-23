@@ -13,7 +13,7 @@ class ModuleManifestTest(unittest.TestCase):
             with self.subTest(manifest=filename):
                 manifest = json.loads((ROOT / filename).read_text(encoding="utf-8"))
                 self.assertEqual("my-taste.modules/1", manifest["schema"])
-                self.assertRegex(manifest["version"], r"^\d+\.\d+\.\d+$")
+                self.assertEqual("1.1.0", manifest["version"])
                 self.assertEqual({"creative_direction", "document_renderer"},
                                  set(manifest["modules"]))
                 for name, spec in manifest["modules"].items():
