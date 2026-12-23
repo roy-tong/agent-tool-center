@@ -43,6 +43,6 @@ jobs:
           voice = json.loads(Path("skills/my-voice/manifest.json").read_text(encoding="utf-8"))
           taste = json.loads(Path("skills/my-taste/manifest.json").read_text(encoding="utf-8"))
           assert voice["version"] == "2.9.0", voice["version"]
-          assert taste["version"] == "1.1.0", taste["version"]
+          assert taste["version"] == "1.1.1", taste["version"]
           print("Verified manifests:", voice["version"], taste["version"])
           PY
