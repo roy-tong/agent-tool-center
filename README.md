@@ -13,11 +13,11 @@
 └── 03-场景解决方案/      端到端场景方案
 ```
 
-> 2026-12-02：内容生产线的实体已迁至 `03-个人与求职/内容创作/内容生产线/`（HTML 内容工作台与运行数据）；本中心不再保留兼容软链，launchd 与 skill 指针已改指新路径。
+> 2026-12-02：内容生产线的实体已迁至 `03-个人思考/内容创作/内容生产线/`（HTML 内容工作台与运行数据）；本中心不再保留兼容软链，launchd 与 skill 指针已改指新路径。
 
 **外部产品仓库**：[Askovo](https://github.com/roy-tong/Askovo) · [Growovo](https://github.com/roy-tong/Growovo) · [Verovo](https://github.com/roy-tong/Verovo) · [bilibili-transcript-pipeline](https://github.com/roy-tong/bilibili-transcript-pipeline) · [deck-scaffold](https://github.com/roy-tong/deck-scaffold) · [deck-humanizer](https://github.com/roy-tong/deck-humanizer) · [iRead](https://github.com/roy-tong/iRead) · [research-to-publish](https://github.com/roy-tong/research-to-publish)
 
-**族内孵化产品**：[Folovo](../01-商业项目/ovo%20family/Folovo/README.md)（内容与文档；CLI/MCP/Skill；v1.1.0，原 Topicovo）
+**族内产品**：[Folovo](../01-商业项目/ovo%20family/Folovo/README.md)（内容与文档；CLI/MCP/Skill；v1.6.4，原 Topicovo）
 
 旧名称到当前产品的机器可读映射见 [`legacy-names.json`](legacy-names.json)。已归档留档：[x-ops-automation](https://github.com/roy-tong/x-ops-automation) 已并入 Growovo；**My Voice**（语言与写作，[入口](skills/my-voice/SKILL.md)）与 **My Taste**（视觉与设计，[入口](skills/my-taste/SKILL.md)）已拆分为两个独立版本化 skill，[原独立仓](https://github.com/roy-tong/my-voice)保留历史版本。
 
@@ -31,7 +31,7 @@
 |---|---|---|
 | **Askovo**（核心，`01-商业项目/ovo family/Askovo`，[roy-tong/Askovo](https://github.com/roy-tong/Askovo)） | 项目制深度研究 | 研究问题 → 采集→清洗→打标→信号→审计 → 证据分级报告 + BRD/MRD/PRD 整合层；SURE 在主链内做证据分级与门控 |
 | **bilibili-transcript-pipeline**（本中心 01-单环节能力/ 挂载） | 媒体证据转写 | B站视频/本地音视频 → transcript.md（时间戳逐字稿） |
-| **开源项目研究对象库**（`03-个人与求职/开源项目库`，本地资产） | GitHub 开源/闭源标的研究 | 五层框架（L0 雷达→L1 初筛→L2 实质核查→L3 机会映射→L4 记分卡）→ 125 条案例宽表（开源 105 + 闭源经营者 20，95% 数据直采标注）+ 方法论全景报告 |
+| **开源项目研究对象库**（`03-个人思考/开源项目库`，本地资产） | GitHub 开源/闭源标的研究 | 五层框架（L0 雷达→L1 初筛→L2 实质核查→L3 机会映射→L4 记分卡）→ 810 条开源项目 + 20 条闭源经营者宽表 + 方法论全景报告 |
 
 接线契约：
 - **bilibili → Askovo**：本地访谈录音走 `transcribe` 产出逐字稿，按 Askovo / SURE 的 interview runbook 消化为纪要，`source_family: interview` 入证据台账（已接线）。
@@ -67,7 +67,7 @@
 
 | skill | 用途 |
 |---|---|
-| my-voice | 语言表达、写作风格、语气与对外审稿底线（`voice_profile`、`writing_engine`，独立版本 `2.9.0`） |
+| my-voice | 语言表达、写作风格、语气与对外审稿底线（`voice_profile`、`writing_engine`，独立版本 `2.11.0`） |
 | my-taste | 视觉审美、色彩、版式、设计 tokens 与演示创意方向（包版本 `1.1.1`；`creative_direction`、`document_renderer` 两个模块版本均为 `1.0.0`） |
 | warm-email-outreach | 1:1 邮件外联（千人千面、先拉近距离再谈正事） |
 | expert-review-outreach | 求评式外联（Raju 模式，请目标人物评审仓库/规格） |
@@ -131,7 +131,7 @@ dsh 端已安装 `dsh-plugin/` 组合包：自动发现 `skills/`（含独立拆
 
 四条防扩散红线（写入 `ovo family/AGENTS.md` 与族级 CI）：
 
-1. **零私人路径**：源码禁止 `/Users/`、`05-工具中心`、`03-个人与求职`、`AI 工作台` 等本机绝对路径；缺失时返回 `missing`，不静默降级。
+1. **零私人路径**：源码禁止 `/Users/`、`05-工具中心`、`03-个人思考`、`AI 工作台` 等本机绝对路径；缺失时返回 `missing`，不静默降级。
 2. **零跨仓整文件拷贝**：同一模块全家族只留一份正本；产品侧只允许薄代理，由 `test_architecture_guards.py` 阻断整文件复制。
 3. **零跨产品直接 import**：产品之间只通过登记过的契约 JSON 交接，禁止 `from askovo` / `from growovo` / `from verovo` 之类的直接依赖。
 4. **单文件体积与工具面预算**：新文件超过 1,500 行或单产品 MCP 工具超过 15 个即报红；Folovo 已收敛到 12 个高层工具。
