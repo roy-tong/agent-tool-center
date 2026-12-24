@@ -1,6 +1,6 @@
 # 叙事模式库：先选论证结构，再排页面
 
-适用：BP、管理层汇报、产品方案、研究发布和发布会。页级合同与场景规则见 [deck.md](deck.md) 和 [deck-storyboard.md](deck-storyboard.md)；融资特有的投资论点、市场与团队口径见 [bp-deck.md](bp-deck.md)。
+适用：BP、管理层汇报、产品方案、研究发布和发布会。页级合同与场景规则见 [deck.md](../../my-taste/references/deck.md) 和 [deck-storyboard.md](../../my-taste/references/deck-storyboard.md)；融资特有的投资论点、市场与团队口径见 [bp-deck.md](../../my-taste/references/bp-deck.md)。
 
 固定目录不是叙事。同样是融资 BP，种子轮和系列 B 的证明顺序不同；同样是管理层汇报，经营复盘和立项决策的结构也不同。先选模式，再决定页序。
 
@@ -122,7 +122,7 @@ Situation（背景）→ Complication（冲突）→ Question（问题）→ Ans
 | Decision-driven | 决策 → 选项 → 标准 → 取舍 → 行动 |
 | Vision-driven | 愿景 → wedge → 扩张 → 里程碑 → 回归 |
 
-每个 Scene 2–4 页；场景第一页建立问题或全局，最后一页落地判断。细节见 [deck-storyboard.md](deck-storyboard.md)。
+每个 Scene 2–4 页；场景第一页建立问题或全局，最后一页落地判断。细节见 [deck-storyboard.md](../../my-taste/references/deck-storyboard.md)。
 
 ## 四、Creative Brief：叙事的上游合同
 
@@ -140,7 +140,7 @@ Situation（背景）→ Complication（冲突）→ Question（问题）→ Ans
 | `creative_concept` | 用什么视觉与叙事概念表达？ |
 | `desired_action` | 希望对方采取什么行动？ |
 
-模板与示例见 [`assets/contracts/creative-brief.md`](../assets/contracts/creative-brief.md)。
+模板与示例见 [`assets/contracts/creative-brief.md`](../../my-taste/assets/contracts/creative-brief.md)。
 
 Creative Brief 不是融资 BP 的替代。它锁定「认知改变」，BP 仍需要市场、竞争、单位经济、团队和融资用途。Creative Brief 也不替代 Art Direction Brief：前者管「说什么、改变什么认知」，后者管「看起来、感觉起来像什么」。
 

@@ -1,152 +1,139 @@
-# 中英文业务语言：说清生意，不表演专业
+# 中英文业务语言：说清生意、机会与未来，不端架子、不念风控经
 
-用于中文或英文报告、deck、融资 BP、创始人 pitch 的从零写作与改写。目标不是把专业内容写浅，而是让读者不必先把技术名词、抽象名词或广告腔翻译回业务含义。事实保护、派生精度和术语边界继承 `SKILL.md`。
+用于中文或英文商务沟通、产品方案、汇报、deck、融资 BP、创始人 pitch 的写作与改写。目标不是把专业内容写浅，而是用**自然、直给、像真人面对面聊业务**的口吻，站在**用户与投资人视角**把生意讲透——让对方先看到真实价值、市场机会和未来想象空间，而不是先被一堆技术黑话、公文套话或风控免责泼冷水。
 
-## 一、正向表达合同
+---
 
-关键句优先具备这五项；原文没有的项不补造：
+## 一、核心原则：自然、双视角、重机会、去门禁腔
 
-1. **业务主体**：客户、买家、用户、客服、财务、渠道、公司，谁在做？
-2. **业务任务**：完成一笔订单、回复一张工单、核清一笔账、赢得一次续约，而不是“进行数字化建设”。
-3. **动作与机制**：谁用什么输入做什么，下一步交给谁。
-4. **业务结果**：使用、付费、续约、收入、成本、时间、风险；写到证据实际支持的那一步。
-5. **适用边界**：时间、分母、样本、地区、渠道和尚未证明的关键结果。
+### 1. 口吻自然，去 AI 味、去技术味、不过度书面
+- **像创始人或业务负责人在桌对面说话**：句子短、顺口、有判断、有温度。把「旨在通过构建……实现……的全面赋能」直接说成「我们要帮商家把这笔账算清、把流失的客户拉回来」。
+- **技术退居幕后**：客户和投资人买单的不是你的架构图、原语、管线或校验器，而是它带来的业务结果和长期优势。技术机制只在需要解释“为什么我们能做到、别人一时学不来”时，用通俗人话带出。
+- **去 AI 模板感**：删掉「值得注意的是」「需要指出的是」「综上所述」「一方面……另一方面……」「不是 A 而是 B」的高频复读，不用空泛形容词和三连排比撑气场。
 
-先做一句测试：删掉 `平台 / 引擎 / 智能化 / robust / seamless / cutting-edge` 后，还能否看出谁得到什么？如果不能，缺的是业务含义，不是更高级的词。
+### 2. 始终站在两个视角说话
+写任何工作内容前，先切进这两个视角检查一遍：
 
-## 二、中文：短主语、真动作、业务落点
+- **用户 / 客户视角**：我现在在哪儿卡壳、费钱或错失机会？用了你的方案后，具体省了什么事、多赚了什么钱、体验爽在哪里、多了什么以前做不到的可能？
+- **投资人视角**：为什么是现在（行业/技术/行为变化带来的窗口）？这个切口背后有多大的市场？商业模式和单位经济怎么跑通？随着客户和数据积累，壁垒和复利怎么变厚？未来三到五年，这门生意能长成什么体量？
 
-### 句式
+### 3. 讲业务机会与未来可能性，拒绝保守和“门禁复读机”
+- **诚实不等于保守怯场**：不编造已发生的收入、客户数或实测结果，这是底线；但在这条底线之上，要**大大方方讲清楚业务机会、行业演进方向、增长空间和未来可能性**。把“今天走到哪一步”和“跑通之后有多大想象力”自然连成一条向上走的线，而不是每讲一句前景就赶紧自我拆台。
+- **严禁反复提及 `gate`、门禁、风控、风险**：
+  - 除非用户明确要求写安全审计、法务合同或合规文档，否则在商务沟通、方案、BP、GTM、汇报中，**不要反复出现 `gate`、`门禁`、`风控拦截`、`前置校验`、`尚未验证`、`不构成承诺`、`不能证明` 这类偏工程防卫和泼冷水的词**。
+  - 如果业务流程里确实有“人来拍板”或必要前提，用自然业务人话轻轻带过一次即可（例如“重要回复由客服点确认发出”），绝不在标题、要点、正文和结尾反复强调风控或风险。
+  - 必要的数据口径或阶段说明只放在角落（图注、来源行或附录）交代一次，**舞台中央永远留给用户价值、业务逻辑、市场机会与下一步增长动作**。
 
-- 主语尽量具体，动词靠前。一个句子主要讲清一层关系，长定语链拆成两句。
-- 把名词化空动词还原成动作：`实现对账效率的提升` → `减少找差异和查原因的时间`。没有实测结果时，只说产品做什么，不顺势写成“节省多少人天”。
-- 把技术实现放到业务动作之后：`财务上传 ERP 表和银行流水，系统标出差异并给出可能原因；财务复核后处理。`
-- 不把内部黑话翻译成另一套黑话：`闭环` 不能换成 `全链路`，`抓手` 不能换成 `着力点`。直接写实际步骤、负责人或结果。
-- 正式材料不必强行口语化。`留存、履约、毛利、续约、增量归因` 等行业术语在读者理解且有统一口径时保留。
+---
 
-### 业务关系的准确说法
+## 二、正向表达合同
 
-| 含混或技术优先 | 更清楚的写法 | 边界 |
-| --- | --- | --- |
-| AI 赋能客服 | AI 生成回复草稿，客服审核后发送 | 有自动发送能力才可写“自动回复” |
-| 多智能体协同完成研究 | 一个步骤找资料，一个步骤核来源，人决定采用哪些结论 | 只在流程确实如此时写 |
-| 打造财务基础设施 | 先帮跨境电商财务核清对账差异 | 未证明扩展前不写“基础设施” |
-| 构建数据壁垒 | 积累经客户授权的差异类型、处理结果和评测数据 | 数据规模与效果未知时不称已有壁垒 |
-| 提升商业化能力 | 测试谁愿意付、付多少、为何续费 | 分别对应定价与留存，不混成口号 |
-| 获得市场验证 | 写实际发生的试用、持续使用、付费或续约 | 访谈兴趣不等于付费验证 |
-| 采用加深 / 价值显现 | 活跃和付费团队连续两月一起增长 | 只有数据确实支持该关系时才能这样写 |
+关键业务表达优先讲清这五件事（不凭空捏造已有事实，但把机会和方向讲透）：
 
-### 去翻译腔
+1. **谁受益（业务主体）**：具体的客户、买家、商家、团队或负责人，不泛称「相关方」「赋能对象」。
+2. **解决什么真实问题 / 抓住什么机会**：省时间、降成本、提转化、拓新客、抓住新渠道红利，而不是「推进数字化建设」。
+3. **怎么做到的（业务动作，非技术堆砌）**：用正常人能听懂的话说清产品替用户完成了哪一步，为什么比原来更好。
+4. **商业结果与复利空间**：今天已经看到的积极信号 + 跑顺之后的收入模型、留存逻辑和扩张空间。
+5. **下一步怎么放大**：具体可落地的推进动作与里程碑（怎么拿更多客户、怎么跑通定价与规模化），而不是一句空泛的「仍需进一步验证」。
 
-- `基于 X，通过 Y 实现 Z`：先写 Z 是什么，再必要时写 X/Y。
-- `对于……而言 / 在……方面 / 围绕……进行`：删掉不承担事实的框架。
-- `被称为 / 被广泛采用 / 得到了提升`：能确认主体时改主动；不能确认时不编主体。
-- 中文句中不夹完整英文短语装专业。产品名、协议名和投资人熟悉的缩写保留，首次出现时按读者需要解释。
+先做一句测试：删掉 `平台 / 引擎 / 闭环 / 赋能 / 门禁 / 链路 / robust / seamless` 后，还能否听懂这是一门什么生意、机会在哪？如果不能，缺的是业务逻辑，不是更高级的词。
 
-## 三、英文：像创始人谈业务，不像生成器模仿 VC
+---
+
+## 三、中文：自然人话、真动作、强商业感
+
+### 句式与口吻
+- **主语具体，动词靠前，短句利落**：把长定语链和被动句拆开，像面对面汇报一样直接说重点。
+- **把工程/风控/官腔翻译成业务人话**：
+  - 不说「实现客服响应效率的显著提升」，说「让客服少写重复草稿，把精力留给高价值客户」。
+  - 不说「在发送前设置人工门禁 / human gate 防止风险」，说「AI 先把草稿备好，客服看一眼确认就发」。
+  - 不说「基于确定性内核与契约校验」，说「把行业里踩过的坑沉淀成固定规则，每次执行都稳」。
+  - 不把内部黑话换成另一套黑话：`闭环` 别换成 `全链路`，`抓手` 别换成 `着力点`；直接说清具体步骤和商业回报。
+- **保留真正有用的行业与投资词**：`留存、复购、毛利、客单价、获客成本、增量归因、现金流` 等业务词在对方听得懂时直接用，不装腔也不降智。
+
+### 去技术味、去保守腔对照表
+
+| 技术腔 / 保守风控腔 | 更自然、有业务感的写法 |
+| --- | --- |
+| 设置多级人工门禁（human gate）与风控拦截 | 常规动作自动跑，关键节点负责人拍板，既提速又放心 |
+| 依托多智能体编排引擎与底层原语 | 一个环节找市场线索，一个环节算清投入产出，直接给业务团队可执行方案 |
+| 目前仅跑通离线合成样例，尚未验证真实付费与留存，不能证明商业价值 | 现阶段已经在典型场景跑通核心流程，下一步重点推进首批付费试点，验证客单价与续费节奏 |
+| 打造财务校验基础设施，防范账单异常风险 | 帮跨境团队自动理清多平台账单和毛利，把原本靠人工对三天、还容易漏算的钱赚回来 |
+| 构建数据壁垒与闭环生态 | 每多服务一家客户，行业规则和真实案例库就更厚，新客户上手更快、切换成本也自然拉高 |
+| AI 赋能客服，在受控自动化框架下提升转化 | AI 读取店铺政策和订单，直接写好回复草稿，客服点一下就能发，高峰期也能接住更多询单 |
+
+### 去翻译腔与书面套话
+- 删掉 `对于……而言 / 在……方面 / 围绕……进行 / 旨在 / 呈现出 / 进一步推动` 这类不承载意思的垫词。
+- `基于 X，通过 Y 实现 Z` → 先直接说 Z（用户得到什么、生意怎么变大），需要时再顺带解释怎么做的。
+- 中文里不为了装专业乱夹英文短语；投资人或行业通用的缩写（如 `ARR / CAC / ROI / GMV`）自然使用即可。
+
+---
+
+## 四、英文：像真创始人在聊机会，不像生成器模仿 VC
 
 ### 句法与语气
+- **Conversational executive tone**：用清晰、自然的主动语态，像真人在咖啡馆或路演现场把一门好生意讲明白，不写僵硬公文，也不用夸张口号堆砌（比如 `Operator-Led. Clear-Eyed. Built to Win.`）。
+- **事实与蓝图分得清、接得顺**：已发生的事用过去/现在时直说，下一步和长期机会用 `Next, we're expanding into...`、`Once this scales, ...`、`The bigger opportunity is...` 坦荡展开——既不把未来当已实现收入，也不缩手缩脚不敢谈未来。
+- **用具体名词和日常强动词**：`stores / merchants / teams / renewals / margin / payback` + `draft / close / save / grow / scale / unlock`，少用 `leverage / utilize / empower / spearhead / catalyze`。
+- **一个标题一个判断**：直接亮观点或机会，少用碎句、破折号连发和 `not X, but Y`。
 
-- 默认用清楚的 sentence case 和主动语态。标题优先一个可验证判断或事实，不写两三段式标签：`Operator-Led. Clear-Eyed. Built to Win.` 没有业务信息。
-- 当前事实用现在时，已完成动作用过去时，未来计划明确写成 `We plan to…`、`Our next milestone is…` 或 `The goal is…`。不把目标写成 `We will…` 的确定承诺，除非用户确实要这样承诺。
-- **原稿中的广告语、最高级和宏大定位不是事实。** 即使用户要求 `keep every fact`，也不因此保留 `operating system for X / redefine the future / uniquely positioned`。只有用户明确要保留愿景时才单列 `Vision`，写清长期方向，不把它当当前能力，也不让它挤掉团队或下一验证页。
-- 用具体名词：`stores / agents / tickets / buyers / finance teams / renewals`，不要所有对象都叫 `users / stakeholders / customers`。
-- 用常见动词：`draft / approve / send / pay / renew / reconcile / sell / reduce / measure`。`leverage / utilize / empower / spearhead / catalyze` 多数只是在抬高调门。
-- 一个标题只承担一个主张。数字能支持标题就放标题；样本、时间和分母放副标题或图注，不全塞进标题。
-- 不为了“punchy”连续使用碎句、冒号、破折号、三连词和 `not X, but Y`。直接陈述事实通常更有力。
+### 常见“伪专业 / 工程风控腔”改写
 
-### 可以保留的投资术语
-
-`ARR / MRR / retention / churn / NRR / gross margin / CAC / CAC payback / burn / runway / net burn / bookings / revenue / GMV / take rate / cohort` 在投资人读者中可以使用，但必须定义一致、口径可复算。不要把它们翻成过于日常的说法而丢掉精度，也不要用术语替代证据。
-
-- `bookings` 不是 `revenue`，意向书两者都不是。
-- `MRR × 12` 是年化运行率，不是已经实现的年度收入；一次性实施费不塞进 ARR。
-- `active` 要写动作和统计窗口；`retention` 要写 cohort、分母和周/月口径。
-- `GMV` 不是平台收入；`CAC` 要说明包含哪些成本以及 paid / blended。
-- 早期数据不足时不硬算 LTV、长期留存或精确 run rate。
-
-### “像 VC”但并不自然的表达
-
-这张表按修辞动作判断，不做机械敏感词替换。字面命中但承担真实技术含义时保留。
-
-| 伪地道或过度包装 | 问题 | 直接说法示例 |
+| 不自然 / 偏工程风控 | 问题 | 自然业务表达 |
 | --- | --- | --- |
-| `zero-edit acceptance` | 自造指标名，不像人口语 | `Agents accepted 38% of drafts without edits.` |
-| `human gate / human quality gate` | 把简单审批说成像安全设施 | `A support agent approves every reply.` |
-| `controlled automation` | 没说清谁控制哪一步 | `AI drafts the reply; the agent decides whether to send it.` |
-| `traction with disciplined claims` | 在表演严谨，没增加证据 | 直接给使用、付费或留存数字，再在图注写限制 |
-| `open business case` | 抽象且像咨询模板 | `Next, measure retention and willingness to pay.` |
-| `Operator-Led / Clear-Eyed` | 标签替代创始人的具体经历 | `The founder ran support for a 40-person ecommerce brand.` |
-| `purpose-built / native workflow` | 常用但信息量低 | 写清产品嵌入哪个工作界面、完成哪一步 |
-| `seamless / robust / end-to-end` | 没有说明实际体验或覆盖范围 | 写步骤、耗时、覆盖范围或异常处理 |
-| `the operating system for X` | 把远期愿景冒充当前定位 | 先说当前产品；有证据时再谈扩张方向 |
-| `reimagine / revolutionize / redefine X` | 口号，没有客户结果 | 写客户现在能完成什么新动作 |
-| `best-in-class / world-class / uniquely positioned` | 无来源最高级 | 给可比较的指标、客户行为或机制 |
-| `platform / ecosystem / flywheel` | 可能不存在多边平台、生态或自增强机制 | 写实际参与方、资金流和复购/网络机制 |
+| `human gate / quality gate` | 把简单确认说成安全闸门，显得保守又技术 | `Agents review and send with one click.` |
+| `controlled automation with strict guardrails` | 听起来像在防出事，没讲清带来的业务收益 | `AI handles the drafting; the team stays in control of customer replies.` |
+| `zero-edit acceptance` | 自造指标名，不像人话 | `Agents sent 38% of AI drafts as-is.` |
+| `traction with disciplined claims` | 在表演谨慎，不如直接亮信号和下一步 | 直接给早期信号，接着说下一步怎么放大 |
+| `open business case / not yet proven` | 消极防御，像在自我否定 | `Next milestone: convert pilots to paid plans and expand across categories.` |
+| `purpose-built / seamless / robust / end-to-end` | 虚词，没讲清具体价值 | 直接写帮客户省了多少步骤、接住了什么业务 |
+| `the operating system for X` | 空大口号 | 先说眼前切口，再顺着逻辑讲清楚能长成多大的盘子 |
 
-### 常见中式英译
+### 可以自然使用的投资与商业指标
+`ARR / MRR / retention / NRR / gross margin / CAC / payback / GMV / take rate / cohort` 在投资人语境下直接用，口径清楚、不混淆即可（例如 `bookings` 与 `revenue` 分开、`GMV` 与平台收入分开，早期不硬凑假精确数字）。
 
-- `赋能`：多数直接重写主谓宾，不机械译成 `empower`。
-- `落地`：按实际含义写 `launch / deploy / put into use / complete the first paid pilot`。
-- `闭环`：写清从哪一步回到哪一步；没有循环就不写 `closed loop`。
-- `全链路 / 端到端`：列出起点、终点和中间责任，不用 `end-to-end` 遮过去。
-- `验证`：区分 `interest / usage / retention / paid demand / reproducible results`，不是一个 `validate` 包打天下。
-- `护城河`：正文先写 `defensibility` 的具体来源，如授权数据、切换成本、网络效应、渠道或监管资质；只有机制成立才下结论。
+---
 
-### GTM 页面与证据页面的披露分工
+## 五、信息分配：机会占主角，边界不抢戏
 
-官网、GitHub 首页和 GTM README 先讲愿景、目标用户价值、产品行动与采用理由，不用风险提示组成首屏。详细限制进入合同、能力文档或证据页；营销页保留准确链接。合成样例用「离线合成样例」等中性标签，不追加连续否定句。具体结构见 [GTM 营销材料细则](gtm.md)。
+- **主叙事（80%+ 篇幅）**：讲清为什么现在是个好机会、用户为什么需要、产品怎么把事做成、商业模式怎么赚钱、跑通后能长多大。
+- **阶段边界与口径（轻量点到为止）**：放在图注、来源行或一句自然过渡里，**最多出现一次**，绝不跨标题、要点、正文、备注反复念叨「尚未证明 / 存在风险 / 有门禁限制」。
+- **把“缺失清单”变成“增长路线图”**：不要堆一整段「定价未知 / 留存未知 / 市场未验证」，直接写成正面的推进动作：「接下来三个月，聚焦跑通付费定价、追踪首期客户续费，并把这一套打法复制到相邻品类。」
 
-### 证据模块的限制只说一次，下一步必须具体
+---
 
-每个证据模块最多保留一处最重要的限制，放在图注、来源行或一条正文中；讲者备注补充追问，不在标题、要点、备注里反复罗列同一张“尚未证明”清单。产品机制与证据限制分开：`human approval` 是工作流，写一次即可，不要再在两条要点和备注里重复 `not autonomous`。
+## 六、示例：同一组事实，如何从“审计保守腔”改成“自然商业表达”
 
-限制之后写下一步验证动作：`Next, measure resolution time, renewal, and willingness to pay.` 不要只写 `More research is needed`，也不要为了显得谨慎而删掉已经成立的早期信号。
+**已知事实**：面向 Shopify 商家的客服助手，能读取店铺政策和订单直接生成回复草稿，客服点确认发出。6 家内测店铺用了 4 周，处理了 1,200 张工单，38% 的草稿客服一字未改直接发出。下一步准备测试付费定价、追踪响应时长和续费情况。
 
-**不用缺失清单凑页。** 页面要点不能只写 `Pricing is not known / Retention is not known / No data was supplied`。把它改成正面页面角色，例如 `Next, prove retention and willingness to pay`，要点写测试定价、追踪续费、建立自下而上市场模型、实测替代方案等具体动作。用户固定页数时，优先重排公司定义、产品机制、traction、团队、下一验证等页面角色；只有用户明确要审计缺口时才集中列 `not known / not supplied`。
+**之前太技术、太保守的写法**：
+> 本系统采用受控自动化与人工门禁（Human Gate）机制，在 6 家测试店铺的 1,200 张工单中实现了 38% 的零修改通过率（Zero-Edit Acceptance）。需要说明的是，该数据仅反映草稿通过情况，尚未验证工单解决时长、CSAT、成本节省、客户留存或付费意愿，不构成商业化承诺。
 
-### 派生数字保持原始精度
+问题：满屏工程与风控词（`受控自动化`、`人工门禁`、`零修改通过率`），后面连续四个否定把听众的热情全浇灭了。
 
-- 原材料写 `38% of 1,200`，若不知道 38% 是精确值还是四舍五入，不反推 `456 drafts`。
-- `about 0.5` 不派生成 `exactly 87.5%` 的确定结果；可写 `roughly 87.5%`，并把计算口径放进备注。
-- 月度、当周、累计和 cohort 数据不混算转化率或增长率；不同口径宁可分区，也不画在同一图里制造比较。
-- 示例、目标、内部日志、客户自述和第三方数据用不同标签，不只靠字号大小区分。
+**优化后的自然中文业务表达**：
+> **让电商客服从“逐字手打”变成“一键确认”，38% 的日常回复已经可以直接发出。**
+>
+> 旺季一到，中小跨境店铺最怕的不是没单，而是客服回不过来、眼睁睁看着询单流失。我们的助手直接连上店铺政策和订单记录，把回复草稿备好，客服看一眼点发送就行——既保住了服务温度，也把响应速度拉了起来。
+>
+> 上线内测 4 周，6 家 Shopify 店铺已经用它处理了 1,200 张真实工单，其中 38% 的草稿客服一字未改就直接发给了买家。这说明在高频售前售后场景里，产品已经能实打实替团队分担掉近四成的重复写作。接下来，我们会重点验证它对整体响应提速和转化率的拉动，并启动首批付费订阅；一旦在 Shopify 跑通，这套能力可以顺着订单和售后数据往退换货挽单、复购触达延伸，空间会大得多。
+>
+> *口径注：数据来自 6 家内测店铺 4 周 1,200 张工单，付费转化与留存为下一阶段目标。*
 
-## 四、完整示例：同一证据，中英文都不夸大
+**优化后的自然英文表达**：
+> **38% of AI-drafted support replies already go out without a single edit.**
+>
+> During peak sales, small Shopify brands lose orders simply because support teams can’t reply fast enough. Our assistant pulls each store’s policies and order history to draft ready-to-send replies—the agent reviews and clicks send, keeping the brand voice intact while cutting out repetitive typing.
+>
+> Across 6 beta stores and 1,200 live tickets over four weeks, agents sent 38% of drafts as-is. Next, we’re measuring response-time gains and rolling out paid plans. From there, the same order and policy context unlocks proactive returns recovery and repeat-purchase messaging—turning support from a cost center into a revenue lever.
+>
+> *Note: 4-week beta across 6 Shopify stores (1,200 tickets); paid conversion and retention are the next milestone.*
 
-**已知事实**：Shopify 客服收件箱读取店铺政策与订单数据，生成回复草稿；客服审核每封回复后才发送。6 家 beta 商店使用 4 周，共 1,200 张工单，38% 草稿无需修改即通过审核。尚无解决时长、CSAT、成本、留存或收入证据。
+---
 
-**不够好的英文**：
+## 七、交付前回读
 
-> 38% Zero-Edit Acceptance: AI Support Drafts Clear the Human Bar
-> Controlled automation. Native workflow. Traction with disciplined claims.
-
-问题：自造术语、表演严谨、主语消失；没有说清谁在审核，也没有自然的下一步。
-
-**推荐英文页**：
-
-- **Title**: `Agents accepted 38% of drafts without edits`
-- **Subhead**: `Six Shopify beta stores | Four weeks | 1,200 tickets`
-- **Product context**: `AI drafts replies from each store’s policies and order data. A support agent approves every reply before it is sent.`
-- **Evidence note**: `This measures draft acceptance—not resolution time, CSAT, cost savings, retention, or revenue.`
-- **Next proof**: `Next, measure edit rates, resolution time, renewal, and willingness to pay.`
-- **Speaker note**: `We started with drafting, not autonomous support. Agents still approve every reply. Over four weeks, six stores used the inbox across 1,200 tickets, and 38% of drafts passed without edits. That is an early signal of useful drafts. The next test is whether the product also improves resolution time and earns renewals.`
-
-**推荐中文页**：
-
-- **标题**：`客服无需修改就通过了 38% 的 AI 草稿`
-- **口径**：`6 家 Shopify beta 商店｜4 周｜1,200 张工单`
-- **产品说明**：`系统读取店铺政策和订单数据，生成回复；客服审核后才发送。`
-- **证据边界**：`该指标只说明草稿通过情况，尚不能证明解决更快、成本更低或客户愿意续费。`
-- **下一验证**：`继续测量草稿修改率、解决时长、续费和付费意愿。`
-
-图文分工：标题只主张草稿接受这一件事；主图展示 38% 及 1,200 的分母，辅助模块讲产品流程与下一步，不把另外 62% 擅自命名成“全部需修改”或“全部 rejected”。
-
-## 五、交付前回读
-
-- [ ] 每个关键句的主体、动作和业务对象清楚；没有为了直白而改掉专业术语。
-- [ ] 英文标题是事实或判断，不是标签拼接；正文没有自造“VC 术语”。
-- [ ] 实际、推算、目标和限制分开；派生数字没有假精度。
-- [ ] 同一限制没有跨标题、要点、图注和备注反复复读。
-- [ ] 每个早期证据后面有下一验证，而不是一句空泛的 `more research is needed`。
-- [ ] 中文和英文版本传达同一证据强度，不是英文版更夸张、中文版更保守。
+- [ ] 读出声来是不是像真人在自然聊业务，而不是 AI 总结、公文或技术文档？
+- [ ] 用户价值（省事/提效/赚钱/新体验）和投资人关心的点（窗口/商业逻辑/复利/未来空间）是否清楚？
+- [ ] 有没有因为过度保守而反复出现 `gate`、门禁、风控拦截、免责声明或一连串“不能证明”？
+- [ ] 事实依然诚实可查（没编造收入或假精度），同时把机会和未来可能性讲得有吸引力？
