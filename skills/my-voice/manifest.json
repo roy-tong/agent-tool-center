@@ -1,9 +1,9 @@
 {
   "schema": "my-voice.modules/1",
-  "version": "2.11.0",
+  "version": "2.13.0",
   "modules": {
     "voice_profile": {
-      "version": "1.4.0",
+      "version": "1.6.0",
       "entry": "modules/voice-profile/SKILL.md",
       "inputs": [
         "user_feedback",
@@ -21,7 +21,7 @@
       ]
     },
     "writing_engine": {
-      "version": "1.4.0",
+      "version": "1.6.0",
       "entry": "modules/professional-writing/SKILL.md",
       "inputs": [
         "task",
