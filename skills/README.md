@@ -9,6 +9,7 @@
 | `folovo` | `../../01-商业项目/ovo family/Folovo/skills/folovo/` |
 | `deck-humanizer` | 本目录 `deck-humanizer/`（实体） |
 | `my-taste` | 本目录 `my-taste/`（实体） |
+| `product-ux-ui` | 本目录 `product-ux-ui/`（实体） |
 | `shuorenhua` | 本目录 `shuorenhua/`（实体） |
 
 ## 安装到 agent
