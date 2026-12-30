@@ -1,9 +1,9 @@
 {
   "schema": "my-voice.modules/1",
-  "version": "2.13.0",
+  "version": "3.1.0",
   "modules": {
     "voice_profile": {
-      "version": "1.6.0",
+      "version": "2.1.0",
       "entry": "modules/voice-profile/SKILL.md",
       "inputs": [
         "user_feedback",
@@ -16,12 +16,13 @@
         "calibration_boundary"
       ],
       "references": [
+        "references/anti-ai-translation-repetition.md",
         "references/voice-calibration.md",
         "references/essay-style-anchor.md"
       ]
     },
     "writing_engine": {
-      "version": "1.6.0",
+      "version": "2.1.0",
       "entry": "modules/professional-writing/SKILL.md",
       "inputs": [
         "task",
@@ -37,7 +38,11 @@
       "dependencies": [
         "voice_profile"
       ],
+      "executables": [
+        "scripts/check_my_voice.py"
+      ],
       "references": [
+        "references/anti-ai-translation-repetition.md",
         "references/business-language.md",
         "references/creator-techniques.md",
         "references/essay-style-anchor.md",

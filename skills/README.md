@@ -8,7 +8,8 @@
 | `iread` | `../03-场景解决方案/iRead/代码仓库/iRead/skills/iread/` |
 | `folovo` | `../../01-商业项目/ovo family/Folovo/skills/folovo/` |
 | `deck-humanizer` | 本目录 `deck-humanizer/`（实体） |
-| `my-taste` | 本目录 `my-taste/`（实体） |
+| `my-voice` | 本目录 `my-voice/`（实体：个人语言风格、去 AI 味、去机翻翻译腔、去重复与表达审稿系统） |
+| `my-taste` | 本目录 `my-taste/`（实体：商业演示创意方向、色彩排版与视觉验收系统） |
 | `product-ux-ui` | 本目录 `product-ux-ui/`（实体） |
 | `shuorenhua` | 本目录 `shuorenhua/`（实体） |
 
