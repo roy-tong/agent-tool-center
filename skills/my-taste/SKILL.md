@@ -1,9 +1,11 @@
 ---
 name: my-taste
-description: Use when writing or rewriting Chinese or English GTM and marketing content, websites, landing pages, GitHub READMEs, reports, PPT/deck content, business BPs, investor pitch decks, founder pitches, fundraising narratives, or technology content for Roy Tong; for “按我的风格写”、产品愿景、目标用户价值、营销获客、业务语言表达、去机翻、去 AI 味、PPT 大纲、融资 BP、VC pitch、Slidev、Presenton、slide copy、Web 原生商业演示设计（HTML-first deck、创意方向、视觉参考、原型先行、艺术指导、场景分镜、共享元素、图表语法、设计 token、叙事模式、认知原则、动效、视觉验收）和 bilingual business writing。明确要求模仿某位作者、批量审计或只做大规模 deck 去味时使用对应专项 skill。
+description: Use when designing or producing commercial decks, PPT/HTML-first presentations, investor pitch decks, business BPs, websites, landing pages, visual art direction, fashion/architectural palettes, charts, storyboards, motion specs, or visual QA for Roy Tong. 纯文本写作、公众号/Blog/小红书/X 内容创作、商务文案润色、去 AI 味、去机翻、去翻译腔与去重复统一加载独立的 `my-voice` skill。
 ---
 
 # my-taste
+
+> **与 `my-voice` 的职责边界（重要）**：文字表达、个人语气、公众号/小红书/Blog/X 写作、中英文商务文案润色、**去 AI 味、去机翻、去翻译腔、去跨段重复**已独立拆出并由 **`my-voice`**（`~/.agents/skills/my-voice`，含 `scripts/check_my_voice.py` 静态体检器）作为唯一正本维护。凡涉及文案生成或改稿，必须优先加载 `my-voice`；本 skill（`my-taste`）专注商业演示与网页的创意方向、色彩版式、图表分镜、动效与视觉验收。
 
 ## 模块化入口
 
