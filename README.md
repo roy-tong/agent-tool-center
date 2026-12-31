@@ -103,8 +103,9 @@ SURE 不再单列：它已并入 [Askovo](https://github.com/roy-tong/Askovo)（
 
 | 端 | 接入方式 |
 |---|---|
-| Claude Code / ZCode 等 | `ln -s $TC/skills/<name> ~/.agents/skills/<name>`（或各端等价 skill 目录） |
-| codex | `ln -s $TC/skills/<name> ~/.codex/skills/<name>`；skill 目录内如果引用了绝对路径，克隆后按需改指 |
+| macOS / Linux 开发态 | `python3 scripts/sync_skills.py --target-dir ~/.agents/skills --mode auto`（优先目录软链；无软链权限自动回退复制），或沿用 `ln -s $TC/skills/<name> ~/.agents/skills/<name>` |
+| Windows / Docker / Fork / 跨盘环境 | `python scripts/sync_skills.py --target-dir %USERPROFILE%\.agents\skills --mode copy`（无需管理员软链权限；同盘场景可用 `--mode hardlink`）。`--target-dir` 可重复传入，一次同步 `~/.agents/skills` 与 `~/.codex/skills` |
+| 一致性自检（只读） | `python3 scripts/sync_skills.py --target-dir ~/.agents/skills --check`：逐文件 SHA-256 比对正本与挂载端，软链与受管副本同样校验；清单仅校验用 `--verify-manifest` |
 | dsh / 自建 harness | 安装组合包 `dsh-plugin/`：`dsh plugin --profile desktop add "$TC/dsh-plugin"`；装好后自动扫描 `skills/` 并注册 4 个 `tc_*` 工具，不必再手动挂符号链接（详见 `dsh-plugin/README.md`） |
 
 本地实际挂载状态（示例）：ZCode 端可见 skill 由各产品仓库/本中心各自安装；旧失效链接逐步收敛到本中心或产品仓库。
@@ -112,7 +113,7 @@ dsh 端已安装 `dsh-plugin/` 组合包：自动发现 `skills/`（含独立拆
 
 ## 维护纪律
 
-1. skill 和管线只有这里一份实体；任何端不再复制，只挂链接
+1. skill 和管线只有这里一份实体；默认挂链接。Windows 非管理员、Docker、跨盘或外部 Fork 无法使用符号链接时，只允许通过 `scripts/sync_skills.py` 按 `skill-mounts.json` 生成带 SHA-256 回执的受管副本并定期 `--check` 防漂移，禁止手工拷贝散养副本
 2. 产品仓库内的 skill（Askovo/SURE、iRead、bilibili）以仓库为上游，本中心只做挂载；更新走仓库发版后重新挂载/刷新
 3. 新工具先落 `01-单环节能力/`，验证稳定后再决定是否独立成 GitHub 仓库
 

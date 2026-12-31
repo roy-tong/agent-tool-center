@@ -35,6 +35,10 @@ jobs:
         run: |
           python3 -m unittest discover -s registry/tests -v
           python3 -m pytest -q registry/tests
+      - name: Test cross-platform skill sync script
+        run: |
+          python3 -m unittest discover -s tests -v
+          python3 scripts/sync_skills.py --verify-manifest
       - name: Verify skill manifest versions
         run: |
           python3 - <<'PY'
