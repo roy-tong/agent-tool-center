@@ -16,11 +16,14 @@
 ## 安装到 agent
 
 ```bash
-# 用户级 skill 目录（Kimi / Claude Code / 其他通用目录）
-ln -s "<真实位置>" ~/.agents/skills/<name>
+# 推荐：声明式挂载（skill-mounts.json 清单；Windows/Docker 用 --mode copy，POSIX 用 --mode auto）
+python3 ../scripts/sync_skills.py --target-dir ~/.agents/skills --mode auto
+python3 ../scripts/sync_skills.py --target-dir ~/.codex/skills --mode auto
+# 只读自检（SHA-256 逐文件比对）：
+python3 ../scripts/sync_skills.py --target-dir ~/.agents/skills --check
 
-# Codex
-ln -s "<真实位置>" ~/.codex/skills/<name>
+# 或手动挂单个链接（POSIX）：
+ln -s "<真实位置>" ~/.agents/skills/<name>
 
 # DSH
 dsh plugin --profile desktop add "$TC/dsh-plugin"

@@ -1,0 +1,12 @@
+{
+  "format": "skill-mounts-v1",
+  "description": "First-party canonical skills owned by agent-tool-center. Paths are repo-relative so clones on macOS, Windows and Linux resolve identically.",
+  "skills": [
+    {"name": "b2b-account-mapping", "source": "skills/b2b-account-mapping"},
+    {"name": "expert-review-outreach", "source": "skills/expert-review-outreach"},
+    {"name": "my-taste", "source": "skills/my-taste"},
+    {"name": "my-voice", "source": "skills/my-voice"},
+    {"name": "product-ux-ui", "source": "skills/product-ux-ui"},
+    {"name": "warm-email-outreach", "source": "skills/warm-email-outreach"}
+  ]
+}
