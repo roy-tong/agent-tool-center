@@ -92,6 +92,28 @@ class VoiceManifestTest(unittest.TestCase):
             ):
                 self.assertIn(required, text, f"{rel} missing operational redline {required}")
 
+    def test_standalone_entries_keep_module_roles_and_script_paths(self):
+        manifest = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))
+        profile_spec = manifest["modules"]["voice_profile"]
+        writing_spec = manifest["modules"]["writing_engine"]
+        profile = (ROOT / profile_spec["entry"]).read_text(encoding="utf-8")
+        writing = (ROOT / writing_spec["entry"]).read_text(encoding="utf-8")
+        for token in profile_spec["outputs"]:
+            self.assertIn(token, profile)
+        for token in writing_spec["outputs"]:
+            self.assertIn(token, writing)
+        self.assertNotEqual(profile.split("---", 2)[-1].strip(), writing.split("---", 2)[-1].strip())
+        for token in (
+            "值得注意的是", "综上所述", "赋能", "抓手", "闭环",
+            "时间账", "教育账", "这笔账", "不是…而是",
+        ):
+            self.assertIn(token, writing, f"standalone writing_engine missing {token}")
+        for rel in ("SKILL.md", profile_spec["entry"], writing_spec["entry"]):
+            text = (ROOT / rel).read_text(encoding="utf-8")
+            self.assertNotIn("../../scripts/check_my_voice.py", text)
+            self.assertNotIn("/Users/", text)
+            self.assertIn("python3 scripts/check_my_voice.py", text)
+
 
 class CheckMyVoiceScriptTest(unittest.TestCase):
     @classmethod

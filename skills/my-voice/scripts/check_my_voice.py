@@ -12,6 +12,7 @@ import html as html_mod
 import json
 import re
 import sys
+import unicodedata
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
@@ -31,7 +32,7 @@ class Issue:
 # ---------------------------------------------------------------------------
 
 TRANSLATIONESE_PATTERNS: Sequence[Tuple[str, str, str]] = (
-    (r"有多相反", "ERROR", "硬机翻直译（how opposite）：中文不说“有多相反”，改用“差得有多远 / 有多么不同 / 完全不是一回事”"),
+    (r"有多相反", "ERROR", "说清两边具体怎么做，别把程度词逐字译回来。"),
     (r"是多么的?[^，。！？\n]{1,8}", "WARN", "欧化感叹/程度从句（how X it is）：改为地道动补短句"),
     (r"从一边(?:换|跳|走|转)到另一边", "ERROR", "硬机翻空间指代（from one side to the other）：直接写具体行业/公司切换（如“从软件跳到硬件”）"),
     (r"(?:一堆|多个)?智能体终端", "ERROR", "生硬汉化伪术语（agent terminals）：改为日常真词“AI 窗口 / 黑框命令行”或直接用 Agent"),
@@ -39,7 +40,7 @@ TRANSLATIONESE_PATTERNS: Sequence[Tuple[str, str, str]] = (
     (r"受控自动化(?:框架|机制)?", "ERROR", "硬译工程词（controlled automation）：直接写具体人机配合动作（如“AI 备好草稿，人看一眼点发送”）"),
     (r"零修改通过率", "ERROR", "自造机翻指标（zero-edit acceptance）：直接写“多少比例的草稿一字未改直接发出”"),
     (r"批下来的范围", "ERROR", "拙劣直译（approved scope）：直接用准确日常词“权限设计 / 审批权限”"),
-    (r"直接盖过去", "ERROR", "生造伪白话动补（covered over）：改为“顺手解决了 / 一口吞掉了 / 淘汰了”"),
+    (r"直接盖过去", "ERROR", "明确谁做了什么。若模型已经能做某项工作，写出那项工作。"),
     (r"一起晃松了|把[^，。！？\n]{1,12}晃松了", "ERROR", "生造伪白话动补（shook loose）：改为“把……全打破了 / 动摇了”"),
     (r"刚好满载", "WARN", "工程直译词（hits full capacity）：日常表达改为有体感的人话（如“就已经炸了 / 彻底转不动了”）"),
     (r"被我重复算了", "ERROR", "西式被动句（was double-counted by me）：改为主动自然句，且严禁硬拗算账谜语"),
@@ -88,7 +89,9 @@ CONTRIVED_METAPHOR_PATTERNS: Sequence[Tuple[str, str, str]] = (
     (r"顺势托举|托举(?:孩子|普通人|个体|学生)", "ERROR", "公众号造作鸡汤词（“顺势托举/托举”）：改为平实日常动作（如“帮一把 / 找个好老师”）"),
     (r"(?:端|给|喂|塞)得太满", "ERROR", "公众号造作比喻（“端得太满/给得太满”）：直接写具体分寸（如“别把答案全塞给他 / 别规定每周交十个问题”）"),
     (r"硬骨头", "ERROR", "公众号高频套话比喻（“硬骨头”）：改回具体卡在哪件难事上的平实口语"),
-    (r"(?:AI\s*)?兜底执行", "ERROR", "互联网黑话套词（“AI 兜底执行”）：直接写具体分工动作（如“让 AI 分头去画图、算钱”）"),
+    (r"(?:AI\s*)?兜底执行", "ERROR", "写明哪件事交给 AI，哪件事还要人决定。"),
+    (r"(?:把|将)[^。！？\n]{0,22}(?:灵感|发现|观察|好奇心|洞察|思考|火花|想法)[^。！？\n]{0,8}喂给(?:了)?\s*(?:大模型|AI|模型)", "WARN", "把比喻还原成动作。想法具体是什么？告诉 AI 后，哪一步跟着变了？"),
+    (r"(?:大脑|脑子|人脑).{0,6}(?:扩容|打补丁|系统更新|装插件)|(?:扩容|打补丁).{0,8}(?:人脑|脑子|大脑)", "WARN", "别替模型和人硬凑一组工程比喻。写人读到哪一步跟不上了。"),
     (r"顺风顺水的活(?:儿)?", "ERROR", "公众号套话（“顺风顺水的活”）：直接写具体是什么容易做的事"),
     (r"轰轰烈烈", "WARN", "浮夸成语腔（“轰轰烈烈”）：日常平实叙事少用夸张四字词，改写具体动作与结果"),
     (r"查漏补缺", "WARN", "教辅/公文四字套词（“查漏补缺”）：改写为具体动作（如“看看哪儿没弄懂”）"),
@@ -105,7 +108,7 @@ FAUX_COLLOQUIAL_PATTERNS: Sequence[Tuple[str, str, str]] = (
 DAILY_FORBIDDEN_DISCLAIMER_PATTERNS: Sequence[Tuple[str, str, str]] = (
     (r"[（(][^）)\n]{0,45}(?:实证来检验|假设算例|实测均值|具体行业实测|样本局限|不构成商业|仅供参考)[^）)\n]{0,30}[）)]", "ERROR", "大众文章正文夹带学术/合规免责括号：严重打断阅读！删掉括号，算例在句中用“假设”二字即可"),
     (r"还远不足以宣布|不能全部归因于|体现的是相关关系[，,]?还不能", "WARN", "大众文章出现论文审稿人找补腔：用平实一句话带过事实边界，不要写审稿免责段"),
-    (r"老实去医院查[，,]?不能硬撑|请及时就医", "ERROR", "AI 安全对齐爹味叮嘱：面向成年读者删掉多余健康说教"),
+    (r"老实去医院查[，,]?不能硬撑", "HINT", "确认这句是否属于作者原话。保留必要的安全信息，避免擅自替作者加一句说教。"),
 )
 
 WORK_GATE_PATTERNS: Sequence[Tuple[str, str, str]] = (
@@ -152,13 +155,19 @@ REFERENCE_SECTION_HEADERS = (
 # ---------------------------------------------------------------------------
 
 def _strip_html_if_needed(raw: str) -> str:
-    if "<section" in raw or "<p" in raw or "<div" in raw or "<article" in raw:
+    if re.search(r"<(?:section|p|div|article|figure|figcaption|sup|h[1-6]|svg|img|strong|li|script|style)\b", raw, re.I):
+        raw = re.sub(r"<!--.*?-->", "", raw, flags=re.S)
         text = re.sub(r"<script\b[^>]*>.*?</script>", "", raw, flags=re.S | re.I)
         text = re.sub(r"<style\b[^>]*>.*?</style>", "", text, flags=re.S | re.I)
-        text = re.sub(r"<svg\b[^>]*>.*?</svg>", "", text, flags=re.S | re.I)
+        # Keep visible SVG labels and image descriptions. Never scan embedded image bytes.
+        text = re.sub(r"""<img\b[^>]*?\balt\s*=\s*(["'])(.*?)\1[^>]*>""",
+                      lambda m: "\n\n图注 " + m[2] + "\n\n" if m[2] else "", text, flags=re.I|re.S)
+        text = re.sub(r"<figcaption\b[^>]*>", "\n\n图注 ", text, flags=re.I)
+        text = re.sub(r"<h1\b[^>]*>", "\n\n# ", text, flags=re.I)
+        text = re.sub(r"<h[2-6]\b[^>]*>", "\n\n## ", text, flags=re.I)
         text = re.sub(r"<sup\b[^>]*>(.*?)</sup>", r"〔sup:\1〕", text, flags=re.S | re.I)
         text = re.sub(r"<br\s*/?>", "\n", text, flags=re.I)
-        text = re.sub(r"</(?:p|div|section|article|h[1-6]|li|blockquote)>", "\n\n", text, flags=re.I)
+        text = re.sub(r"</(?:p|div|section|article|h[1-6]|li|blockquote|figcaption|figure|text|svg|tr)>", "\n\n", text, flags=re.I)
         text = re.sub(r"<strong\b[^>]*>(.*?)</strong>", r"**\1**", text, flags=re.S | re.I)
         text = re.sub(r"<[^>]+>", "", text)
         return html_mod.unescape(text)
@@ -173,6 +182,7 @@ def _extract_body_paragraphs(lines: Sequence[str]) -> Tuple[List[Tuple[int, str]
     buf_line = 0
     in_code = False
     ref_start_line = len(lines) + 1
+    in_references = False
 
     for idx, raw_line in enumerate(lines, start=1):
         stripped = raw_line.strip()
@@ -183,15 +193,19 @@ def _extract_body_paragraphs(lines: Sequence[str]) -> Tuple[List[Tuple[int, str]
             continue
         # Detect start of trailing reference section
         heading_clean = re.sub(r"^[#>*\-\s\d.、]+|[：:*]+$", "", stripped)
-        if len(heading_clean) <= 18 and (
-            any(heading_clean == h or heading_clean.startswith(h) for h in REFERENCE_SECTION_HEADERS)
-            or ("参考" in heading_clean and any(k in heading_clean for k in ("来源", "资料", "文献", "说明")))
-        ):
+        if heading_clean in (*REFERENCE_SECTION_HEADERS, "参考来源与数据说明", "参考资料与说明", "参考文献与注释"):
             if buf:
                 paragraphs.append((buf_line, " ".join(buf)))
                 buf = []
-            ref_start_line = idx
-            break
+            ref_start_line = min(ref_start_line, idx)
+            in_references = True
+            # Continue scanning. A reference heading must not hide a later section.
+            buf_line = 0
+            continue
+        if in_references and re.match(r"^(?:\[\d+\]|\d+[.、]|[-*]\s+|https?://)", stripped):
+            continue
+        if stripped:
+            in_references = False
         # Collect metadata blockquotes (备选标题 / 封面 / 渠道) separately so they are audited for banned phrases
         # without polluting body paragraph echo or character counts
         if idx <= 10 and stripped.startswith(">") and any(k in stripped for k in ("渠道", "备选标题", "封面")):
@@ -256,13 +270,13 @@ def _check_title_quality(
                 title_candidates.append((line_no, cand))
 
     seen_titles: set[str] = set()
-    for idx, (line_no, title) in enumerate(title_candidates):
+    for line_no, title in title_candidates:
         if title in seen_titles:
             continue
         seen_titles.add(title)
         clauses = [c.strip() for c in re.split(r"[，,；;：:]", title) if c.strip()]
         substantive_clauses = [c for c in clauses if _char_count(c) >= 5]
-        if idx == 0 and len(substantive_clauses) >= 3:
+        if len(substantive_clauses) >= 3:
             issues.append(Issue(
                 level="WARN",
                 category="title_telegraph_calque",
@@ -296,13 +310,12 @@ def _check_inline_and_phrase_bans(
     is_heading: bool,
     issues: List[Issue],
 ) -> None:
-    no_links = re.sub(r"\[[^\]]+\]\([^)]+\)", "", para)
+    no_links = re.sub(r"(\[[^\]]+\])\([^)]+\)", r"\1", para)
 
     if domain == "daily":
         # 1. Inline academic citation markers like [1], [1,2], 【1】, 〔1〕, [E01], ¹, <sup>
         cite_m = re.findall(
-            r"(?:\[\s*(?:\^|注|来源)?\s*\d{1,2}(?:\s*[-,，、–]\s*\d{1,2})*\s*\]"
-            r"|【\s*\d{1,2}\s*】"
+            r"(?:[\[［【]\s*(?:\^|注|来源)?\s*\d+(?:\s*[-,，、–]\s*\d+)*\s*[\]］】]"
             r"|〔(?:sup:)?[^〕\n]{1,8}〕"
             r"|\[E\d{2,3}\]"
             r"|[（(]\s*(?:注|来源)\s*\d{1,2}\s*[）)]"
@@ -311,7 +324,7 @@ def _check_inline_and_phrase_bans(
             no_links,
             flags=re.I,
         )
-        if cite_m and not is_heading:
+        if cite_m:
             issues.append(Issue(
                 level="ERROR",
                 category="inline_citation_marker",
@@ -352,8 +365,9 @@ def _check_inline_and_phrase_bans(
         if re.search(pat, plain):
             issues.append(Issue(lvl, "ai_second_gen_cliche", line_no, msg, _snippet(plain)))
 
+    financial = re.sub(r"(?:运费|金额|单价|费用|工时|利息|总价|成本|工资)(?:又|重新)?算了两遍", "", plain)
     for pat, lvl, msg in LEDGER_TEMPLATE_PATTERNS:
-        if re.search(pat, plain):
+        if re.search(pat, financial):
             issues.append(Issue(lvl, "ledger_template_cliche", line_no, msg, _snippet(plain)))
     if domain == "daily" and re.search(r"这笔[账帐]", plain):
         issues.append(Issue(
@@ -365,6 +379,8 @@ def _check_inline_and_phrase_bans(
         ))
 
     for pat, lvl, msg in CONTRIVED_METAPHOR_PATTERNS:
+        if pat == "缓冲带" and re.search(r"(?:公路|道路|路边|高速|绿化|河岸|绿地|生态|隔离|防火).{0,8}缓冲带", plain):
+            continue
         if re.search(pat, plain):
             eff_lvl = lvl if domain == "daily" else "WARN"
             issues.append(Issue(eff_lvl, "contrived_wechat_metaphor", line_no, msg, _snippet(plain)))
@@ -494,7 +510,7 @@ def _check_patterns(
                 level="HINT",
                 category="missing_golden_bold",
                 line=0,
-                message="长文未检测到任何粗体金句：公众号/长文建议精选 3–6 句独立成句的核心反差判断加粗（或高亮），方便手机读者抓锚点",
+                message="长文未见加粗。检查正文里是否有值得重读的原句，可原地加粗，无需凑数或另做摘录卡。",
             ))
 
 
@@ -503,10 +519,13 @@ def _normalize_frame(sentence: str) -> str:
     s = re.sub(r"^(?:但|可|而|不过|其实|然而|如今|现在|今天|这几年|最近)+", "", sentence.strip())
     s = re.sub(r"(?:很多人|大家|不少人|大多数人|普通人|外人|人们)", "<CROWD>", s)
     s = re.sub(
-        r"(?:一堆|满屏|十几个|多个|各种)?(?:多智能体工具|智能体终端|AI\s*工具|AI\s*窗口|AI\s*助手|终端窗口|命令行)",
+        r"(?:一堆|满屏的?|十几个|多个|各种)?\s*(?:多智能体工具|多窗口工具|智能体终端|AI\s*工具|AI\s*窗口|AI\s*助手|终端窗口|命令行)",
         "<AITOOL>",
         s,
     )
+    s = re.sub(r"一看见|一看到|看见|面对|看着|望着", "看到", s)
+    s = re.sub(r"心里发毛|打怵|发怵|心里没底", "发怵", s)
+    s = re.sub(r"头一个反应|第一反应|下意识", "第一反应", s)
     s = re.sub(r"[，,、\s“”\"'‘’（）()]", "", s)
     return s
 
@@ -571,10 +590,10 @@ def _check_repetition(paragraphs: Sequence[Tuple[int, str]], issues: List[Issue]
     for p_idx, (ln, para) in enumerate(body_paras):
         for sent in re.split(r"[。！？!?]", para):
             sent = sent.strip()
-            if _char_count(sent) < 10:
+            if _char_count(sent) < 8:
                 continue
             cjk, grams = _content_ngrams(sent, n=4)
-            if len(grams) >= 4:
+            if len(grams) >= 4 or ("器" in cjk and "众" in cjk and len(grams) >= 3):
                 sent_records.append((p_idx, ln, sent, cjk, grams))
 
     reported_pairs: set[Tuple[int, int]] = set()
@@ -587,6 +606,14 @@ def _check_repetition(paragraphs: Sequence[Tuple[int, str]], issues: List[Issue]
             shared = g_i & g_j
             if len(shared) < 2:
                 continue
+            # CJK-only features lose quantities. A measured change deserves to stay.
+            units = r"\d+(?:\.\d+)?\s*(?:%|％|元|人|张|件|秒|分(?:钟)?|小时|天|台|份|次|单|个|万|亿)"
+            values_i, values_j = (re.findall(units, s) for s in (s_i, s_j))
+            if values_i and values_j and values_i != values_j:
+                # Different measurements may be a useful comparison. Changing a
+                # window count should not excuse repeating a whole reaction.
+                if "发怵" not in cjk_i or "发怵" not in cjk_j:
+                    continue
             spans, max_span_len, touches_slot = _shared_span_stats(cjk_i, cjk_j, shared, n=4)
             # Ignore a single short literal topic-noun phrase (<=9 chars, no synonym-slot frame, <42% of shorter sentence)
             shorter_cjk = max(1, min(len(cjk_i), len(cjk_j)))
@@ -605,9 +632,9 @@ def _check_repetition(paragraphs: Sequence[Tuple[int, str]], issues: List[Issue]
                     category="cross_paragraph_sentence_echo",
                     line=ln_j,
                     message=(
-                        f"跨段表达/句架重复（与第 {ln_i} 行高度撞车，相隔 {para_gap} 段）："
+                        f"对读第 {ln_i}、{ln_j} 行。"
                         f"L{ln_i}「{_snippet(s_i, 36)}」 vs L{ln_j}「{_snippet(s_j, 36)}」。"
-                        f"同一切入画面或论点只准出场一次，请删并其中一处"
+                        f"后句若只复述前面的判断就删掉。保留新动作、证据或结论。"
                     ),
                     snippet=_snippet(s_j),
                 ))
@@ -671,10 +698,224 @@ def _check_repetition(paragraphs: Sequence[Tuple[int, str]], issues: List[Issue]
 # Public API & CLI Entrypoint
 # ---------------------------------------------------------------------------
 
+def _check_reader_editing(lines: Sequence[Tuple[int, str]], issues: List[Issue],
+                          credits: Sequence[Tuple[str, str]]) -> None:
+    """Review cues, not assertions about the author's intent or factual accuracy."""
+    plain = [(ln, _clean_plain(p).strip()) for ln, p in lines]
+    for account, title in credits:
+        # A mention anywhere in a bibliography does not establish which title belongs to whom.
+        pair = re.compile(re.escape(account) + r'[」”】]?\s*(?:公众号)?\s*(?:的|在|发表的|[·｜:：])?\s*《'
+                          + re.escape(title) + '》')
+        if not any(pair.search(p) for _, p in plain):
+            issues.append(Issue("ERROR", "missing_article_credit", 0,
+                                f"请核对署名，未找到「{account}」与《{title}》的对应关系。"))
+
+    for ln, p in plain:
+        def report(level: str, category: str, message: str) -> None:
+            issues.append(Issue(level, category, ln, message, _snippet(p)))
+
+        if re.search(r"(?:^|\s|[✦★])(?:金句高亮|金句摘录|高亮金句|本节金句|金句卡)(?:\s|[·｜:：]|$)", p):
+            report("ERROR", "detached_highlight", "去掉金句标签与重复摘录，直接在正文原句上加粗。")
+        if re.search(r"(?:牌桌备忘|管理落地速查|[一二三四五六七八九十\d]+维边界表|生存[一二三四五六七八九十\d]+律)", p):
+            report("WARN", "summary_insert", "这块速查表是否重复了上文？随笔里只保留新信息，独立清单另行处理。")
+        if re.search(r"[（(][^）)]{8,}(?:均?受其启发|均?出自该文|引自该文|引用自|参考了|引用了)[^）)]*[）)]", p):
+            report("WARN", "credit_explanation", "保留公众号名和篇名，把逐段借用说明移到编辑资料。")
+        if re.search(r"(?:^|\s|、)(?:图[注说片]?\s*\d*|插图|配图|封面)\s*[.·：:｜| 、]|[（(]定制编辑部", p):
+            abstractions = set(re.findall(r"底座|牌桌|吹泡泡|海军|陆军|条条|裂痕|沉默长高|重资产|经营归因|长周期|短周期|收权|周期考核|全链路", p))
+            if len(abstractions) >= 2 or "定制编辑部" in p:
+                report("WARN", "caption_abstraction", "遮住正文再读图注。能说清谁在做什么吗？删去制作标签和需要猜的比喻。")
+        if re.search(r"(?:^|[。！？])换(?:成|作)?我[，,]我也(?:挺|很|特别)?(?:喜欢|愿意|认同|同意)[。！]?(?:$|\s)", p):
+            report("WARN", "empty_reaction", "先试删这句附和。若没有新判断，直接进入作者要问的问题。")
+        if re.search(r"我更想知道[，,]", p):
+            report("HINT", "spoken_cadence", "朗读后半句。引出具体追问时，作者亲改用过“我更想知道的是，……”。")
+        if re.search(r"条件(?:好|宽裕)[，,]可以多(?:挑|选|看)几个[。，]", p):
+            report("HINT", "missing_object", "让没看过上文的读者试读。挑几个什么？这条建议是否回答了家长的选择？")
+        if re.search(r"(?:当然|显然|自然).{0,16}(?:看不出|不能说明|不能证明|说明不了).{0,45}我只(?:是|想)觉得", p):
+            report("HINT", "unsupported_pivot", "前句否定了证据的解释力，下一句又凭感觉转向建议。试删掉这项研究，看建议本身有没有依据。")
+        if (re.match(r"^(?:比方说|举个例子|假设|比如说|打个比方)", p) and _char_count(p) >= 160
+                and len(re.findall(r"[。？！]", p)) >= 5):
+            report("HINT", "long_example", "把例子缩成两句话试读。它支持哪个判断？若要再讲一个故事才能接回主题，先删支线。")
+
+        # Repetition inside one paragraph is outside the cross-paragraph comparison.
+        seen = set()
+        for sentence in re.split(r"[。！？!?]", p):
+            key = re.sub(r"[\s，,、]", "", sentence)
+            if len(key) >= 9 and key in seen:
+                report("WARN", "within_paragraph_echo", "同一段重复了完整句子。保留信息更清楚的一处。")
+                break
+            seen.add(key)
+
+    # Do not automatically rewrite a transition. Show the two passages for comparison.
+    section_start = 0
+    for i, (ln, p) in enumerate(plain):
+        if re.match(r"^(?:#{1,6}\s+|[一二三四五六七八九十]+、)", lines[i][1]):
+            section_start = i + 1
+            continue
+        pivot = re.search(r"(?:^|[。！？]\s*)(?:不过|可是|但是|所以|因此|说到底)[，,]?"
+                          r"[^。！？]{0,45}(?:考试|考核|每周交|交作业|打分|提满|规定.{0,8}问题)", p)
+        if pivot:
+            prior = " ".join(s for _, s in plain[max(section_start, i-3):i]) + p[:pivot.start()]
+            if re.search(r"并行|同时(?:管|惦记|开|做)|分头|多线", prior) and not re.search(
+                    r"考核|考试|作业|打分|评判|衡量|考察|评估", prior):
+                issues.append(Issue("HINT", "topic_shift", ln,
+                                    "前面谈分工或并行，这里转到考核。两者有什么关系？若只为结尾的笑话，考虑挪段或删除。",
+                                    _snippet(prior[-36:], 36) + " → " + _snippet(p[pivot.start():].lstrip("。！？ "), 42)))
+        if not re.search(r"发散(?:性)?思维|ADHD|注意缺陷|多动症", p, re.I):
+            continue
+        prior = plain[max(section_start,i-9):i]
+        for j, (start, paragraph) in enumerate(prior):
+            if not re.match(r"(?:比方说|举个例子|假设|比如说|打个比方)", paragraph):
+                continue
+            setup = "".join(s for _, s in prior[j:])
+            if (_char_count(setup) >= 95 and re.search(r"走神|分心|坐不住", setup)
+                    and not re.search(r"发散|ADHD|注意缺陷|多动症", setup, re.I)):
+                issues.append(Issue("HINT", "example_to_claim", ln,
+                                    f"从第 {start} 行铺垫到这里才提出判断。例子能说明哪件事？不要把一次分心推成诊断或能力优势。",
+                                    _snippet(paragraph, 36) + " → " + _snippet(p, 42)))
+                break
+
+
+def _comparison_text(value: str) -> str:
+    """Ignore emphasis, full-width typography and spaces, not words or numbers."""
+    value = unicodedata.normalize("NFKC", _clean_plain(value))
+    value = re.sub(r"(?<!\d)[.,]|[.,](?!\d)", "", value)
+    return re.sub(r"[\s，。！？、；：!?;:「」“”\"'‘’…—]", "", value)
+
+
+def _apply_edits(paragraphs, meta_lines, edits, issues):
+    """Author corrections apply to this draft. Never save them as global preferences."""
+    if not isinstance(edits, dict) or set(edits) - {"keep", "drop", "replace"}:
+        raise ValueError("改稿记录应为仅含 keep、drop、replace 的 JSON 对象")
+    keep, drop, changes = edits.get("keep", []), edits.get("drop", []), edits.get("replace", {})
+    if not isinstance(keep, list) or not isinstance(drop, list) or not isinstance(changes, dict):
+        raise ValueError("keep 和 drop 用数组，replace 用原句到亲改句的映射")
+    phrases = [*keep, *drop, *changes, *changes.values()]
+    if not all(isinstance(s, str) and _comparison_text(s) for s in phrases):
+        raise ValueError("每一条编辑要求都要有可核对的文字")
+    # Check replacements in the body, not in metadata, quoted instructions or a title.
+    body = [_comparison_text(p) for _, p in paragraphs if not p.startswith(("#", ">"))]
+    visible = [(ln, _comparison_text(p)) for ln, p in sorted([*paragraphs, *meta_lines])]
+    wanted = [*keep, *changes.values()]
+    for phrase in wanted:
+        needle = _comparison_text(phrase)
+        if not any(needle in p for p in body):
+            issues.append(Issue("ERROR", "author_edit_missing", 0,
+                                "正文没找到指定保留的亲改。核对原话，别让摘要或标题代替正文。", _snippet(phrase)))
+    for old in dict.fromkeys([*drop, *changes]):
+        needle = _comparison_text(old)
+        replacement = _comparison_text(changes.get(old, ""))
+        _, deleted_grams = _content_ngrams(old, n=3)
+        for ln, p in visible:
+            # A correction can extend the original phrase, e.g. adding 的是.
+            remaining = p.replace(replacement, "") if replacement else p
+            if needle in remaining:
+                issues.append(Issue("ERROR", "author_edit_reverted", ln,
+                                    "此处仍有作者删过或改过的说法。检查附近的铺垫、引语和后文结论。", _snippet(old)))
+            elif len(deleted_grams) >= 9 and remaining:
+                # Near matches are candidates for review, not mechanical deletions.
+                _, current = _content_ngrams(remaining, n=3)
+                if len(current & deleted_grams) / len(deleted_grams) >= 0.65:
+                    issues.append(Issue("HINT", "possible_edit_echo", ln,
+                                        "这段和删过的原句仍有较长重合。检查是否换词重说，或确实有新信息。",
+                                        _snippet(old)))
+
+
+def _check_attribution(paragraphs, source, issues):
+    """Surface first-person claims that need source review. Absence is not proof."""
+    original = _comparison_text(_strip_html_if_needed(source))
+    for ln, p in paragraphs:
+        if p.startswith(("#", ">")):
+            continue
+        for sentence in re.split(r"(?<=[。！？])", _clean_plain(p)):
+            sentence = sentence.strip()
+            if not sentence or re.search(r"假如|假设|要是|如果|比方说|想象一下", sentence):
+                continue
+            if not re.search(r"我(?:也)?(?:原本|原来|起初|最初|一直以为|当时以为|本以为|后来才|突然|这才|才意识到|意识到|从没想过|曾经|亲自|亲眼|亲身|试过|做过|测过|女儿|儿子|家孩子|跟.{1,10}说|对.{1,10}说)"
+                             r"|(?:对方|老师|同事|朋友|客户|她|他)(?:接着|又|突然|转头)?(?:反问|追问|问了?|告诉|对)我", sentence):
+                continue
+            claim = _comparison_text(sentence)
+            if len(claim) >= 5 and claim not in original:
+                issues.append(Issue("HINT", "verify_attribution", ln,
+                                    "材料里没找到同样的说法。请核对是谁的经历、话或想法。转述可以保留，不能替作者补情节。",
+                                    _snippet(sentence)))
+
+
+def _check_flow(paragraphs, issues):
+    """Flag possible gaps for review, without guessing an author's position."""
+    section = []
+    for ln, raw in paragraphs:
+        p = _clean_plain(raw).strip()
+        if re.match(r"^(?:#{1,6}\s+|[一二三四五六七八九十]+、)", raw):
+            section = []
+            continue
+        if not p or p.startswith(("图注 ", "本文参考了", "本文引用了")):
+            continue
+        # Long detours are often several very short paragraphs, not one long string.
+        if re.match(r"^(?:比如[说呢]?|比方说|举个例子|打个比方|假设|假如)", p):
+            section = [(ln, p)]
+        elif section:
+            section.append((ln, p))
+            if re.match(r"^(?:我想[，,]|我的意思是|我想说的|我更想知道|我觉得|这说明|所以|这才是|这就是|这也是|也就是说)", p):
+                setup = "".join(text for _, text in section[:-1])
+                # A short sequence of complete scenes may bury the point as much as one long example.
+                setup_length = _char_count(setup)
+                full_sentences = len(re.findall(r"[。！？]", setup))
+                if (len(section) >= 4 and (setup_length >= 110 or (setup_length >= 85 and full_sentences >= 3))
+                        and not any(
+                            it.line == ln and it.category == "example_to_claim" for it in issues)):
+                    issues.append(Issue("HINT", "delayed_point", ln,
+                                        f"第 {section[0][0]} 行开始举例，经过 {len(section)-1} 段才出现这句判断。先试读判断，再保留能支持它的细节。",
+                                        _snippet(section[0][1], 32) + " → " + _snippet(p, 46)))
+                section = []
+            elif len(section) > 12:
+                section = []
+        if re.search(r"(?:实验|研究|筛查|调查|测试|样本)", p) and re.search(
+                r"(?:以后|未来|所以|因此|可见|这说明|足以|这意味着|由此|到了).{0,60}(?:占了优势|更适合|更擅长|更会|更容易|一定能|注定|都能|天生)", p):
+            issues.append(Issue("HINT", "evidence_scope", ln,
+                                "把实验实际测的事和后一句预测各说一遍。换了人群、任务或场景，要交代中间依据，或只保留可支持的结论。",
+                                _snippet(p, 100)))
+        if re.search(r"(?<!不是)(?<!以为)(?:这类|这些|所有|任何|不管|无论|只要)[^。！？]{0,35}(?:全栽在|肯定|永远|一定|必然|注定|都[会能得]|绝对|根本不可能)|(?:AI|大模型|它)(?:却|可|也)?永远(?:不|没)", p):
+            issues.append(Issue("HINT", "claim_strength", ln,
+                                "这里把判断推广到了所有人或所有情形。核对作者有没有说得这么绝对，例子支持多大范围？", _snippet(p)))
+        if re.search(r"(?:真正|其实|归根结底).{0,14}(?:取决于|关键在于|考验的|最稀缺的|拉开差距的|决定.{0,6}的|最重要的)", p):
+            issues.append(Issue("HINT", "abstract_recap", ln,
+                                "先遮住这句。若上文已说清同一件事，直接删，不要再提炼一句口号。", _snippet(p)))
+
+
+def _reading_order(paragraphs: Sequence[Tuple[int, str]]) -> List[dict]:
+    """Extract a short, verbatim reading path. No generated rationale or quality score."""
+    groups = []
+    heading, body = "", []
+    for ln, raw in paragraphs:
+        if re.match(r"^(?:#{1,6}\s+|[一二三四五六七八九十]+、)", raw):
+            if body:
+                groups.append((heading, body))
+                body = []
+            heading = _clean_plain(raw).strip()
+            continue
+        text = _clean_plain(raw).strip()
+        if text and not re.match(r"^(?:图注 |图\s*\d+\s*[·.：:]|本文(?:参考|引用)了|公众号[「“])", text):
+            body.append((ln, text))
+    if body:
+        groups.append((heading, body))
+    rows = []
+    for i, (heading, block) in enumerate(groups):
+        first, last = block[0], block[-1]
+        nxt = groups[i+1][1][0] if i+1 < len(groups) else None
+        rows.append(dict(heading=heading, line=first[0], first=_snippet(first[1], 100),
+                         last_line=last[0], last=_snippet(last[1], 100),
+                         next_line=nxt[0] if nxt else None, next_opening=_snippet(nxt[1], 100) if nxt else ""))
+    return rows
+
+
 def check_text(
     raw_text: str,
     domain: str = "daily",
     allow_references: bool = False,
+    credits: Sequence[Tuple[str, str]] = (),
+    review: bool = False,
+    edits: Optional[dict] = None,
+    source: Optional[str] = None,
 ) -> Dict[str, object]:
     if domain not in ("daily", "work"):
         raise ValueError(f"domain must be 'daily' or 'work', got {domain!r}")
@@ -683,16 +924,34 @@ def check_text(
     paragraphs, meta_lines, ref_start = _extract_body_paragraphs(lines)
 
     issues: List[Issue] = []
-    _check_title_quality(paragraphs, meta_lines, issues)
-    _check_patterns(paragraphs, meta_lines, domain=domain, allow_references=allow_references, issues=issues)
-    _check_repetition(paragraphs, issues)
+    if edits is not None:
+        _apply_edits(paragraphs, meta_lines, edits, issues)
+    if source is not None:
+        _check_attribution(paragraphs, source, issues)
+    # Source names must survive editing unchanged. Check the surrounding text normally.
+    prose = [(ln, re.sub(r"《[^《》\n]+》", "《原题》", p)
+              if re.search(r"参考了|引用了|摘自|引自|出自|公众号|[」”]的《", p) else p)
+             for ln, p in paragraphs]
+    _check_title_quality(prose, meta_lines, issues)
+    _check_patterns(prose, meta_lines, domain=domain, allow_references=allow_references, issues=issues)
+    _check_repetition(prose, issues)
+    if domain == "daily":
+        _check_reader_editing(paragraphs, issues, credits)
+        _check_flow(paragraphs, issues)
+    elif credits:
+        raise ValueError("credits are for daily articles only")
 
-    if domain == "daily" and not allow_references and ref_start <= len(lines):
+    credit_only = (ref_start < len(lines)
+                   and re.fullmatch(r"[#*\s]*(?:参考来源|参考资料|资料来源)[*：:\s]*", lines[ref_start-1])
+                   and all(re.fullmatch(r"(?:公众号)?[「“]?[^《》\n]{1,30}[」”]?(?:的|[·｜:：])?《[^《》]+》[。；]?", line.strip())
+                           for line in lines[ref_start:] if line.strip())
+                   and any(line.strip() for line in lines[ref_start:]))
+    if domain == "daily" and not allow_references and not credit_only and ref_start <= len(lines):
         issues.append(Issue(
             level="WARN",
             category="trailing_reference_in_reader_copy",
             line=ref_start,
-            message="个人媒体读者正文末尾挂有“参考来源/参考文献”区块：面向公众号/小红书/X 读者交付时，应将文献链接与数据口径移入独立的编辑事实台账（资料归档型 Blog 可传 --allow-references）",
+            message="文献链接和详细口径移到编辑资料。保留实际引用的公众号名与篇名。资料归档可用 --allow-references。",
             snippet=_snippet(lines[ref_start - 1]),
         ))
 
@@ -701,7 +960,7 @@ def check_text(
         counts[it.level] = counts.get(it.level, 0) + 1
 
     body_chars = sum(_char_count(_clean_plain(p)) for _, p in paragraphs if not p.startswith("#"))
-    return {
+    report = {
         "schema": "my-voice.check/1",
         "domain": domain,
         "allow_references": allow_references,
@@ -712,6 +971,10 @@ def check_text(
         "ok": counts["ERROR"] == 0 and counts["WARN"] == 0,
         "issues": [asdict(it) for it in issues],
     }
+    if review:
+        report["review_count"] = len(issues)
+        report["reading_order"] = _reading_order(paragraphs)
+    return report
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
@@ -721,18 +984,38 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument("--allow-references", action="store_true", help="Allow trailing reference section in archival blog drafts")
     parser.add_argument("--json", action="store_true", help="Output structured JSON report")
     parser.add_argument("--strict", action="store_true", help="Exit non-zero on WARN as well as ERROR")
+    parser.add_argument("--review", action="store_true", help="列出各节的开头、结尾和下节开头，供逐段复读")
+    parser.add_argument("--source", type=Path, help="对照作者原材料，列出需核实的亲历、对话和自述")
+    parser.add_argument("--edits", help="本轮亲改的 JSON 文件，传 - 可从标准输入读入")
+    parser.add_argument("--credit", nargs=2, action="append", default=[], metavar=("ACCOUNT", "TITLE"),
+                        help="核对指定公众号名和篇名，可重复传入，篇名不带书名号")
     args = parser.parse_args(argv)
+    if args.credit and args.domain != "daily":
+        parser.error("--credit 仅适用于 daily")
 
     target = Path(args.path).expanduser()
     if not target.is_file():
         print(f"File not found: {target}", file=sys.stderr)
         return 2
 
-    report = check_text(
-        target.read_text(encoding="utf-8"),
-        domain=args.domain,
-        allow_references=args.allow_references,
-    )
+    try:
+        edits = None
+        if args.edits:
+            edits = json.loads(sys.stdin.read() if args.edits == "-" else
+                               Path(args.edits).expanduser().read_text(encoding="utf-8"))
+            if not isinstance(edits, dict):
+                raise ValueError("--edits 需要 JSON 对象")
+        report = check_text(
+            target.read_text(encoding="utf-8"),
+            domain=args.domain,
+            allow_references=args.allow_references,
+            credits=args.credit,
+            review=args.review,
+            source=args.source.expanduser().read_text(encoding="utf-8") if args.source else None,
+            edits=edits,
+        )
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
     else:
@@ -747,7 +1030,15 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             if item["snippet"]:
                 print(f"      -> {item['snippet']}")
         if not report["issues"]:
-            print("  PASS: zero AI-cliché, translationese, or repetition warnings detected.")
+            print("  未命中已知表达问题。")
+        if args.review:
+            print("  复读时逐一核对作者原意、证据和每节的前后关系。HINT 需要判断，不参与退出码。")
+        for row in report.get("reading_order", []):
+            print(f"\n  {row['heading'] or '开头'}\n  起 L{row['line']}  {row['first']}")
+            if row['last_line'] != row['line']:
+                print(f"  止 L{row['last_line']}  {row['last']}")
+            if row['next_line']:
+                print(f"  接 L{row['next_line']}  {row['next_opening']}")
 
     if report["counts"]["ERROR"] > 0:
         return 1
